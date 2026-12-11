@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect Numbat, MCPRecon, and memory strings into one LLM-readable JSON bundle.
+"""Collect Numbat, MCPRecon, YARA, and memory strings into one LLM-readable JSON bundle.
 
 Credits:
 - Numbat by Perplexity AI: https://github.com/perplexityai/numbat
@@ -13,6 +13,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+DEFAULT_YARA_RULES = Path(__file__).resolve().parent / "rules" / "agent_runtime_artifacts.yar"
 
 KEYWORDS = re.compile(
     r"(\.claude/file-history|CLAUDE\.md|--continue|jsonrpc|tools/call|http://|https://)",
@@ -42,6 +44,37 @@ def parse_jsonl(raw: str) -> list[dict]:
     return records
 
 
+def parse_yara_output(raw: str) -> list[dict]:
+    """Parse `yara -s` output into structured rule match objects."""
+    results: list[dict] = []
+    current: dict | None = None
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        if line.startswith("0x") and ":" in line and current is not None:
+            parts = line.split(":", 2)
+            if len(parts) == 3:
+                current["matches"].append({
+                    "offset": parts[0].strip(),
+                    "identifier": parts[1].strip(),
+                    "data": parts[2].strip(),
+                })
+        else:
+            tokens = line.split(None, 1)
+            rule_name = tokens[0]
+            target = tokens[1] if len(tokens) > 1 else ""
+            current = {"rule": rule_name, "target": target, "matches": []}
+            results.append(current)
+    return results
+
+
+def run_yara(rules_path: Path | None, mem_path: Path) -> list[dict]:
+    if rules_path is None or not rules_path.is_file():
+        return []
+    raw = run_cmd(["yara", "-s", str(rules_path), str(mem_path)])
+    return parse_yara_output(raw)
+
+
 def extract_strings(mem_path: Path, max_hits: int) -> list[str]:
     raw = run_cmd(["strings", "-a", "-n", "8", str(mem_path)])
     hits = [line for line in raw.splitlines() if KEYWORDS.search(line)]
@@ -53,6 +86,12 @@ def main() -> None:
     parser.add_argument("--memory", required=True, type=Path, help="Path to .vmem/.raw image")
     parser.add_argument("--mcprecon", required=True, type=Path, help="Path to mcprecon.py")
     parser.add_argument("--agent", default="codex", help="Agent name for numbat scan")
+    parser.add_argument(
+        "--yara-rules",
+        default=DEFAULT_YARA_RULES if DEFAULT_YARA_RULES.is_file() else None,
+        type=Path,
+        help="Path to YARA rules file (defaults to rules/agent_runtime_artifacts.yar)",
+    )
     parser.add_argument("--output", default=Path("agent_forensics_bundle.json"), type=Path)
     parser.add_argument("--max-strings", default=200, type=int)
     args = parser.parse_args()
@@ -61,6 +100,7 @@ def main() -> None:
     mcprecon_out = run_cmd([
         "python3", str(args.mcprecon), str(args.memory), "--mcp-only", "--emit-raw"
     ])
+    yara_matches = run_yara(args.yara_rules, args.memory)
     string_hits = extract_strings(args.memory, args.max_strings)
 
     bundle = {
@@ -68,11 +108,13 @@ def main() -> None:
         "sources": {
             "numbat_records": parse_jsonl(numbat_out),
             "mcprecon_records": parse_jsonl(mcprecon_out),
+            "yara_matches": yara_matches,
             "memory_string_hits": string_hits,
         },
         "llm_prompt_hint": (
-            "Compare numbat_records against mcprecon_records and memory_string_hits. "
-            "Highlight outbound URLs or tool calls present in RAM but missing from disk logs."
+            "Compare numbat_records against mcprecon_records, yara_matches, and "
+            "memory_string_hits. Highlight outbound URLs or tool calls present in "
+            "RAM but missing from disk logs."
         ),
     }
 

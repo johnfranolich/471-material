@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Memory Forensics Report</title>
+<style>
+  :root { --navy: #1E3A8A; --blue: #2563EB; --light: #EFF6FF; --border: #CBD5E1; --text: #0F172A; --muted: #475569; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: #FFFFFF; margin: 0; padding: 28px; line-height: 1.5; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { border-bottom: 3px solid var(--navy); padding-bottom: 14px; margin-bottom: 22px; }
+  h1 { margin: 0 0 6px 0; color: var(--navy); font-size: 24px; }
+  h2 { color: var(--navy); font-size: 17px; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-top: 26px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+  .card { background: var(--light); border: 1px solid #BFDBFE; border-radius: 8px; padding: 14px; }
+  .card .num { font-size: 26px; font-weight: 700; color: var(--navy); }
+  .card .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
+  th { background: var(--navy); color: #FFFFFF; text-align: left; padding: 9px 10px; font-weight: 600; }
+  td { border-bottom: 1px solid var(--border); padding: 9px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  code { background: #F1F5F9; padding: 2px 5px; border-radius: 4px; font-size: 12.5px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+  .badge-high { background: #1E3A8A; color: #FFFFFF; }
+  .badge-med { background: #BFDBFE; color: #1E3A8A; }
+  .badge-low { background: #E2E8F0; color: #334155; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .panel { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: #FFFFFF; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AI Agent Memory Forensics &amp; Threat Sightings Report</h1>
+    <div class="meta">Generated: 2026-12-11 11:37 UTC &middot; Schema: agent-forensics-bundle-v1 &middot; Sightings reference: <a href="https://intel.aidefenseindepth.com/#/" target="_blank" rel="noopener">AI Offensive Tool Sightings</a></div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="num">1</div><div class="lbl">Numbat Disk Records</div></div>
+    <div class="card"><div class="num">2</div><div class="lbl">MCPRecon RAM Frames</div></div>
+    <div class="card"><div class="num">1</div><div class="lbl">YARA Rule Hits</div></div>
+    <div class="card"><div class="num">2</div><div class="lbl">Memory-Only URLs</div></div>
+  </div>
+
+  <h2>Top 3 Possible Threat Actors (AI Offensive Tool Sightings)</h2>
+  <p class="muted">Confidence reflects direct indicator alignment versus behavioral TTP overlap alone. Low confidence indicates no tool-specific IOCs were observed.</p>
+  <table>
+    <thead>
+      <tr><th>Candidate Actor</th><th>Tool</th><th>Confidence</th><th>Matched Indicators</th><th>Parent TTPs</th><th>Assessment &amp; Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>#1 Storm-0940</strong></td><td>ARTEX</td><td><span class="badge badge-low">Low</span> <span class="muted">(0.18)</span></td><td><code>None (behavioral overlap only)</code></td><td>Command and Control, Execution</td><td>Low confidence: behavioral TTP overlap only (Command and Control, Execution); no ARTEX-specific IOCs observed in the captured artifacts. <a href="https://intel.aidefenseindepth.com/#/reports/ms-storm0940-2026-10" target="_blank" rel="noopener">Microsoft Threat Intelligence</a></td></tr>
+<tr><td><strong>#2 UNC7228</strong></td><td>ARTEX</td><td><span class="badge badge-low">Low</span> <span class="muted">(0.18)</span></td><td><code>None (behavioral overlap only)</code></td><td>Command and Control, Execution</td><td>Low confidence: behavioral TTP overlap only (Command and Control, Execution); no ARTEX-specific IOCs observed in the captured artifacts. <a href="https://intel.aidefenseindepth.com/#/reports/gtig-artex-2026-10" target="_blank" rel="noopener">Google Threat Intelligence Group</a></td></tr>
+<tr><td><strong>#3 VAPOR PANDA</strong></td><td>ARTEX</td><td><span class="badge badge-low">Low</span> <span class="muted">(0.18)</span></td><td><code>None (behavioral overlap only)</code></td><td>Command and Control, Execution</td><td>Low confidence: behavioral TTP overlap only (Command and Control, Execution); no ARTEX-specific IOCs observed in the captured artifacts. <a href="https://intel.aidefenseindepth.com/#/reports/crowdstrike-vapor-panda-2026-10" target="_blank" rel="noopener">CrowdStrike</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Mapped TTP Themes &amp; Matched Indicators</h2>
+  <div class="two-col">
+    <div class="panel"><strong>Observed Parent TTP Themes</strong><ul><li><strong>Command and Control:</strong> Outbound URL indicators observed in volatile memory or session logs.</li>
+<li><strong>Execution:</strong> Automated agent tool calls or MCP JSON-RPC execution frames recovered.</li>
+<li><strong>Defense Evasion:</strong> Activity present in process memory is absent from on-disk session logs.</li></ul></div>
+    <div class="panel"><strong>Sightings Indicator Matches</strong><ul><li>No tool-specific IOCs matched from AI Offensive Tool Sightings.</li></ul></div>
+  </div>
+
+  <h2>Disk vs. Volatile Memory Correlation</h2>
+  <div class="two-col">
+    <div class="panel"><strong>URLs in Volatile Memory Only (Visibility Gap)</strong><ul><li><code>http://lab-sink.internal/status</code></li><li><code>http://lab-sink.internal/status\</code></li></ul></div>
+    <div class="panel"><strong>URLs in Both Disk Logs &amp; Memory</strong><span class="muted">None</span></div>
+  </div>
+
+  <h2>Numbat Session Aggregation</h2>
+  <table>
+    <thead><tr><th>Session ID</th><th>Agents</th><th>Records</th><th>Tools Observed</th><th>First Seen</th></tr></thead>
+    <tbody><tr><td><code>sess-lab-01</code></td><td>codex</td><td>1</td><td>edit_file</td><td>2026-07-24T15:00:00Z</td></tr></tbody>
+  </table>
+
+  <footer>
+    Credits: <a href="https://github.com/perplexityai/numbat" target="_blank" rel="noopener">Numbat (Perplexity AI)</a> &middot;
+    <a href="https://github.com/BiTLab-BaggiliTruthLab/MCPRecon" target="_blank" rel="noopener">MCPRecon (BiTLab / DFRWS USA 2026)</a> &middot;
+    <a href="https://intel.aidefenseindepth.com/#/" target="_blank" rel="noopener">AI Offensive Tool Sightings</a>
+  </footer>
+</div>
+</body>
+</html>

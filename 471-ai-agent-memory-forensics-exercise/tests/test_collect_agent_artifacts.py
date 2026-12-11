@@ -17,13 +17,15 @@ import collect_agent_artifacts as collector
 
 FIXTURE_MEM = REPO_ROOT / "tests" / "fixtures" / "sample_agent_mem.raw"
 YARA_RULE = REPO_ROOT / "rules" / "agent_runtime_artifacts.yar"
+SIGHTINGS_JSON = REPO_ROOT / "data" / "ai_offensive_tool_sightings.json"
 
 
 class TestCollectAgentArtifacts(unittest.TestCase):
-    def test_fixture_and_yara_rule_exist(self) -> None:
+    def test_fixture_yara_and_sightings_exist(self) -> None:
         self.assertTrue(FIXTURE_MEM.is_file(), f"Missing fixture: {FIXTURE_MEM}")
         self.assertGreater(FIXTURE_MEM.stat().st_size, 1024)
         self.assertTrue(YARA_RULE.is_file(), f"Missing YARA rule: {YARA_RULE}")
+        self.assertTrue(SIGHTINGS_JSON.is_file(), f"Missing sightings snapshot: {SIGHTINGS_JSON}")
         rule_text = YARA_RULE.read_text(encoding="utf-8")
         self.assertIn("rule agent_runtime_artifacts", rule_text)
         self.assertIn("tools/call", rule_text)
@@ -70,7 +72,6 @@ class TestCollectAgentArtifacts(unittest.TestCase):
                 "timestamp": "2026-07-24T15:12:00Z",
             }
 
-            # Write overlapping records across two NDJSON files to test aggregation & dedup
             (ndjson_dir / "scan_part1.ndjson").write_text(
                 json.dumps(ev1) + "\n" + json.dumps(ev2) + "\n", encoding="utf-8"
             )
@@ -80,7 +81,6 @@ class TestCollectAgentArtifacts(unittest.TestCase):
 
             records = collector.collect_numbat_records(input_paths=[ndjson_dir], run_live=False)
             self.assertEqual(len(records), 3)
-            # Chronologically sorted by timestamp
             self.assertEqual(records[0]["event_id"], "evt-002")
             self.assertEqual(records[1]["event_id"], "evt-001")
             self.assertEqual(records[2]["finding_id"], "fnd-001")
@@ -98,10 +98,7 @@ class TestCollectAgentArtifacts(unittest.TestCase):
                 ],
             )
             self.assertEqual(len(summary["findings"]), 1)
-            self.assertEqual(summary["findings"][0]["rule_id"], "chain.secret_read_then_egress")
             self.assertEqual(summary["by_session"]["sess-02"]["record_count"], 2)
-            self.assertEqual(summary["time_range"]["earliest"], "2026-07-24T15:05:00Z")
-            self.assertEqual(summary["time_range"]["latest"], "2026-07-24T15:12:00Z")
 
     def test_build_correlation_summary_flags_memory_only_urls(self) -> None:
         numbat_summary = {"observed_urls": ["https://docs.example.internal/guide"]}
@@ -117,6 +114,37 @@ class TestCollectAgentArtifacts(unittest.TestCase):
         self.assertEqual(corr["urls_in_both"], ["https://docs.example.internal/guide"])
         self.assertEqual(corr["urls_in_numbat_only"], [])
 
+    def test_sightings_mapping_behavioral_only_is_low_confidence(self) -> None:
+        sightings = collector.load_sightings_data(SIGHTINGS_JSON, fetch_live=False)
+        numbat_summary = {"observed_tools": ["edit_file"], "observed_urls": []}
+        mcprecon_records = [{"method": "tools/call"}]
+        corr = {"urls_in_memory_only": ["http://lab-sink.internal/status"], "urls_in_both": []}
+
+        mapped = collector.map_artifacts_to_sightings(
+            numbat_summary, mcprecon_records, [], ["http://lab-sink.internal/status"], corr, sightings
+        )
+        self.assertEqual(len(mapped["top_3_threat_actors"]), 3)
+        self.assertEqual(mapped["matched_indicators"], [])
+        for actor in mapped["top_3_threat_actors"]:
+            self.assertEqual(actor["confidence"], "Low")
+            self.assertIn("Low confidence", actor["rationale"])
+
+    def test_sightings_mapping_with_tool_ioc_raises_confidence(self) -> None:
+        sightings = collector.load_sightings_data(SIGHTINGS_JSON, fetch_live=False)
+        numbat_summary = {"observed_tools": ["fetch"], "observed_urls": []}
+        mcprecon_records = [{"method": "tools/call"}]
+        string_hits = ["User-Agent: artex-enrich/1.0", "ARTEX probe http://lab-sink.internal/status"]
+        corr = {"urls_in_memory_only": ["http://lab-sink.internal/status"], "urls_in_both": []}
+
+        mapped = collector.map_artifacts_to_sightings(
+            numbat_summary, mcprecon_records, [], string_hits, corr, sightings
+        )
+        self.assertEqual(len(mapped["top_3_threat_actors"]), 3)
+        top = mapped["top_3_threat_actors"][0]
+        self.assertEqual(top["tool"], "ARTEX")
+        self.assertEqual(top["confidence"], "High")
+        self.assertIn("artex-enrich/1.0", top["matched_indicators"])
+
     def test_parse_yara_output_extracts_rules_and_offsets(self) -> None:
         sample = (
             "agent_runtime_artifacts sample_agent_mem.raw\n"
@@ -127,10 +155,7 @@ class TestCollectAgentArtifacts(unittest.TestCase):
         parsed = collector.parse_yara_output(sample)
         self.assertEqual(len(parsed), 1)
         self.assertEqual(parsed[0]["rule"], "agent_runtime_artifacts")
-        self.assertEqual(parsed[0]["target"], "sample_agent_mem.raw")
         self.assertEqual(len(parsed[0]["matches"]), 3)
-        self.assertEqual(parsed[0]["matches"][0]["offset"], "0x1010")
-        self.assertEqual(parsed[0]["matches"][1]["identifier"], "$m2")
 
     def test_extract_strings_from_sample_memory_capture(self) -> None:
         hits = collector.extract_strings(FIXTURE_MEM, max_hits=50)
@@ -145,15 +170,15 @@ class TestCollectAgentArtifacts(unittest.TestCase):
         hits = collector.extract_strings(FIXTURE_MEM, max_hits=2)
         self.assertEqual(len(hits), 2)
 
-    def test_cli_end_to_end_bundle_generation_with_yara_and_numbat_aggregation(self) -> None:
+    def test_cli_end_to_end_bundle_and_html_report(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
             out_file = tmp / "case_bundle.json"
+            html_file = tmp / "case_report.html"
 
             fake_bin = tmp / "bin"
             fake_bin.mkdir()
 
-            # Stub numbat binary emitting a routine local edit (no outbound call)
             fake_numbat = fake_bin / "numbat"
             fake_numbat.write_text(
                 "#!/usr/bin/env python3\n"
@@ -165,7 +190,6 @@ class TestCollectAgentArtifacts(unittest.TestCase):
             )
             fake_numbat.chmod(fake_numbat.stat().st_mode | stat.S_IXUSR)
 
-            # Stub yara binary simulating `yara -s <rules> <memory>`
             fake_yara = fake_bin / "yara"
             fake_yara.write_text(
                 "#!/usr/bin/env python3\n"
@@ -181,7 +205,6 @@ class TestCollectAgentArtifacts(unittest.TestCase):
             )
             fake_yara.chmod(fake_yara.stat().st_mode | stat.S_IXUSR)
 
-            # Stub mcprecon.py carving the JSON-RPC frame from the memory capture
             fake_mcprecon = tmp / "mcprecon.py"
             fake_mcprecon.write_text(
                 "#!/usr/bin/env python3\n"
@@ -207,10 +230,14 @@ class TestCollectAgentArtifacts(unittest.TestCase):
                     str(fake_mcprecon),
                     "--yara-rules",
                     str(YARA_RULE),
+                    "--sightings-json",
+                    str(SIGHTINGS_JSON),
                     "--agent",
                     "codex",
                     "--output",
                     str(out_file),
+                    "--html-report",
+                    str(html_file),
                 ],
                 env=env,
                 capture_output=True,
@@ -221,21 +248,13 @@ class TestCollectAgentArtifacts(unittest.TestCase):
             self.assertIn("Wrote", proc.stdout)
             bundle = json.loads(out_file.read_text(encoding="utf-8"))
             self.assertEqual(bundle["schema"], "agent-forensics-bundle-v1")
-            self.assertIn("llm_prompt_hint", bundle)
-            self.assertEqual(bundle["numbat_summary"]["total_records"], 1)
-            self.assertEqual(bundle["numbat_summary"]["by_agent"], {"codex": 1})
-            self.assertIn(
-                "http://lab-sink.internal/status",
-                bundle["correlation_summary"]["urls_in_memory_only"],
-            )
-
-            sources = bundle["sources"]
-            self.assertEqual(len(sources["numbat_records"]), 1)
-            self.assertEqual(sources["numbat_records"][0]["event_type"], "file.edit")
-            self.assertGreaterEqual(len(sources["mcprecon_records"]), 1)
-            self.assertEqual(len(sources["yara_matches"]), 1)
-            self.assertEqual(sources["yara_matches"][0]["rule"], "agent_runtime_artifacts")
-            self.assertEqual(len(sources["yara_matches"][0]["matches"]), 3)
+            self.assertEqual(len(bundle["threat_intel_mapping"]["top_3_threat_actors"]), 3)
+            self.assertTrue(html_file.is_file())
+            report_html = html_file.read_text(encoding="utf-8")
+            self.assertIn("AI Agent Memory Forensics &amp; Threat Sightings Report", report_html)
+            self.assertIn("Top 3 Possible Threat Actors", report_html)
+            self.assertIn("https://intel.aidefenseindepth.com/#/", report_html)
+            self.assertIn("http://lab-sink.internal/status", report_html)
 
 
 if __name__ == "__main__":

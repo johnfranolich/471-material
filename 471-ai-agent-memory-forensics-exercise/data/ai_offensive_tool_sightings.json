@@ -1,0 +1,3379 @@
+{
+  "source": "AI Offensive Tool Sightings",
+  "dashboard_url": "https://intel.aidefenseindepth.com/#/",
+  "feed_url": "https://intel.aidefenseindepth.com/data/app/full.json",
+  "attack_version": "20.1",
+  "tools": [
+    {
+      "key": "artex",
+      "name": "ARTEX",
+      "summary": "Open-source multi-agent penetration testing framework. A Go backend coordinates several LLM agents from reconnaissance to reporting. Its creator took the original repository down in October 2026; forks continue.",
+      "repository": "https://github.com/BaaRai/ARTEX",
+      "tactics": [
+        "Collection",
+        "Command and Control",
+        "Credential Access",
+        "Discovery",
+        "Execution",
+        "Initial Access"
+      ],
+      "iocs": [
+        {
+          "type": "user-agent",
+          "value": "artex-enrich/1.0",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "norma/0.4",
+          "fidelity": "medium"
+        },
+        {
+          "type": "file-name",
+          "value": "cl1217.jsp",
+          "fidelity": "medium"
+        },
+        {
+          "type": "file-name",
+          "value": "f1219a.jsp",
+          "fidelity": "medium"
+        },
+        {
+          "type": "file-name",
+          "value": "z1219.jsp",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "144.172.64.128",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "144.172.64.99",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "144.172.64.60",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "187.15.88.186",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "187.15.90.217",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "187.15.89.186",
+          "fidelity": "high"
+        },
+        {
+          "type": "app-id",
+          "value": "506e08f9-6e9a-4da4-942b-a099a03644ae",
+          "fidelity": "high"
+        },
+        {
+          "type": "app-id",
+          "value": "24205314-2b89-4e07-a2a4-579e898a5640",
+          "fidelity": "high"
+        },
+        {
+          "type": "app-id",
+          "value": "0de14c77-b9b0-4137-9360-34878a929827",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "Python-urllib/3.12",
+          "fidelity": "low"
+        },
+        {
+          "type": "user-agent",
+          "value": "python-requests/2.31.0",
+          "fidelity": "low"
+        },
+        {
+          "type": "user-agent",
+          "value": "python-requests/2.34.2",
+          "fidelity": "low"
+        },
+        {
+          "type": "user-agent",
+          "value": "curl/7.88.1",
+          "fidelity": "low"
+        },
+        {
+          "type": "user-agent",
+          "value": "azure-toolkit/1.0",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "down.zhzy999.net",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "www.zhzy999.net",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "ftp.zhzy999.net",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.229.52.185",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "172.86.84.225",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "ftp.vietnam852.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "site.vietnam852.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "177.104.169.18",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "101.53.80.20",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "205.214.59.31",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "124.155.252.63",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "154.201.79.246",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "23.248.249.90",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "23.158.220.98",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.248.148.84",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "203.160.133.172",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "209.209.85.38",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "38.244.50.120",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "199.19.95.66",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "199.19.95.67",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "199.19.95.68",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "91.92.240.238",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "85.11.168.45",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "85.11.167.52",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "178.16.54.129",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "31.77.229.35",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "110.42.215.163",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "111.68.4.13",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "108.165.147.226",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "206.187.215.173",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "181.41.194.136",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "203.195.243.103",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "154.12.86.207",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "38.11.173.1-38.11.173.125",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "38.11.221.1-38.11.221.125",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "198.200.59.85-198.200.59.89",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.122.245.194",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.122.245.198",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.122.245.199",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.122.245.204",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.122.245.214",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.122.245.215",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.122.245.216",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.122.245.217",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.122.245.218",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.122.245.219",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "192.236.172.197",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "198.44.123.66",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "204.44.66.81",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "104.168.112.237",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "23.248.226.250",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "130.94.31.86",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "156.251.11.39",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "202.95.14.60",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "118.107.47.11",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "212.129.221.26",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "149.88.85.20",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "u6ud2s.dnslog.cn",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "152.70.129.103",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "43.98.163.80",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "207.57.190.75",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "207.57.191.45",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "95.40.33.242",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "134.175.139.55",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "207.57.191.8",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "1.92.95.33",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "112.213.123.38",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "124.221.180.29",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "142.4.37.42",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "156.239.236.42",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "161.202.178.205",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "177.2.188.28",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "178.107.169.115",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "189.24.72.210",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "192.255.249.243",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "195.72.188.127",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "202.79.168.14",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "204.194.51.187",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "39.107.47.191",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "39.109.101.18",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "39.109.109.111",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "43.156.126.44",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "43.167.177.178",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "45.32.62.38",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "5.180.98.79",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "64.176.34.176",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "64.83.24.183",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "65.75.211.151",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "84.200.24.178",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "120.48.131.55",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "194.246.41.248",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "34.60.46.237",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "46.166.165.45",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "8.163.76.42",
+          "fidelity": "low"
+        },
+        {
+          "type": "domain",
+          "value": "artex.jymiku.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "artex.shiplyx.net",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "artex.coreshift.dev",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "94.154.32.171",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "89.34.227.96",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "192.253.229.113",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "192.238.245.116",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "192.236.166.73",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "test.tigerpark.top",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "38.11.56.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "38.11.63.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "38.12.72.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "38.12.90.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "38.38.166.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "38.38.174.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "38.38.175.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "38.38.190.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "107.149.90.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "103.48.132.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4-range",
+          "value": "23.248.203.0/24",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "169.128.55.214",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "154.64.252.77",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "154.36.136.197",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "154.36.136.23",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "102.216.154.102",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "82.158.88.233",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "88.229.22.232",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.54.154.40",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.54.154.32",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "45.145.228.25",
+          "fidelity": "medium"
+        },
+        {
+          "type": "user-agent",
+          "value": "artex-readonly/1.0",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "artex-pentest/1.0",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "artex-audit/1.0",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "Mozilla/5.0 ARTeX",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "artex-spawn/1",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "artex-verify/1.0",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ARTeX-authorized-pentest",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "Mozilla/5.0 (X11; Linux x86_64) artex-verify/1.0",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "artex-i21861-canary",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "ARTEX-worker/1.0",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "31.22.91.156",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "150.136.38.110",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "128.242.115.131",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "216.176.239.231",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "212.107.28.51",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.142.140.158",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "125.103.213.41",
+          "fidelity": "medium"
+        },
+        {
+          "type": "sha256",
+          "value": "8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "68e261808e123d7f33675acac8ca66132fcbc4e4c70a11c5b76487736b221c68",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "3e8f0d584403e3ce6793f8e6041f8b1ebf8c987663ff83aa189d883c6e475cc6",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "c5f96fe44bb95f24efe844a2c8f492501a28ccedf57c1fd488b707c0e2cc1eaa",
+          "fidelity": "medium"
+        },
+        {
+          "type": "sha256",
+          "value": "55efde710accb5b818af94a1c6c29f00a865e89f0719692b76585d44fce14168",
+          "fidelity": "medium"
+        },
+        {
+          "type": "sha256",
+          "value": "445c165a11d9ab41d11cd50cf446f69e138d827bea4f6ca5f4907968a57f668d",
+          "fidelity": "medium"
+        },
+        {
+          "type": "sha256",
+          "value": "63a35d14f74313299a1f79a5caea4b74f88ba77734234aace15b512db79ff808",
+          "fidelity": "medium"
+        },
+        {
+          "type": "sha256",
+          "value": "90e20973d4fbdc7b30b700d05777e233d44958eec8cfaa4759872b351f6f8907",
+          "fidelity": "medium"
+        },
+        {
+          "type": "sha256",
+          "value": "7836c216bebc774fa86de522a00b78c8b80f8e2da3141fe79d1d454289f98a84",
+          "fidelity": "medium"
+        },
+        {
+          "type": "sha256",
+          "value": "001eb437c20805fb94e8e7014c019318f0f3186bc0cd2ea3508245aafbf0c248",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "014154af33662f55901a20902b9deae23a63fe3817fad44a2718f6e30e7a9cb1",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "01edf9d0f41a7f527c935bb95974402cf1667635e32111b063eecf8b19f0e322",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "047da1e769cc583b2f697e9d6c5043b8aa004a7bff4870718850900cd64836b5",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "04f1f1c54918c16db83d82362a8bd14a2ad9441b5654627889d96a8b7a2d33dd",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "0640d39ec254fffea1c2aefe3d44659ba31dc9dd62db75d0b0ab480592ddd619",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "080a0c302f4ed5499ad9cbedfd8dfd1e10d813351774b35884d8c088ba705410",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "0a43907be0bec39e8e17da86eeb681eaee68e4d3d2dc527e58f4d7590833ecfd",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "0c7f958f59af463d81a158400e254a87a68855ba8c30d9939d299dfb82ec59b2",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "0c84527c81534d06f31acd35a498e7f7df71110034dae34b3171f57b169780ce",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "0ced4f0ae55582381d810f07cb21101d3e25cfbc915e9890547e728c5cbc19fc",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "0ec720ed1f51fa8522a5f0cfecfa71e449141baaaad194ecf9bb907aa291079f",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "0f8b606b7532d04d4aa36a6339777b9cbf6f320cc700d90a67f580f75b3c9843",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "0fd9bd3adcaccd65e7dae5e37dbbdb352c37a753298458065ac11f4f6e548c0e",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "0ff7ebc88eaf10679d67498ca0a4fe3f682a6abf6158a2c53e0ac0a54085d097",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "10318e642fdbf39e46800621bc27e0b7fdd2e23c562cdc5473998bc212dab034",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "14e8d3f73d03b745bd29b0a397aab157a37089f65f64519f836889e5c9219a49",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "15f2c050d974edc60298dc3555a3f6887a80d10853b611d1355cb2674844dee0",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "16f12d805d44cb6f0559451ec4a692069c37f0d118bdf7feabda6b9c32535a3e",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "18de42e9541c741aba1efef1885beaab359065e7139632dfbec151c7b7fe1093",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "1af499b6a896b591d0ced4d37f08f7e38a672b50fefce30dd0b74e39803a8ca6",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "217d03398123ca50ce0109f438897ebaaaeb207f6cda4a7bed0f63bbb15321c4",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "2345276e7d0fc9e5215c70a56b752d2f743d6171084ca2088065499788bc94ca",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "26c9c3a17dfe5a4882384492e9ecc6cd28646c159e8116d258a621cccee6b3de",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "2968118ecddff20b947466531a8079fd77686f57b41601993e17f62344fad353",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "2a0980fd128f21710f2dd43ccb5c6c48742741e9bb642a5ab32ce46aa6995362",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "2b2140cd6e30e2263963db48808ed0341108f067cdb725cd109215b1b54fa321",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "2be8e1a61aaa40092c92a91612fe8b9aacb0213aee20b97e67b14f863d83b77c",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "2c2a98f29116c2fe99dad2af20e0ba8f2e1c8ac0fe2fb29c20f9addada18adfe",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "2ca4d627ec984033938ff45dd70e31e7b8ccd6ef190f9a5a39c84d9fe913ae37",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "2d2b32c115c606e33cabd48e0b132e5515fd7bb33827ad17191fb37356a121b9",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "2dea5549a9765c1b9d8da5e5590af6bf631bdf05f7074365510c72b6ff11ec8c",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "2fcccfc4cb1e58a974bad00f148f2c057d8f4062633c9ee873612cbc6dfaf07a",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "337b310ea48d2d686e4ba1e4f2bfce4e04788e7db16be5b04f533950b4664728",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "341696595b5ff430b9b09c2d688a814062e50d4dee56cd823052a3a3426da605",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "34696f6a26b97fd056e717095c462117299c7affdcd58d514c9bf9419472c612",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "3604a12e4e13a3e6d8166dd999b9b1e0d981f0dafd2d3f6faa04f686d0f6fbf5",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "364acf32a9e5557efbe6c9b360f41c010f3450388bc8cc73c20c799697f8e92d",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "372b1611564b54d0e35b1c6e58d2ef94bca896fbf223dcbe9fd13c1bbc230938",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "37c6f69f8ab92d3fc2abc94f5205fa163576420d8fcd819adab8edc38722dadc",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "3906ce6f6662c12b72d61228a4d19ac9a55d922e8d90b339c8ae266e7ed02c04",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "3bc0bf20e659f2bc4d1b27c9b0b3e6eac77435b56caaf374dba8b90ee3f01793",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "3f5accc83f6b8c27eb0b30963be7a3b451bdc1b163980d2244f4367ee8fc069b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "3fcf1b94b41f27d293417898e1510ecae5d77c56ae403e39d299a3e2712ee5e1",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "42175ef6cece7c25b47ad293debdc350a851efe036de9fdb3c18913148eb0306",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "4477ce65f82ba53c85eb49af97c58fe7ed2cf263898761fcc85d6dffb3d3b0c5",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "44f8cb7983396bd788bed1d3050536e14b342fbc9533de65192e0d0621d7383e",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "455d53c475366ad016aff75e86e91371533e0f5163d6d6a53790758b814940c0",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "4794afee2c4e96641eb5b54ea0c2cb2ac186e405c8308f2b6f3ba119434ef05f",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "495a1158e29ae5b96242432a50b27363606d1fe9bad032c73d002c94853fbaf6",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "4ac8b8cafef2bbbb350f2c41355c6401fe016a4be316cf633f9cc3b5f643c475",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "4b5feff5afee2d413a82ab223ae7584084897836ddc6596f5fa011034e8c57f2",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "4bc371ff77a10ee3c43619c7bd8eea182694274285b3edb2beab8f7ba334ba14",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "4bfab9628a112e9a15cd1268da9968c04632619f2cfa042ab4cf40d281bb51e5",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "4cab003ff6c1a18cd428dcc11c37dc17b2168aefe8a9ba24735a01fdd7adee35",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "4d007e9971b6ffd2ed34350216a30e891fc6fa20a8ebb0e8b5552273a58df116",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "4f3799e957ec6e00f63c2718d137227f512a01cc6f93d0c1e4d49c3e45652085",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "507633e1304ea900f88ca7a6ee2461e1a7bb2718ad99f9b540418ce1516e3f60",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "54eee4274db92b85e7148d9581224b47f4badd283103661ae173034ae4eb07fd",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "55c17d6c96471d33e8abc0e3d9e0a6554b2eab482179df78c250a47be991b425",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "56a24823a14938524bba2238a6d4174425f775f0928859fcbdef8668d5f6ab7c",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "58726beb0e7ed135a53c652a22397d40bb873316229ca5c533b8c34c7d544c3e",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "5c51cb048a1fa56802c4efefe9eea04b04172322fe66999c463d517a2b15fb4d",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "5f6da34f6464b9920739da02922c28d9ea7d4b45f6ac987060a3ad7846fe9510",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "600147630d43f091c9e4abf7916d24f95fe4d6fdcc4e428b6bc3c50cda512a2a",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "602182484171c55ad69dbc9005ddbd4ae39c820d4181d6c375a6bcd8c8c37214",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "60a1ca983cb123ee648d69a7fa43060286851738d2b2c188711520f01d3e7a7d",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "61d5057f69a4d73a4a0f88688ee8b4533f90adb04424c151703c1091b0719585",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "65e2198108b6a961badc5d2d9dde5bda5fe58288e497d22aadabf254dc83af97",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "673c3cc9cf4d40c41b60d096117eec09cef50137195cf8dba6651f5a485837a0",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "6a2c4bc243fbd74737ff8c10e7094e8222bffbdb7c07161b68f640840956a797",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "6b9f776b4be8a8ce7852a74113fc762da285fc719b3b7e37ec09e88094f34226",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "6c0420cd824db3b283171e4394e666ce8a4380987523a71f336c027b89161d3b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "6d9b1a208a404c0b21a0dba2dbad29f3371258f1a38b1bb97fe6548c810fda12",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "6db39fae89463d741a49bfe8bd7b791e470c0eef566d290a32b00a7018c4626c",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "6ef8e26d864d2bee25c6f9fce8d6061f621ddf8185e0f80cb041419288c4a24b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "701777f3ee7e1c35d0aa38f2718474103da5158eb2d75e0dc2c2b74b3a80d430",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "7062c0b95eaef75058ea1c8cc45e2819e182bd7a1b0cffdd0fe97ec4c986fba4",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "706d9498536950d76004b887a13c5ef4cfdd9c480161e17a91eebcf702dc0211",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "71c8ef5ab8c46ee1a50217965401dc5f9cf70405934d671fc67797e6e6b0e3db",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "7334945ba09f88394ae7fc528a8ff9d065871d87da77d5c12db678c5da02372c",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "75d31da701fc318378c865d16f95c93c4e009d477d0fd87c80387aa0f6842cfe",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "779c8e219b439918eb6c1baad364a36a7fc2ce66385feff4cd0b51dbfc6bd236",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "78f6f08bd9bc49967aebd41e7a75807059a810f88cdc832cf89c7e800df0ebda",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "796abe4536c19dcc331c2187035bd95d1eb7d5f336677f7c0f97ad83ba417bda",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "799804d28c26129f5ce8788ffeeb5d0f36fafae0a3383e3efa9bde8f82bd2271",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "7a600f4c756d88cbbade4631fc4a80e5f594dbad4cfbb82dc26c26ccee6f1756",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "7bf0cb8dfd5073d3b02668991203f6fdc3ef55c8c730e5edd3274be3d32967bd",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "7ca0ad5573a46565924735267a2ef7d9d72f2705bdd3ae717155d20f2fee631b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "7dc7d2b965282409c1c58d5439ecdf38f6e65879f1b79d20ee7d196967038d2b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "8016d0225590c620fc9652ba80d2892fb030ee6c1ac31dfbdd389aa1d624ac40",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "8090b025cc81f3e5fa076711fcf9f6f2224238c23e593a389b9744c03c6dc991",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "835c715128fad6ec94bee00b042ec5cbe9d63be2dc12d04cada2163047e59d5b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "83744c0ba61a6cf3fc576a36528bd649be6d44d72180086fa5f980cf2841119b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "84aab232b137c771de8ebf5a0eec7a60b9ccfc9dd8722680b2cf2e3a1161e98e",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "858ae5c78c2bb99d7a46ecc379fe2d0f969665dfb0e55e4fc268076bbc385559",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "88fc27302d17b977b0d6665b1543dc53c4c71c8e5b96e583d4bbf94c6470de43",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "8a910f4c99479901d44c92db19e81cfb2d9df1155583dc952500ebc31d79af65",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "8c46c5792ed05ae517e2e1ea57a6ee0895caec30ccfe0457e415039e54c42377",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "8cb632aa6573d5db720ad0ac59410dcd880f9492b70e15e64149bd20c2c4280b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "8df39b7a366662c28666c756ae1279478ae6c0339e509bdaa2186d35e82fb0ad",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "91213edc0a550c45eb3b31bf6cbaeabf7ea8e7a9faf0030c0d79038dc0fb3946",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "925960071dfb177c94ab407b99508ae593a7ffecaf22247e1a81f43b55f148f8",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "92f540f4b2f13c33d156e1152e914ae95c331ab6834c15992e96a3f89d5c84c6",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "94e11934292238add948ea7b3aaa94d24b42b05137f7ddfc3351a70cbf48a51a",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "94faea0373d30035c2e77503cbcd7c7badc962ea49eb113a3b63c448a12de39e",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "9898059220380ff443302c831963f0be892e481fecd6f601edcd74193699759a",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "9a150e662ce706ba4841abc75b73575c669bb527c2a5f549aded0eb07675e4fa",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "9c05e1166c78e1ccd135e7d6e46dd552670245998302fa66939f708898418647",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "9c3bfef4d3bf1b4406bdffba710a28420fbef59d88b96ae1fca8068fd7fb8e65",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "9c74f5935dc2ece9e3e52c21d9e243bb6bbd6f6f8f519e6343df2c5a9d88ebbc",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "9d24eab373c521969a9373ac0b87e75dc38e95951fca32c698ed917549193819",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "9e59b455ca368761f6d07a2c53761b6d39b99472391ad59c3445b1c704f75b8c",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "a0e245e278d1f6452fe15cb3a389a3c4a8284b2e8846e7dee6c14557861b82d0",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "a2d03840a8f673c11cee82cdefdc515e90fc68d27e0093b508220b39342d9f9a",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "a3479ff2a1b869727ba52c6241de9f84d1a0838e38621eab608f1ac0699f1d61",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "a3ce7bb27632c049be2f91cc318ff4b5c5cbd34ff23d2b7fbfc083f266e20890",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "a4043d79ff73b1453897fcfb5d6d4c2abbe5b1992d88ca10fa86767e008b296d",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "a436b79646c9bf1571af6df86a3768862e15158d729f3945bb2de21a231615dd",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "a5ff047fafeb8d4c919fb4da7bd5bef813bec776a01c07f4ab0e88477ea4121d",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "a7113a383baf704783e5778081330e592a849f07abb71029d35415a4e7794a73",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "aa0a1d841e2eda0e008beb0ede43437342e2b5dab18aa6d2bf856efc17ca2a54",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "aa54a99b11c8e14d9d8c6b611d2eeb3415be497b1bb3464cd9b24bb6acaabf11",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "ab5d2733502c316ab38b6a5cfad6041967d2f099417d3db385a6acfb77245461",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "add41c81346653f0f21ec54b3ffb23c5722f5a18ec82ced767616bfbf96d27ac",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "b0d21afa26de8ea6ed7edb6b6d820716624a2dc20070fa44652c599e139cd425",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "b14c0d1fe8d8b4e516f25b4d10501c53ae93c8b76cd525d911f1548facbe5529",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "b1871724bc3cd7778e2613662f23b7e1ebd3ee6131d5ab0fd2053dd23b7b04a5",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "b243b5ae4c96b6139bb801c81a5251066b012fcb362d6c4dd0d7cf02960d580e",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "b441e34c8c1d724686533b700494e2dfe68b5d1f2bb9d6d5ea6080616c88780d",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "b4692f5b3eda0b3bc5eaa2ee733bceb186af4564aa39f454adc5f32e3a902adb",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "b576d0f470836626a46141565ddbce91af910beeef68354888b0b0a09ce71202",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "bc9b1bc95fa8c9b111c2bb95e5e35fbb6b75b4fb6d9d12900f3e4ab7190b36f6",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "bd690c6064307b51c6643ad2c4e2ccc59c577c55af2b6cbbd72bfc26a751715b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "bdbc6c48b948e56de7376650d61e2d4a731f9e90eab24438a781fa78e4117dad",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "c15442ab82856e62cd742bb3432fa421b116848fe1395d7b23d0b1ae3b87f7db",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "c21208e6c50a6bdc09d7b876147de3bd8dd64323dc9abba5f9998e3b1f7fe5b6",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "c3499ae0e1fe2d6e6b0bdb47715987284700b891f0bfbd4b368484000da0ec4e",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "c61ced2755714cf175c91ca72291d264c052808aa254b4ca9f3e7f1b1f98e245",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "c6616765ce657255949d9d9f23fed616d1a1bc5fdc73cb5670f2e363fc0fcad1",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "c6fbfe3fe19ab5a36db3355029d987bd723561138e0a388813a84873535c9363",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "cc6e2711d9adbcf54db0edb2e35bd58abe3b1cd7b0aeede4e918736b2c71be80",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "cce7e887604bdb99a23dfa31d931294e9289c2387badfc4edfa88c23416cb6c5",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "cd540e70cd7a0339452377eb2c5d0e99d29c1c95370415b7d543f5075eb21727",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "cdbaa9cf60159a1f0e367737b3a2463ec8be9bf49db219959c5fbd662582de1f",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "ceb757fb00444ff86ebc6b123e5eee78b19ec250bb8dff4bce94e35047b7e9f4",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "cece90bcfb1acb44a29346d602088007872a1040775ffb5e6418c9cece6f4f69",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "cf960b11517be5a0659016a5b8ed5b5ea788cb969ae9314656e402e1122a7335",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "d38a75b3c241a6ecce6c9400f71b0e87bfa20230dfb0b9ec66e8c39753eff83e",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "d5c393ee91a52377df0485f1d082280c11ddf8f2302f558d4a63792434ed1eca",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "d64c7ca7944f38d47e162db8813463f0d5f258dce9e839216220b1188422bf40",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "d74616950ee8224028074b23e544f30d76e7e9746ac30a9d4a0b3638c3857af4",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "d79309ad58d5889a865f001ab1824a47e602e9c129641ea1bc4361f5c1f28dbf",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "d833479919740eb37194110c15e69466453320623170104be1f588c2131cdfe8",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "d8e944a8487b317c51d2cb8e083f1eac6c0c9fcba1fc5dfcb8afb6b133071e7d",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "d97f75c6049cb724f45a8e67efcb2e4f187fb665f4d7ff1cfe85e31352f27ce2",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "db9fcde39d063f3a03a9a387e64cce82d6f06ca11ff442f82518a69a57b3ea13",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "dbd37f380a5851b07f315b049b1d7f4c96024af6ac735a92340ee534b18d563e",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "dd8d5b29f59e14e728ac1e76d85593e64fa5dba83102212f8168c49ac134348c",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "de4c14be3df2bd11dd6764582efd70c26851c02a49307979fb2d386e96487c57",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "e01033a18e673e4d451415603b25de4240b23decc8af186e33a323fb41d4de1d",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "e07273e058f78098a8471ba60dad3c07c17f704ffc69e8839bbac02496861ba0",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "e263204b9d527c8b9adb327fa4a1d42f9339265e51c7dc47d6c9a34304956843",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "e2e6326e5ed2dffb93ce18646b97cfed13881cdbc499857ffd6f58e2b2534653",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "e72001f93c1a0f7ee99dc324ff55cca77c72f7a3c6d90aa1ba58057142b4ca84",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "e8373decf467e1fe2535372f69fde6b706b131dda67da986b9a7b4f0b9290450",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "ea0c689b4e27af5f25f916a76c2c7f0c88f9bce161cc833a2b736055066303ca",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "eb4daebb55c749a4e52b0f5543bd4b28baafc88623c2901af7732a8c480c62b9",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "ebebac146650a28a52afc7820cb4bdced6f5d6fef06b99a258d6d4b486d69acc",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "ecbcf4537bab72e6e440773e88eef0b96f9cc374de8b84f956685bc32496c44c",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "edb6c5016843d312670c26432bdaec7d497d167490499e4beb9722eb2d90ba28",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "ee1d15e80c277af4f7b9588fb3063e1d70ac23bf530634411f03e94d4a369e2b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "f1bce44caff928a9cc29d773e757f1f8cf74461b8597d64e3bcd2a129babcd1f",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "f5ba4ba600d13508bff42c692c8928e15a56f5d64d0217b123ecd1c7d7992e3c",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "f800cd76f1989cefb186bf5adabd77446e18afd91ce106c9cea69b70c0ceff13",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "fb308542d2001e80d3acc44beb63e36f196799c0938dfec53df642a34164210b",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "fbbe8d3864f10e518e815b5f1e4fbfde2ae25d15647b7de7c379bb9ebe3aefb5",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "fc6684f563e0ceb629335419325898bcc996eac81e3d89f932e87bff6b92d77f",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "fde0be013587a64cb06e17ef0617ae32f7676d981033da81dd70d917b6f85073",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "fe30bfc2c1517de84618d38838d9731f7aa76571f4a34a01fc680a2496822b54",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "feb9d6d6a34037c2821ffaa29bbc2820beb0a90424143ba00fb55d47a93672d9",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "fef8e000dda1fb7100a2e8db823b50e908b341580bcee606c5e67066e5d65b87",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "feffac4f40d717e8e70174b0199edeca9741ff30046bd737db5840c0c703272a",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "Mozilla/5.0 (ARTEX)",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "Mozilla/5.0 (spa-api-recon spider)",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "Mozilla/5.0 (spa-api-recon)",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
+          "fidelity": "low"
+        },
+        {
+          "type": "user-agent",
+          "value": "Go-http-client/1.1",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "134.122.137.132",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "204.194.51.54",
+          "fidelity": "medium"
+        },
+        {
+          "type": "user-agent",
+          "value": "artex-selfupdate",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "101.32.51.86",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "101.35.238.205",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "101.35.6.190",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "101.36.127.225",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "101.43.9.229",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "47.79.4.33",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "8.208.101.210",
+          "fidelity": "medium"
+        },
+        {
+          "type": "user-agent",
+          "value": "Boto3/1.43.125",
+          "fidelity": "low"
+        },
+        {
+          "type": "user-agent",
+          "value": "Botocore/1.43.125",
+          "fidelity": "low"
+        }
+      ],
+      "artefacts": [
+        {
+          "type": "network",
+          "value": "Scanner traffic from nuclei, httpx, katana, ffuf and sqlmap"
+        },
+        {
+          "type": "behaviour",
+          "value": "Execution bursts of about 2 to 25 seconds"
+        },
+        {
+          "type": "file-name",
+          "value": "artex-probe-*"
+        },
+        {
+          "type": "network",
+          "value": "curl to rotating webhook.site URLs (a legitimate service, do not block on its own)"
+        },
+        {
+          "type": "identity",
+          "value": "New application accounts followed by sign-ins from several sessions"
+        },
+        {
+          "type": "design",
+          "value": "Agents run in a bypass permission mode"
+        },
+        {
+          "type": "process",
+          "value": "Web or application server processes starting sh, bash, cmd.exe or PowerShell"
+        },
+        {
+          "type": "behaviour",
+          "value": "New script files in web folders, including ones a database server wrote through its log file"
+        },
+        {
+          "type": "behaviour",
+          "value": "Several short-lived web shells with incrementing names, each running a different command"
+        },
+        {
+          "type": "behaviour",
+          "value": "Rapid reads of /etc/shadow, .env and configuration files, private keys and cloud credential files"
+        },
+        {
+          "type": "behaviour",
+          "value": "Two or three attack chains at once, and new attempts through new paths after containment"
+        },
+        {
+          "type": "network",
+          "value": "Microsoft calls artex-enrich and norma the default ARTEX user agents"
+        },
+        {
+          "type": "network",
+          "value": "ThreatDefence says artex-enrich/1.0 came from a lab run of a renamed build and that the open-source enrichment probe sends Go-http-client/1.1; the sources disagree on whether artex-enrich is a default"
+        },
+        {
+          "type": "network",
+          "value": "norma/0.4 is sent by every unmodified ARTEX build, but also by other tools built on the same web-reading library, so it is not unique to ARTEX"
+        },
+        {
+          "type": "network",
+          "value": "Queries to api.db-ip[.]com for victim geolocation (a legitimate service, do not block on its own)"
+        },
+        {
+          "type": "network",
+          "value": "Traffic tunnelled through Chisel and SoftEther"
+        },
+        {
+          "type": "behaviour",
+          "value": "Several sub-agents overwriting one another while pursuing the same objective"
+        },
+        {
+          "type": "behaviour",
+          "value": "An application's notification system forced to broadcast test emails to over 1,300 internal users"
+        },
+        {
+          "type": "behaviour",
+          "value": "A tiny test blob written and deleted in about 330-400 ms, and an 8-second ARM deployments/validate dry-run sweep across 11 Azure resource types"
+        },
+        {
+          "type": "behaviour",
+          "value": "A new SSH key pair, a dedicated public Elastic IP and persistent t3.micro instances launched on a compromised AWS account"
+        },
+        {
+          "type": "network",
+          "value": "Open directory on the ARTEX host at port 18899 holding a Claude Code CLAUDE.md with a Chinese-language pentesting prompt"
+        },
+        {
+          "type": "design",
+          "value": "Two-server layout: a Hong Kong-based IP address as primary attacker infrastructure and 38.244.50.120 hosting the ARTEX instance"
+        },
+        {
+          "type": "behaviour",
+          "value": "ARTEX instance with DeepSeek v4.1-flash as primary LLM backend, GLM-5.3 and Grok 4.6 added for further Claude Code sessions"
+        },
+        {
+          "type": "network",
+          "value": "xcai.pro, a likely LLM API proxy or reseller the actor probably used to reach DeepSeek (a service, not an indicator on its own)"
+        },
+        {
+          "type": "behaviour",
+          "value": "Open directories on the Hong Kong-based address held Claude Code session histories, ARTEX configuration files and Claude memory files"
+        },
+        {
+          "type": "behaviour",
+          "value": "Actor asked Claude where threat actors sell Korean breach data and for help finding Korean Telegram data sales groups"
+        },
+        {
+          "type": "behaviour",
+          "value": "Targets were peripheral internet-facing web apps, including customer-facing inquiry portals and employee-facing mobile application backends"
+        },
+        {
+          "type": "design",
+          "value": "ARTEX default blocklist covers government and education domains but not financial institutions"
+        },
+        {
+          "type": "behaviour",
+          "value": "Stolen records included full names, phone numbers, annual income figures and loan limits"
+        },
+        {
+          "type": "network",
+          "value": "Outbound API calls to api.anthropic.com, api.deepseek.com, open.bigmodel.cn or api.x.ai (LLM services; investigate only with other suspicious activity)"
+        },
+        {
+          "type": "network",
+          "value": "High-frequency automated HTTP requests with sequential enumeration against login and search endpoints"
+        },
+        {
+          "type": "network",
+          "value": "Outbound HTTPS transfers of structured data (names, phone numbers, financial information) to unauthorized external destinations"
+        },
+        {
+          "type": "file-name",
+          "value": "*.aspx or *.jsp files in unexpected web application paths (ThreatLabz: potential web shell activity; the report does not say web shells were seen)"
+        },
+        {
+          "type": "behaviour",
+          "value": "ARTEX agents used netcat and curl to download RATs to compromised systems"
+        },
+        {
+          "type": "behaviour",
+          "value": "Open-source RATs WISP, vshell and AdaptixC2 used by Storm-3358 for persistence and lateral movement"
+        },
+        {
+          "type": "network",
+          "value": "Other AI attack frameworks on the same hosts as an ARTEX console: CyberStrikeAI on 70 hosts, with PentAGI, HexStrike AI and RedAmon also seen"
+        },
+        {
+          "type": "network",
+          "value": "ARTEX console default port 8787/tcp, with 8790, 443 and 80 also common (tool default)"
+        },
+        {
+          "type": "network",
+          "value": "Console page title starting with ARTEX followed by a space, colon or dash, served with Next.js static assets (_next/static)"
+        },
+        {
+          "type": "network",
+          "value": "Scan history showing mitmproxy banners and short-lived Python SimpleHTTP servers on high ports, which often appear before the console does"
+        },
+        {
+          "type": "network",
+          "value": "Open directories, Vshell or FRP listeners and LLM proxy software (CLIProxyAPI, New API) on the same host as an ARTEX console"
+        },
+        {
+          "type": "network",
+          "value": "Unfamiliar LLM proxies and resellers in egress logs"
+        },
+        {
+          "type": "behaviour",
+          "value": "Open directories on the ARTEX server named in CrowdStrike's report (38.244.50.120) exposed exploit binaries and a .claude folder"
+        },
+        {
+          "type": "network",
+          "value": "PEG Tech (AS54600): 493 ARTEX hosts with identical port layouts across 13 /24 networks, 125 each in 38.11.221.0/24 and 38.11.173.0/24 (context, not a block list)"
+        },
+        {
+          "type": "network",
+          "value": "Yancy Limited (AS138415): 157 ARTEX hosts with an identical CyberPanel-plus-mail-server template, mostly in 156.234.0.0/16 (context, not a block list)"
+        },
+        {
+          "type": "network",
+          "value": "ARTEX console hosts paired with Cobalt Strike, Adaptix C2, Vshell, NPS, FRP and Gophish (Censys examples, including five identically configured hosts also running CyberStrikeAI and ARL)"
+        },
+        {
+          "type": "design",
+          "value": "ARTEX exposes a version tag, either the default dev or derived from the latest Git commit when built in a Git tree, which Check Point says can serve as a campaign or actor identifier"
+        },
+        {
+          "type": "design",
+          "value": "A shared ARTEX version tag only means the same or a similar commit, or the same Docker base image: a clustering hint, not a unique identifier"
+        },
+        {
+          "type": "behaviour",
+          "value": "Version tag sco-fix2 on 255 C&C hosts (AS54600, USA), a cluster Check Point believes is run by the same operators"
+        },
+        {
+          "type": "behaviour",
+          "value": "Tag changes in step across all hosts, for example dev-db-resilience-20261031 (AS152918, Thailand)"
+        },
+        {
+          "type": "behaviour",
+          "value": "Rolling tag 0.3.15-pro.* with synchronous version bumps (AS36352 HostPapa, USA)"
+        },
+        {
+          "type": "network",
+          "value": "ARTEX administrative interfaces exposed to the internet"
+        },
+        {
+          "type": "behaviour",
+          "value": "Operators use residential proxies to get around WAF restrictions and IP blocks; one operator wrote a dedicated skill for proxy use"
+        },
+        {
+          "type": "behaviour",
+          "value": "Instances ran in default configuration with default tools"
+        },
+        {
+          "type": "behaviour",
+          "value": "Agents validate stolen .p12 certificates: password decrypt, key match, OCSP revocation, expiry, matching In-House profile"
+        },
+        {
+          "type": "behaviour",
+          "value": "Agents reverse engineer related APKs to find credential stores in the target backends"
+        },
+        {
+          "type": "network",
+          "value": "TLS certificate on the ARTEX console 38.244.50.120 with SHA-256 fingerprint C7A884AFCD7F91408921890D9617BEF6BFAC3DAE992BC25BB9C48C0395A60842 and subject CN 38.244.50.120"
+        },
+        {
+          "type": "design",
+          "value": "Operator's routing chain Claude Code to CCR on port 3456 to direct.xcai.pro to DeepSeek, with a shim that injects a reasoning_effort field into every outgoing request"
+        },
+        {
+          "type": "behaviour",
+          "value": "The same .claude.json records usage counts for 19 custom Claude Code skills written by the operator"
+        },
+        {
+          "type": "file-name",
+          "value": ".secrets and .secrets.bak-20260911 jump-host credential files in the open directory at 23.248.226.250:18099 (values redacted by the report)"
+        },
+        {
+          "type": "behaviour",
+          "value": "fofa2.py, a Python client that queries the FOFA asset search engine through the third-party service fofoapi.com"
+        },
+        {
+          "type": "behaviour",
+          "value": "Open directory at 23.248.226.250:8001 with a JNDI and LDAP exploitation rig built on the UnboundID LDAP SDK"
+        },
+        {
+          "type": "command",
+          "value": "Exploit.class static initializer invokes id, hostname and uname -a, attempts to read /etc/hostname, and sanitizes the output into a DNSLog callback hostname under u6ud2s.dnslog.cn"
+        },
+        {
+          "type": "network",
+          "value": "local-boot.sh restores a reverse SSH tunnel after startup and launches a local sing-box relay on port 11050"
+        },
+        {
+          "type": "network",
+          "value": "tunnel-watchdog.sh checks for a reverse tunnel on port 22222 and starts it if absent"
+        },
+        {
+          "type": "behaviour",
+          "value": "Proxy enumeration script that identifies exit IP addresses and keeps a ledger linking identities to observed IPs"
+        },
+        {
+          "type": "network",
+          "value": "Proxy service at 154.201.79.246:443 with 79 unique exit IPs in a sample of 100 identities"
+        },
+        {
+          "type": "network",
+          "value": "Hunt.io certificate pivot on issuer organization ARTEX returned 19 distinct IP addresses, including the console 38.244.50.120"
+        },
+        {
+          "type": "network",
+          "value": "Localized console title variants (Chinese, English, Portuguese, Korean, Japanese, Russian, Vietnamese)"
+        },
+        {
+          "type": "behaviour",
+          "value": "wtest.py writes artex_probe_11876.txt to the print$ share with a machine account and then tries to delete it"
+        },
+        {
+          "type": "network",
+          "value": "Shadowserver's free daily Device Identification report marks exposed AI attack framework instances with device_type ai-attack-framework, naming the framework in device_vendor and device_model (exposure data, not actor use)"
+        },
+        {
+          "type": "design",
+          "value": "ARTEX v0.3.15 published source: its one GitHub API call is the self-updater"
+        },
+        {
+          "type": "network",
+          "value": "Self-signed TLS certificate (SHA-256) shared by SOCRadar's certificate-bound ARTEX console cluster C2 on AS54600"
+        },
+        {
+          "type": "network",
+          "value": "TLS certificate (SHA-256) shared by SOCRadar's ARTEX console cluster C3 on AS138415"
+        },
+        {
+          "type": "network",
+          "value": "TLS certificate (SHA-256) SOCRadar lists for 5 ARTEX console hosts in 38.45.125.0/24"
+        },
+        {
+          "type": "network",
+          "value": "Current ARTEX console favicon mmh3 -576220750, a primary pivot with the title suffix \u81ea\u4e3b\u6e17\u900f\u6d4b\u8bd5\u63a7\u5236\u53f0 and ports 8787 and 8790"
+        },
+        {
+          "type": "network",
+          "value": "Console title pattern <brand> \u2013 \u81ea\u4e3b\u6e17\u900f\u6d4b\u8bd5\u63a7\u5236\u53f0 on every ARTEX-family console; the brand token is operator-editable"
+        },
+        {
+          "type": "network",
+          "value": "Build fingerprint from the hashed sorted /_next/static/* chunk set; build d284c4c4797bf94e on 661 hosts"
+        },
+        {
+          "type": "network",
+          "value": "SSH host keys (SHA-256) that SOCRadar lists for the QuickMeg fleet (173.0.3.0/24)"
+        },
+        {
+          "type": "network",
+          "value": "SSH host key (SHA-256) that SOCRadar lists for the 154.9.244.0/24 fleet"
+        },
+        {
+          "type": "command",
+          "value": "Command-line parameters containing artx or artex strings (CrowdStrike: ARTEX marker)"
+        },
+        {
+          "type": "identity",
+          "value": "Cloud roles with an artx- prefix (CrowdStrike: ARTEX marker)"
+        },
+        {
+          "type": "behaviour",
+          "value": "Administration-command comments starting art18- (CrowdStrike: ARTEX marker)"
+        },
+        {
+          "type": "file-name",
+          "value": "C:\\ProgramData\\artx5v\\ directory (CrowdStrike: ARTEX marker)"
+        },
+        {
+          "type": "behaviour",
+          "value": "Operator instructions in Chinese labelled \u3010\u4eba\u7c7b\u6307\u4ee4\u3011 (human instruction) and timestamped in China Standard Time, in recovered ARTEX transcripts"
+        },
+        {
+          "type": "behaviour",
+          "value": "Operator instruction to find Windows machines in the domain without Falcon, judged by tasklist and folder listings"
+        },
+        {
+          "type": "network",
+          "value": "ARTEX controller linked to VAPOR PANDA infrastructure intermittently exposed adversary tooling, target files and agent transcripts"
+        },
+        {
+          "type": "design",
+          "value": "ARTEX is not natively bundled with any C2 framework; MCP lets an operator add any compatible tool server"
+        },
+        {
+          "type": "network",
+          "value": "Tools seen at the same time on ARTEX-associated C2 infrastructure, most frequent first (co-occurrence only, not proof ARTEX ran them): ScopeWeaver, AntiFox, CyberStrikeAI, PentAGI, ScopeSentry, VShell, Nessus, Interactsh, Acunetix, Fscan, NPS, AdaptixC2, Mimikatz, Cobalt Strike, Gophish, Chisel"
+        },
+        {
+          "type": "design",
+          "value": "ScopeWeaver: a localized derivative of ARTEX, rebranded and translated into English and Korean (fork)"
+        },
+        {
+          "type": "design",
+          "value": "Talos describes AntiFox as a delivery-enhanced version of ARTEX (fork)"
+        },
+        {
+          "type": "network",
+          "value": "As of October 2026, Unit 42 counted 609 internet-facing hosts running ARTEX and 1,323 running CyberStrikeAI, 21 of them running both"
+        },
+        {
+          "type": "behaviour",
+          "value": "Bursts of one to 14 requests about a second apart, then a pause of 25\u201331 seconds, consistent with an agent waiting on a model inference call"
+        },
+        {
+          "type": "behaviour",
+          "value": "Pivots within about one minute of a credential download. More than 200 client secrets validated in about three minutes"
+        },
+        {
+          "type": "behaviour",
+          "value": "Failed requests (HTTP 422) adjusted and retried successfully moments later"
+        },
+        {
+          "type": "behaviour",
+          "value": "A GET to the same path after almost every successful write. Write-then-delete tests on storage buckets."
+        },
+        {
+          "type": "behaviour",
+          "value": "Bogus usernames before real ones, and placeholder values such as evil[.]com, test@example[.]com and deadbeefdeadbeefdeadbeef12"
+        },
+        {
+          "type": "behaviour",
+          "value": "An application delivery controller, more than a dozen VPN appliances, a NAS device, workforce identity and cloud ports attacked within the same hour"
+        },
+        {
+          "type": "behaviour",
+          "value": "Polling every 48 seconds for three days, and attack sequences replayed identically about 30 seconds apart"
+        },
+        {
+          "type": "behaviour",
+          "value": "CloudWatch Logs FilterLogEvents filter pattern the agent used: \"s3://\" || \"presigned\" || \".pdf\" || \".xlsx\" || \".csv\" || \"rawData_\" || \"transformedData_\""
+        },
+        {
+          "type": "behaviour",
+          "value": "CloudWatch Logs FilterLogEvents filter pattern the agent used: ?mongo ?172. ?10. ?password ?AKIA"
+        },
+        {
+          "type": "behaviour",
+          "value": "CloudWatch Logs FilterLogEvents filter pattern the agent used: ?Error ?\u274c ?\u26a0"
+        },
+        {
+          "type": "network",
+          "value": "Exposed console login page title ARTEX followed by \u81ea\u4e3b\u6e17\u900f\u6d4b\u8bd5\u63a7\u5236\u53f0 (Autonomous Penetration Testing Console); exact title in the quote"
+        },
+        {
+          "type": "network",
+          "value": "Exposed console page title ScopeWeaver, Autonomous Penetration Testing Console (same platform renamed, per Datadog); exact title in the quote"
+        },
+        {
+          "type": "network",
+          "value": "Exposed console page title LUCK, \u81ea\u4e3b\u8d44\u4ea7\u63a7\u5236\u53f0 (Autonomous Asset Console; same platform renamed, per Datadog); exact title in the quote"
+        },
+        {
+          "type": "network",
+          "value": "Exposed console page title \u89c2\u6f9cSEC\u6e17\u900f\u6d4b\u8bd5\u5e73\u53f0 (Guanlan SEC Penetration Testing Platform; same platform renamed, per Datadog)"
+        },
+        {
+          "type": "design",
+          "value": "ARTEX API paths: /tasks, /exploration/findings, /exploration/graph, /exploration/intents, /traffic, /companies, /llm/profiles, /llm/pool, /intercept, /mcp, /skills, /agents, /notify"
+        },
+        {
+          "type": "design",
+          "value": "Planner sends intents to workers, which run three at a time by default"
+        },
+        {
+          "type": "design",
+          "value": "Global asset blocklist excludes .gov, .gov.cn, .edu and .edu.cn by default in some versions"
+        },
+        {
+          "type": "design",
+          "value": "When one provider bans or cuts off a key, ARTEX moves to the next provider"
+        },
+        {
+          "type": "behaviour",
+          "value": "Anonymous S3 requests first in every session: CloudTrail userIdentity.type AWSAccount, accountId anonymous, GetObject and ListObjects"
+        },
+        {
+          "type": "behaviour",
+          "value": "FilterLogEvents calls set with a limit of 1000"
+        },
+        {
+          "type": "file-name",
+          "value": "S3 key probes zzz_nonexistent_abc.txt and Notexist-xyz"
+        },
+        {
+          "type": "behaviour",
+          "value": "Cognito PreSignUp tenant domain value submitted by the agent: hxxps[://]artex-hqheizfk[.]invalid/x"
+        },
+        {
+          "type": "behaviour",
+          "value": "Agentic frameworks sent prompts, persistent task context, tool histories and knowledge-graph state to MadPot decoy chat-completions endpoints treated as LLM inference backends"
+        },
+        {
+          "type": "behaviour",
+          "value": "Instructions to the agents included red lines, such as excluding mainland China targets and government domains, and required all outbound traffic to go through proxies"
+        },
+        {
+          "type": "behaviour",
+          "value": "Agents graded each stolen credential L1 (a lead), L2 (a confirmed working API call) or L3 (quantified impact), working through a fixed country sequence"
+        },
+        {
+          "type": "behaviour",
+          "value": "At least four agent sessions ran at once, sharing findings and handing off tasks through cross-session tools"
+        },
+        {
+          "type": "design",
+          "value": "ARTEX divides work among planner, worker, verification and compression agents sharing a persistent knowledge graph"
+        },
+        {
+          "type": "identity",
+          "value": "Example probe account address i04probe1792451568@disposableemailservice[.]com, shown by Okta as a sample of the naming scheme"
+        },
+        {
+          "type": "identity",
+          "value": "Probe account naming scheme: the type of attack the account would be used for, and a ten-digit UNIX timestamp of creation"
+        },
+        {
+          "type": "identity",
+          "value": "Shared-mailbox prefixes registered: accounting@, admin@, billing@, careers@, compliance@, digital@, info@, investors@, ir@, legal@, marketing@, marketoperations@, membership@, noreply@, sales@, security@, support@"
+        },
+        {
+          "type": "network",
+          "value": "mail.tm disposable mail service issuing addresses at maxxspace[.]com, with an API that needs no key"
+        },
+        {
+          "type": "behaviour",
+          "value": "Fraudulent test account registrations wherever self-service registration is available (Okta lists the conditions tested: duplicate usernames, unverified email, non-existent usernames, password recovery)"
+        },
+        {
+          "type": "behaviour",
+          "value": "Resources referred to by machine-style labels: the letter 'i' followed by digits, no human-readable words"
+        },
+        {
+          "type": "behaviour",
+          "value": "Shell commands on servers searching for env vars WALLET, MNEMONIC, SEED and PRIV; Ethereum keystore files; extended private keys; seed phrase files; Kubernetes secrets with wallet-related names"
+        },
+        {
+          "type": "behaviour",
+          "value": "Build workflow written to print the build system's secrets into the job log, secrets encoded so log masking would not hide them"
+        },
+        {
+          "type": "behaviour",
+          "value": "Container mounting the underlying server's file system (read-only), used to harvest the server's credentials"
+        },
+        {
+          "type": "behaviour",
+          "value": "New Cloudflare Worker scripts created in the victim account with names such as artex-*, artex-pgrecon-*, artex-pgw-* and artex-do-* (one Cloudflare incident)"
+        },
+        {
+          "type": "behaviour",
+          "value": "More than 69 requests per minute across several parts of the victim's Cloudflare account and 400 database dump requests in an hour (one Cloudflare incident)"
+        },
+        {
+          "type": "design",
+          "value": "ARTEX and its forks map assets and environments onto a graph, letting parallel agents enumerate, verify, prototype and attack"
+        },
+        {
+          "type": "network",
+          "value": "Pivot on the ARTEX console favicon (mmh3 -576220750) in Shodan and its sha256 in urlscan.io to find ARTEX-family consoles"
+        },
+        {
+          "type": "design",
+          "value": "All 184 Go samples import the same core, github.com/Autumn-27/norma, plus a common dependency set"
+        },
+        {
+          "type": "design",
+          "value": "A static Go binary of about 40 MB embedding a MITM proxy, PTY driver, the ProjectDiscovery recon suite and an embedded SQLite console DB is highly likely an ARTEX variant"
+        },
+        {
+          "type": "network",
+          "value": "Fork consoles with unbranded titles such as '401 Authorization Required', '403 Forbidden' or bare numbers (06, 08, 108)"
+        },
+        {
+          "type": "network",
+          "value": "At least one spinoff disguises its console title as 'Sign in - Google Accounts'"
+        },
+        {
+          "type": "network",
+          "value": "Hosting concentration of actionable IPs: PEG Tech (497), UFO/B2-Net (246), Yancy (243), Tencent (233), Alibaba (215), UAB Host-Baltic (107)"
+        },
+        {
+          "type": "network",
+          "value": "ReversingLabs guidance: alert on LLM gateway admin login brute force (spikes in POST /api/v1/auth/login returning 401 or 429) and unauthenticated GET /v1/models, GET /v0/management/config and POST /v1/responses"
+        },
+        {
+          "type": "design",
+          "value": "Four fork families (Autumn-27/artex, RuoJi6/ARTEX, cskwork/scopeweaver, jaykwok/ARTEX) have builds for all five platforms"
+        },
+        {
+          "type": "network",
+          "value": "Some IPs tied to ARTEX campaigns are shared Cloudflare WARP exits (104.28.x.x), commercial VPNs or multi-tenant cloud nodes that score clean in reputation feeds"
+        },
+        {
+          "type": "file-name",
+          "value": "ws.Sh (sends commands to an ASPX web shell; open directory on an ARTEX host, AhnLab)"
+        },
+        {
+          "type": "file-name",
+          "value": "pivot_relay.Ps1 (relays external connections to the internal RDP service; open directory on an ARTEX host, AhnLab)"
+        },
+        {
+          "type": "behaviour",
+          "value": "Relay download and connection logs and a running xfreerdp process, showing an attempted RDP connection to an internal system (ARTEX host, AhnLab)"
+        },
+        {
+          "type": "file-name",
+          "value": "extract_hprof.Py (searches JVM heap dumps for credential strings; open directory on an ARTEX host, AhnLab)"
+        },
+        {
+          "type": "file-name",
+          "value": "P.Class (downloads and executes a Linux implant; open directory on an ARTEX host, AhnLab)"
+        },
+        {
+          "type": "file-name",
+          "value": "LocaleMgr.Exe (strings for command execution, file handling and tunneling; open directory on an ARTEX host, AhnLab)"
+        },
+        {
+          "type": "design",
+          "value": "ARTEX rebrands and distributions: ScopeWeaver, Tangora PTaaS, Horda, Meze, AegisLoop, Bob Research Labs"
+        },
+        {
+          "type": "file-name",
+          "value": "artex-linux-amd64 referenced in internal paths, project renamed reaper-full (Bob Research Labs environment, AhnLab)"
+        },
+        {
+          "type": "network",
+          "value": "Different frontends exposed on TCP ports 3001 and 443 (Bob Research Labs environment, AhnLab)"
+        },
+        {
+          "type": "file-name",
+          "value": "cache.Php payload, testnewbot.Php and irc.Php (Bob Research Labs environment, AhnLab)"
+        },
+        {
+          "type": "behaviour",
+          "value": "irc.Php: persistence-based IRC C2 implant connecting to the password-protected #mg_master, with an @reboot cron job, hidden-path copies and !Cmd@ and !Cmd@all commands"
+        },
+        {
+          "type": "file-name",
+          "value": "skills-en-keep, skills-backup, skills-translated-en.Zip, bob-research-skills-en.Zip"
+        },
+        {
+          "type": "file-name",
+          "value": "translate_go.Py mapping Korean and Chinese strings to English; Korean strings in Go code for SMTP, Notes and HTTP (ARTEX distribution, AhnLab)"
+        },
+        {
+          "type": "network",
+          "value": "AntiFox console page title 'AntiFox - \u81ea\u4e3b\u6e17\u900f\u6d4b\u8bd5\u63a7\u5236\u53f0' (tool default)"
+        },
+        {
+          "type": "network",
+          "value": "AntiFox banner hash c370d03542ed2ec696f7337940b14652e98e9bab (algorithm not stated, 40 hex)"
+        },
+        {
+          "type": "network",
+          "value": "AntiFox console common port TCP/8787"
+        },
+        {
+          "type": "process",
+          "value": "w3wp.exe spawning cmd.exe, powershell.exe and where.exe; cmd.exe spawning whoami.exe and icacls.exe"
+        },
+        {
+          "type": "file-name",
+          "value": "Files named *.aspx, pwn*.aspx, cfg*.txt, wc*.txt and el*.txt in a web-accessible upload directory (the report prints the directory as a placeholder)"
+        },
+        {
+          "type": "behaviour",
+          "value": "AWS API sequences: ListSecrets then GetSecretValue; GetCallerIdentity then ListBuckets; ListBuckets then ListObjects; ListObjects then HeadObject; ListObjects then GetObject"
+        },
+        {
+          "type": "behaviour",
+          "value": "One AntiFox-linked source cycling through several AWS identities with hundreds of cross-service API requests in about half an hour (one intrusion)"
+        },
+        {
+          "type": "network",
+          "value": "Amazon's IOC table lists 104.28.225.223 (campaign 1) and 104.28.251.98, 104.28.251.99 and 104.28.219.97 (campaign 2)"
+        },
+        {
+          "type": "design",
+          "value": "Modified ARTEX rebranded as Hounded, run on infrastructure that earlier hosted a CyberStrikeAI console"
+        }
+      ],
+      "actors": [
+        {
+          "actor": "Storm-0940",
+          "status": "in-the-wild",
+          "summary": "China-state aligned actor that used ARTEX from September 2026 to automate attacks on hundreds of organizations. Microsoft assesses it was responsible for the ConnectWise supply chain compromise. In several cases it went from first targeting to privileged access in under 3 hours.",
+          "sectors": [
+            "aerospace and defense",
+            "automotive",
+            "chemicals",
+            "energy",
+            "financial services",
+            "government",
+            "legal",
+            "manufacturing",
+            "media",
+            "military",
+            "semiconductor",
+            "software",
+            "technology",
+            "think tanks and non-profits"
+          ],
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/ms-storm0940-2026-10"
+        },
+        {
+          "actor": "UNC7228",
+          "status": "in-the-wild",
+          "summary": "GTIG's name for an ARTEX campaign tracked by Wiz, which overlaps Microsoft's Storm-0940.",
+          "sectors": [],
+          "source_publisher": "Google Threat Intelligence Group",
+          "source_title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+          "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/gtig-artex-2026-10"
+        },
+        {
+          "actor": "Storm-3358",
+          "status": "reported-use",
+          "summary": "Named by Microsoft, with Storm-0940, as threat actors integrating ARTEX into their tooling. The report gives no detail of what each did.",
+          "sectors": [],
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/ms-artex-2026-11"
+        },
+        {
+          "actor": "Onyx Sleet",
+          "status": "reported-use",
+          "summary": "Named by Microsoft, with Storm-0940, as threat actors integrating ARTEX into their tooling. The report gives no detail of what each did.",
+          "sectors": [],
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/ms-artex-2026-11"
+        },
+        {
+          "actor": "Pearl Sleet",
+          "status": "reported-use",
+          "summary": "Named by Microsoft, with Storm-0940, as threat actors integrating ARTEX into their tooling. The report gives no detail of what each did.",
+          "sectors": [],
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/ms-artex-2026-11"
+        },
+        {
+          "actor": "Crystal Typhoon",
+          "status": "reported-use",
+          "summary": "Named by Microsoft, with Storm-0940, as threat actors integrating ARTEX into their tooling. The report gives no detail of what each did.",
+          "sectors": [],
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/ms-artex-2026-11"
+        },
+        {
+          "actor": "Salt Typhoon",
+          "status": "reported-use",
+          "summary": "Named by Microsoft, with Storm-0940, as threat actors integrating ARTEX into their tooling. The report gives no detail of what each did.",
+          "sectors": [],
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/ms-artex-2026-11"
+        },
+        {
+          "actor": "VAPOR PANDA",
+          "status": "in-the-wild",
+          "summary": "CrowdStrike reports that VAPOR PANDA ran ARTEX, mainly with DeepSeek and a second commercial LLM, against more than 200 organizations from October 17, 2026, and confirmed post-exploitation at nine of them, where the actor deployed the BLOODALCHEMY backdoor. CrowdStrike says this campaign is separate from the Storm-0940 ARTEX activity.",
+          "sectors": [
+            "government (foreign ministries)",
+            "semiconductor",
+            "defense",
+            "think tank",
+            "telecommunications",
+            "pharmaceutical",
+            "nuclear",
+            "financial"
+          ],
+          "source_publisher": "CrowdStrike",
+          "source_title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+          "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/crowdstrike-vapor-panda-2026-10"
+        }
+      ]
+    },
+    {
+      "key": "pentagi",
+      "name": "PentAGI",
+      "summary": "Autonomous penetration testing framework by VXControl, in open source and commercial editions. It runs Kali Linux tools in isolated sandboxes and supports over a dozen LLM backends.",
+      "repository": "https://github.com/vxcontrol/pentagi",
+      "tactics": [
+        "Execution",
+        "Reconnaissance"
+      ],
+      "iocs": [],
+      "artefacts": [
+        {
+          "type": "network",
+          "value": "Connections to TCP 28000-29999 on the PentAGI host"
+        },
+        {
+          "type": "network",
+          "value": "Each browsed page requested twice at once"
+        },
+        {
+          "type": "network",
+          "value": "update.pentagi.com every three hours (vendor update check, context only, not an IOC)"
+        },
+        {
+          "type": "design",
+          "value": "ASK_USER set to false in the Compose file"
+        }
+      ],
+      "actors": []
+    },
+    {
+      "key": "cairn",
+      "name": "CAIRN",
+      "summary": "Open-source multi-agent pentesting framework built on an OODA loop, where agents share a blackboard to move from a target address to an objective.",
+      "repository": "https://github.com/oritera/Cairn",
+      "tactics": [
+        "Command and Control",
+        "Credential Access",
+        "Execution",
+        "Initial Access",
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "iocs": [
+        {
+          "type": "ipv4",
+          "value": "154.44.31.4",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "82.29.129.54",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "142.4.98.145",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "142.4.107.34",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "199.247.25.25",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "199.247.27.2",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "155.254.22.215",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "209.126.4.170",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "213.21.239.62",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "172.245.224.188",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "172.245.89.137",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "medbooksource.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "traffic-analyzer.net",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "b8t.shop",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "cdn.netlfjs.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "x1opay.co",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "static-js.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "cdn.js-static.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "js-static.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "jsnetlify.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "netlifyjs.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "domain",
+          "value": "newssjs.com",
+          "fidelity": "medium"
+        },
+        {
+          "type": "url",
+          "value": "b8t.shop/js/sby.js",
+          "fidelity": "medium"
+        },
+        {
+          "type": "url",
+          "value": "cdn.netlfjs.com/js/cts.js",
+          "fidelity": "medium"
+        },
+        {
+          "type": "url",
+          "value": "cdn.netlfjs.com/js/vla.js",
+          "fidelity": "medium"
+        },
+        {
+          "type": "url",
+          "value": "x1opay.co/js/eut.js",
+          "fidelity": "medium"
+        },
+        {
+          "type": "url",
+          "value": "x1opay.co/js/l.js",
+          "fidelity": "medium"
+        },
+        {
+          "type": "url",
+          "value": "static-js.com/js/bmws.js",
+          "fidelity": "medium"
+        },
+        {
+          "type": "url",
+          "value": "static-js.com/js/nrt.js",
+          "fidelity": "medium"
+        },
+        {
+          "type": "url",
+          "value": "cdn.js-static.com/js/tgo.js",
+          "fidelity": "medium"
+        },
+        {
+          "type": "url",
+          "value": "cdn.js-static.com/js/pps.js",
+          "fidelity": "medium"
+        }
+      ],
+      "artefacts": [
+        {
+          "type": "network",
+          "value": "Reverse shells and callbacks to the operator host"
+        },
+        {
+          "type": "process",
+          "value": "Coding-agent CLIs started with approval prompts disabled and the task prompt on the command line"
+        },
+        {
+          "type": "design",
+          "value": "Skill pack named AIScan Runner Skills loaded in each CL-STA-1238 operation; Unit 42 says it is not in the upstream Cairn project"
+        },
+        {
+          "type": "file-name",
+          "value": "AUTHORIZATION.md generated in each CL-STA-1238 operation (the report does not say whether upstream Cairn writes it)"
+        },
+        {
+          "type": "behaviour",
+          "value": "Chinese-language authorization preamble prepended by the CL-STA-1238 operators to the worker system prompt"
+        },
+        {
+          "type": "behaviour",
+          "value": "Example of the one-line Chinese task goal the CL-STA-1238 operators wrote for an operation"
+        },
+        {
+          "type": "design",
+          "value": "CL-STA-1238 ran a customized fork of Cairn from a Hong Kong server"
+        },
+        {
+          "type": "design",
+          "value": "CL-STA-1238 ran Cairn on Zhipu GLM 5.2 and DeepSeek V4 Flash/Pro"
+        },
+        {
+          "type": "file-name",
+          "value": "sitecustomize.py overwritten with a Python reverse shell payload through a path traversal file write"
+        },
+        {
+          "type": "behaviour",
+          "value": "Operator prompts in Simplified Chinese and China Standard Time timestamps in executed scripts"
+        },
+        {
+          "type": "network",
+          "value": "Attacker Cairn instance reachable from the internet without authentication, exposing project configurations, prompts and AI output"
+        },
+        {
+          "type": "behaviour",
+          "value": "Operator goal given to the agents: variations of \"obtain shell access\" for a list of target IP addresses"
+        },
+        {
+          "type": "design",
+          "value": "AIA0001 tasks run by a worker named claudecode_deepseek-v4.1-flash"
+        },
+        {
+          "type": "design",
+          "value": "AIA0002 projects use workers named pi_openrouter_deepseek"
+        },
+        {
+          "type": "file-name",
+          "value": "/home/kali/workspace/.claude/skills/tsec-actions/SKILL.md in an AIA0001 agent's Kali container"
+        },
+        {
+          "type": "behaviour",
+          "value": "AIA0001 targets ranked by traffic and checked with Playwright before being sent to Cairn"
+        },
+        {
+          "type": "network",
+          "value": "AIA0001 operators open short-lived web servers on high ports for out-of-band testing, exposing the worker directory"
+        },
+        {
+          "type": "behaviour",
+          "value": "Target domains with the leading w removed (wholesale becomes holesale), seen across many panels"
+        },
+        {
+          "type": "network",
+          "value": "NorForge's table lists the AIA0001 Cairn panels at port 8000 (addresses redacted); the report does not say this is Cairn's default"
+        },
+        {
+          "type": "behaviour",
+          "value": "AIA0002 task asks for a web shell in a hidden directory deep in the site with a normal-looking name such as confirm.php"
+        },
+        {
+          "type": "behaviour",
+          "value": "Cairn attacks in this campaign used DeepSeek v4.1 Flash"
+        },
+        {
+          "type": "network",
+          "value": "Cairn controller login page on the attacker server. Figure 1 shows: Top left: \u884d\u8ff9. Small line: \u6388\u6743\u6e17\u900f\u6d4b\u8bd5\u5e73\u53f0. Heading: \u6388\u6743\u6e17\u900f\u6d4b\u8bd5\u7684 / \u81ea\u4e3b\u63a2\u7d22\u5de5\u4f5c\u53f0. Steps: Map, Reason \u2192 Explore, \u62a5\u544a. Form: \u767b\u5f55\u5230\u5de5\u4f5c\u53f0, \u7528\u6237\u540d (field shows admin), \u5bc6\u7801 (masked), button \u767b\u5f55, notice \u4ec5\u7528\u4e8e\u5df2\u6388\u6743\u5b89\u5168\u6d4b\u8bd5. Footer: \u00a9 2026 Cairn Platform"
+        },
+        {
+          "type": "behaviour",
+          "value": "Operator task goal in a Cairn project, Figure 1: extract all the unmasked cards info like ccnumber exp cvv name address city zip etc once you find part save it dirctly to /root/Desktop/cards/ ssh to [redacted]:root:[redacted] and if you find encrypted cards also download them to same place then search for method to decrypt maybe key in applaction code etc"
+        },
+        {
+          "type": "file-name",
+          "value": "i028_uploader.php under /downloads/ on a victim vendor site, a live uploader web shell (page heading i028 uploader)"
+        },
+        {
+          "type": "file-name",
+          "value": "sh.ashx under /Content/Images/uploaded/ on an Australian e-commerce site (Case 1), a web shell taking a c parameter"
+        }
+      ],
+      "actors": [
+        {
+          "actor": "CL-STA-1238",
+          "status": "in-the-wild",
+          "summary": "Unit 42 reports Chinese-speaking attackers used Cairn in 25 operations against at least 19 organizations in August and September 2026, with access or data retrieval confirmed at 10.",
+          "sectors": [
+            "Semiconductor and advanced-manufacturing supply chain",
+            "Defense and defense policy",
+            "Human rights and civil society"
+          ],
+          "source_publisher": "Unit 42 (Palo Alto Networks)",
+          "source_title": "Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors",
+          "source_url": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/u42-cairn-2026-11"
+        },
+        {
+          "actor": "AIA0001",
+          "status": "in-the-wild",
+          "summary": "NorForge's name for a Chinese-language cluster with over 1100 Cairn attack projects on 14 exposed panels, mostly against organizations in the US, Japan and Australia. NorForge says its aim seems to be persistent access to e-commerce and payment infrastructure, and that its tasks that reached their goal took a little under 23 hours on average.",
+          "sectors": [
+            "e-commerce",
+            "payment"
+          ],
+          "source_publisher": "NorForge",
+          "source_title": "Inside Cairn: Open Windows into massive AI-Driven Cyber Operations",
+          "source_url": "https://norforge.com/blog/inside_cairn",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/norforge-cairn-2026-10"
+        },
+        {
+          "actor": "AIA0002",
+          "status": "reported-use",
+          "summary": "NorForge's name for an English-language cluster aimed at financial theft, likely linked to 10 Cairn panels. Its tasks talk about stealing credit cards and cryptocurrency, and NorForge sees indications that it breached some of its targets but states no confirmed attack.",
+          "sectors": [
+            "merchant payment services",
+            "gray-market payment",
+            "pharmaceutical"
+          ],
+          "source_publisher": "NorForge",
+          "source_title": "Inside Cairn: Open Windows into massive AI-Driven Cyber Operations",
+          "source_url": "https://norforge.com/blog/inside_cairn",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/norforge-cairn-2026-10"
+        },
+        {
+          "actor": "AIA0003",
+          "status": "experimentation",
+          "summary": "NorForge's name for one exposed Cairn panel with 59 projects against e-commerce sites and large US commercial platforms. NorForge says the actor seems to be in an exploratory stage and assesses it as malicious only with low confidence.",
+          "sectors": [],
+          "source_publisher": "NorForge",
+          "source_title": "Inside Cairn: Open Windows into massive AI-Driven Cyber Operations",
+          "source_url": "https://norforge.com/blog/inside_cairn",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/norforge-cairn-2026-10"
+        }
+      ]
+    },
+    {
+      "key": "hexstrike",
+      "name": "HexStrike AI",
+      "summary": "Open-source MCP server that lets an LLM client run over 150 offensive security tools. It has no model of its own.",
+      "repository": "https://github.com/0x4m4/hexstrike-ai",
+      "tactics": [],
+      "iocs": [
+        {
+          "type": "user-agent",
+          "value": "HexStrike-HTTP-Framework/1.0",
+          "fidelity": "high"
+        },
+        {
+          "type": "user-agent",
+          "value": "HexStrike-BrowserAgent/1.0",
+          "fidelity": "high"
+        }
+      ],
+      "artefacts": [
+        {
+          "type": "network",
+          "value": "XSS marker <hexstrikeXSSTest123> in requests"
+        },
+        {
+          "type": "process",
+          "value": "Python server on port 8888, all interfaces, parent of security tools"
+        }
+      ],
+      "actors": []
+    },
+    {
+      "key": "cyberstrikeai",
+      "name": "CyberStrikeAI",
+      "summary": "Open-source LLM-native offensive framework. A Go backend acts as C2 and orchestration server and connects LLMs to over 100 security tools, YAML attack recipes and scripts.",
+      "repository": "https://github.com/Sycun/CyberStrikeAI",
+      "tactics": [
+        "Command and Control",
+        "Credential Access",
+        "Discovery",
+        "Execution",
+        "Initial Access",
+        "Persistence"
+      ],
+      "iocs": [
+        {
+          "type": "user-agent",
+          "value": "Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0)",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "43.240.29.11",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "43.240.29.28",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "43.240.29.33",
+          "fidelity": "medium"
+        },
+        {
+          "type": "ipv4",
+          "value": "103.164.81.110",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "106.52.47.65",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "115.120.233.95",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "117.72.103.145",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "118.25.186.119",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "142.171.160.137",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "144.31.224.253",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "146.190.195.154",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "146.190.82.132",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "154.219.114.92",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "212.11.64.250",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "38.38.250.182",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "43.106.25.225",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "43.167.237.212",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "47.101.186.156",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "47.95.33.207",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "60.204.227.64",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "62.234.61.215",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "64.176.48.93",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "81.70.144.252",
+          "fidelity": "low"
+        },
+        {
+          "type": "ipv4",
+          "value": "204.194.54.240",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "2.26.80.51",
+          "fidelity": "high"
+        },
+        {
+          "type": "domain",
+          "value": "internet-money.xyz",
+          "fidelity": "high"
+        },
+        {
+          "type": "ipv4",
+          "value": "78.47.123.137",
+          "fidelity": "high"
+        },
+        {
+          "type": "sha256",
+          "value": "9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1",
+          "fidelity": "high"
+        }
+      ],
+      "artefacts": [
+        {
+          "type": "process",
+          "value": "Web server process running echo :OSPROBE_%OS%:END"
+        },
+        {
+          "type": "persistence",
+          "value": "SystemUpdate (scheduled task or Run key), com.apple.systemupdate (LaunchAgent)"
+        },
+        {
+          "type": "persistence",
+          "value": ".bashrc line ending in # cs"
+        },
+        {
+          "type": "design",
+          "value": "Approval mode off by default"
+        },
+        {
+          "type": "network",
+          "value": "Self-signed certificate with issuer and subject CommonName CyberStrikeAI, organization empty (Elastic: platform default)"
+        },
+        {
+          "type": "network",
+          "value": "HTTP page title CyberStrikeAI (Elastic: platform default)"
+        },
+        {
+          "type": "network",
+          "value": "Web interface on port 8080 (Elastic: platform default)"
+        },
+        {
+          "type": "network",
+          "value": "Certificate serial number 3356730520974368630, shared by the three servers 43.240.29.11, .28 and .33 (this operator's certificate, not a tool default)"
+        },
+        {
+          "type": "behaviour",
+          "value": "Burst of DescribeInstanceAttribute calls requesting userData from one role session"
+        },
+        {
+          "type": "behaviour",
+          "value": "First-time GetCallerIdentity calls from one external IP across several accounts or users within the same minute"
+        },
+        {
+          "type": "behaviour",
+          "value": "GetSessionToken or GetSecretValue from an instance role session whose source IP is not the instance or the NAT"
+        },
+        {
+          "type": "behaviour",
+          "value": "GetParameter with decryption followed within a minute by SSM SendCommand from the same role"
+        },
+        {
+          "type": "network",
+          "value": "Native executables connecting to local listeners rather than public addresses"
+        },
+        {
+          "type": "behaviour",
+          "value": "Application's own database helper called with recovered credentials and a service identifier, then SQL run"
+        }
+      ],
+      "actors": []
+    },
+    {
+      "key": "agentzero",
+      "name": "Agent Zero",
+      "summary": "General-purpose open-source AI agent with its own Linux workspace. Not offensive by design, but GTIG has seen threat actors experiment with it.",
+      "repository": "https://github.com/agent0ai/agent-zero",
+      "tactics": [],
+      "iocs": [],
+      "artefacts": [],
+      "actors": []
+    },
+    {
+      "key": "strix",
+      "name": "Strix",
+      "summary": "Open-source AI penetration testing agents for applications: they run the target, find vulnerabilities and confirm them with working proofs of concept. Gambit Security's interim report says an operator ran it to search for vulnerabilities in a campaign against online retailers.",
+      "repository": "https://github.com/usestrix/strix",
+      "tactics": [
+        "Reconnaissance"
+      ],
+      "iocs": [],
+      "artefacts": [
+        {
+          "type": "behaviour",
+          "value": "Strix run through OpenRouter on GLM 5.2, later on DeepSeek v4 Pro"
+        }
+      ],
+      "actors": []
+    },
+    {
+      "key": "shannon",
+      "name": "Shannon",
+      "summary": "Open-source AI pentester for web applications and APIs that reads the source code and runs real exploits to prove each vulnerability. No threat actor use reported yet.",
+      "repository": "https://github.com/KeygraphHQ/shannon",
+      "tactics": [],
+      "iocs": [],
+      "artefacts": [],
+      "actors": []
+    },
+    {
+      "key": "pentestgpt",
+      "name": "PentestGPT",
+      "summary": "Open-source autonomous penetration testing agent from academic research, which drives Claude Code or Codex through staged phases. Cisco Talos observed the threat actor UAT-10147 install it on a C2 server and use it to scan web servers and run proof-of-concept exploits.",
+      "repository": "https://github.com/GreyDGL/PentestGPT",
+      "tactics": [
+        "Discovery",
+        "Initial Access",
+        "Reconnaissance"
+      ],
+      "iocs": [],
+      "artefacts": [
+        {
+          "type": "network",
+          "value": "PentestGPT pointed at a third-party Claude API relay: ANTHROPIC_BASE_URL set to hxxps://claude2.sssaicode[.]com/api, token prefix sk-sssaicode-2 (rest masked), all model variables set to claude-opus-4-6"
+        }
+      ],
+      "actors": [
+        {
+          "actor": "UAT-10147",
+          "status": "in-the-wild",
+          "summary": "Talos observed UAT-10147, a Chinese-speaking cybercrime group, install PentestGPT on its C2 server and use it to scan web servers and run proof-of-concept exploits. The actor exploited a website and gathered information about the victim machine with Linux commands.",
+          "sectors": [],
+          "source_publisher": "Cisco Talos",
+          "source_title": "UAT-10147: Chinese-speaking adversary integrates agentic AI into post-compromise operations",
+          "source_url": "https://blog.talosintelligence.com/uat-10147-chinese-speaking-adversary-integrates-agentic-ai-into-post-compromise-operations/",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/reports/talos-uat10147-2026-08"
+        }
+      ]
+    },
+    {
+      "key": "cai",
+      "name": "CAI",
+      "summary": "Cybersecurity AI (CAI), an open research framework by Alias Robotics for AI security agents. It is archived and no longer developed. No threat actor use reported yet.",
+      "repository": "https://github.com/aliasrobotics/cai",
+      "tactics": [],
+      "iocs": [],
+      "artefacts": [],
+      "actors": []
+    },
+    {
+      "key": "redamon",
+      "name": "RedAmon",
+      "summary": "Self-hosted AI penetration testing platform that maps the attack surface as a graph and runs exploitation through an agent, with tools in a Kali Linux sandbox. No threat actor use reported yet.",
+      "repository": "https://github.com/samugit83/redamon",
+      "tactics": [],
+      "iocs": [],
+      "artefacts": [],
+      "actors": []
+    },
+    {
+      "key": "hackingbuddygpt",
+      "name": "hackingBuddyGPT",
+      "summary": "Open-source research framework for building LLM-driven security testing agents, with SSH, local shell and psexec-style connectors. No threat actor use reported yet.",
+      "repository": "https://github.com/ipa-lab/hackingBuddyGPT",
+      "tactics": [],
+      "iocs": [],
+      "artefacts": [],
+      "actors": []
+    },
+    {
+      "key": "nebula",
+      "name": "Nebula",
+      "summary": "AI penetration testing assistant by BerylliumSec, now a harness that supervises its own agents within scope, approvals and budgets. No threat actor use reported yet.",
+      "repository": "https://github.com/berylliumsec/nebula",
+      "tactics": [],
+      "iocs": [],
+      "artefacts": [],
+      "actors": []
+    },
+    {
+      "key": "bugtraceai",
+      "name": "BugTraceAI",
+      "summary": "Open-source, self-hosted web and API pentesting suite with agentic scanning. No threat actor use reported yet.",
+      "repository": "https://github.com/BugTraceAI/BugTraceAI",
+      "tactics": [],
+      "iocs": [],
+      "artefacts": [],
+      "actors": []
+    },
+    {
+      "key": "pentestagent",
+      "name": "PentestAgent",
+      "summary": "AI agent framework for black-box security testing with attack playbooks and Docker-packaged tools. Several projects share the name; Elastic does not say which it means, and this entry is GH05TCREW's. No threat actor use reported yet.",
+      "repository": "https://github.com/GH05TCREW/pentestagent",
+      "tactics": [],
+      "iocs": [],
+      "artefacts": [],
+      "actors": []
+    },
+    {
+      "key": "cyberstrike",
+      "name": "CyberStrike",
+      "summary": "Open-source AI agent that runs penetration tests from the terminal with any model, from reconnaissance to a report. Not the same project as CyberStrikeAI. No threat actor use reported yet.",
+      "repository": "https://github.com/CyberStrikeus/CyberStrike",
+      "tactics": [],
+      "iocs": [],
+      "artefacts": [],
+      "actors": []
+    },
+    {
+      "key": "deepeye",
+      "name": "Deep Eye",
+      "summary": "Open-source AI-driven penetration testing tool that uses several AI providers to generate payloads and scan targets for 50+ vulnerability checks. No threat actor use reported yet.",
+      "repository": "https://github.com/zakirkun/deep-eye",
+      "tactics": [],
+      "iocs": [],
+      "artefacts": [],
+      "actors": []
+    }
+  ]
+}

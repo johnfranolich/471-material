@@ -67,3 +67,7 @@ This exercise builds on open-source tooling and research from the following team
   - Repository: [https://github.com/BiTLab-BaggiliTruthLab/MCPRecon](https://github.com/BiTLab-BaggiliTruthLab/MCPRecon)
   - Paper (DFRWS USA 2026): [With or Without Logs: Memory Forensic Reconstruction of Model Context Protocol Activity from Volatile Memory](https://dfrws.org/presentation/with-or-without-logs-reconstructing-model-context-protocol-activity-from-volatile-memory/)
 - **AI Offensive Tool Sightings** — Open threat-intelligence dashboard mapping AI offensive tools, ATT&CK techniques, indicators, and threat-actor sightings: [https://intel.aidefenseindepth.com/#/](https://intel.aidefenseindepth.com/#/)
+
+## Future Revisions
+
+- Add an automated test/correlation harness backed by a Neo4j knowledge graph to model relationships across sessions, memory artifacts, URLs, TTPs, and threat-actor sightings.

@@ -5,7 +5,8 @@ Classroom lab exercise for correlating on-disk AI agent transcripts with volatil
 ## Contents
 
 - `AI_Agent_Memory_Forensics_Exercise.docx` — Full student exercise, VM and local Ollama setup steps, student tasks, and conceptual guidance.
-- `collect_agent_artifacts.py` — Unified Python script that collects and aggregates Numbat NDJSON records (live via `numbat scan --emit all` or offline from saved files/directories via `--numbat-input`), MCPRecon output, YARA matches, and keyword-filtered `strings`, maps TTPs and indicators against [AI Offensive Tool Sightings](https://intel.aidefenseindepth.com/#/) (ranking the top 3 possible threat actors with stated confidence levels), and emits both a JSON bundle and a self-contained HTML report (`--html-report`).
+- `collect_agent_artifacts.py` — Standalone unified Python script that collects and aggregates Numbat NDJSON records (live via `numbat scan --emit all` or offline from saved files/directories via `--numbat-input`), MCPRecon output, YARA matches, and keyword-filtered `strings`, maps TTPs and indicators against [AI Offensive Tool Sightings](https://intel.aidefenseindepth.com/#/) (ranking the top 3 possible threat actors with stated confidence levels), and emits both a JSON bundle and a self-contained HTML report (`--html-report`).
+- `ported-to-rust/` — Zero-dependency Rust port of `collect_agent_artifacts.py` (`Cargo.toml`, `src/`, `tests/`, and `README.md`) with full offline compilation and feature parity while keeping the Python scripts standalone.
 - `data/ai_offensive_tool_sightings.json` — Compact offline snapshot of the [AI Offensive Tool Sightings](https://intel.aidefenseindepth.com/#/) dataset (refreshable live with `--fetch-sightings`).
 - `reports/sample_case_report.html` — Example HTML report generated from the synthetic memory fixture.
 - `rules/agent_runtime_artifacts.yar` — Starter YARA rule for detecting coding agent runtime strings, MCP JSON-RPC traffic, and credential markers in process memory.
@@ -30,8 +31,16 @@ Omit `--numbat-input` (and optionally pass `--agent codex`) to run `numbat scan 
 
 ## Running Tests
 
+Python (standalone):
+
 ```bash
 python3 -m unittest discover -s tests -v
+```
+
+Rust port (`ported-to-rust/`):
+
+```bash
+cd ported-to-rust && cargo test
 ```
 
 ## Scrubbed Document Metadata

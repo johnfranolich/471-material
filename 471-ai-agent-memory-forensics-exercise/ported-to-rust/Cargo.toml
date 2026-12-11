@@ -1,0 +1,7 @@
+[package]
+name = "collect_agent_artifacts"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency Rust port of collect_agent_artifacts.py for AI agent memory forensics."
+
+[dependencies]

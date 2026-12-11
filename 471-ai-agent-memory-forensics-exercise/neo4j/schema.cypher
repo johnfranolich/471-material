@@ -1,0 +1,13 @@
+// Neo4j Knowledge Graph Schema for agent-forensics-bundle-v1
+// Constraints
+CREATE CONSTRAINT host_id IF NOT EXISTS FOR (h:Host) REQUIRE h.hostname IS UNIQUE;
+CREATE CONSTRAINT snapshot_id IF NOT EXISTS FOR (s:MemorySnapshot) REQUIRE s.sha256 IS UNIQUE;
+CREATE CONSTRAINT session_id IF NOT EXISTS FOR (s:AgentSession) REQUIRE s.session_id IS UNIQUE;
+CREATE CONSTRAINT event_id IF NOT EXISTS FOR (e:DiskEvent) REQUIRE e.event_id IS UNIQUE;
+CREATE CONSTRAINT finding_id IF NOT EXISTS FOR (f:NumbatFinding) REQUIRE f.finding_id IS UNIQUE;
+CREATE CONSTRAINT mcp_id IF NOT EXISTS FOR (m:McpFrame) REQUIRE m.frame_id IS UNIQUE;
+CREATE CONSTRAINT yara_id IF NOT EXISTS FOR (y:YaraMatch) REQUIRE y.match_id IS UNIQUE;
+CREATE CONSTRAINT url_val IF NOT EXISTS FOR (u:Url) REQUIRE u.value IS UNIQUE;
+CREATE CONSTRAINT tool_name IF NOT EXISTS FOR (t:Tool) REQUIRE t.name IS UNIQUE;
+CREATE CONSTRAINT ttp_name IF NOT EXISTS FOR (p:TtpTheme) REQUIRE p.tactic IS UNIQUE;
+CREATE CONSTRAINT actor_name IF NOT EXISTS FOR (a:ThreatActor) REQUIRE a.name IS UNIQUE;

@@ -7,6 +7,7 @@ Classroom lab exercise for correlating on-disk AI agent transcripts with volatil
 - `AI_Agent_Memory_Forensics_Exercise.docx` — Full student exercise, VM and local Ollama setup steps, student tasks, and conceptual guidance.
 - `collect_agent_artifacts.py` — Standalone unified Python script that collects and aggregates Numbat NDJSON records (live via `numbat scan --emit all` or offline from saved files/directories via `--numbat-input`), MCPRecon output, YARA matches, and keyword-filtered `strings`, maps TTPs and indicators against [AI Offensive Tool Sightings](https://intel.aidefenseindepth.com/#/) (ranking the top 3 possible threat actors with stated confidence levels), and emits both a JSON bundle and a self-contained HTML report (`--html-report`).
 - `ported-to-rust/` — Zero-dependency Rust port of `collect_agent_artifacts.py` (`Cargo.toml`, `src/`, `tests/`, and `README.md`) with full offline compilation and feature parity while keeping the Python scripts standalone.
+- `neo4j/` — Neo4j knowledge graph schema (`schema.cypher`) and loader (`load_bundle_to_neo4j.py`) that ingests `agent-forensics-bundle-v1` JSON bundles either offline as standalone Cypher (`--cypher-out`) or directly via Bolt (`--uri`).
 - `data/ai_offensive_tool_sightings.json` — Compact offline snapshot of the [AI Offensive Tool Sightings](https://intel.aidefenseindepth.com/#/) dataset (refreshable live with `--fetch-sightings`).
 - `reports/sample_case_report.html` — Example HTML report generated from the synthetic memory fixture.
 - `rules/agent_runtime_artifacts.yar` — Starter YARA rule for detecting coding agent runtime strings, MCP JSON-RPC traffic, and credential markers in process memory.
@@ -28,6 +29,18 @@ python3 collect_agent_artifacts.py \
 ```
 
 Omit `--numbat-input` (and optionally pass `--agent codex`) to run `numbat scan --emit all` live on the current host. Pass `--fetch-sightings` to pull the latest feed from `https://intel.aidefenseindepth.com/data/app/full.json` instead of using the bundled offline snapshot.
+
+## Neo4j Knowledge Graph Loader
+
+Export standalone Cypher (no extra packages required) or load directly into Neo4j via Bolt (`pip install neo4j`):
+
+```bash
+python3 neo4j/load_bundle_to_neo4j.py \
+  --bundle ./case_bundle.json \
+  --hostname lab-workstation \
+  --snapshot-name snapshot.vmem \
+  --cypher-out ./ingest.cypher
+```
 
 ## Running Tests
 

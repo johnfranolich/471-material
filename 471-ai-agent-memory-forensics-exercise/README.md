@@ -5,21 +5,25 @@ Classroom lab exercise for correlating on-disk AI agent transcripts with volatil
 ## Contents
 
 - `AI_Agent_Memory_Forensics_Exercise.docx` — Full student exercise, VM and local Ollama setup steps, student tasks, and conceptual guidance.
-- `collect_agent_artifacts.py` — Unified Python script that runs Numbat, MCPRecon, YARA, and a keyword-filtered `strings` pass, writing one structured JSON bundle for offline LLM triage.
+- `collect_agent_artifacts.py` — Unified Python script that collects and aggregates Numbat NDJSON records (live via `numbat scan --emit all` or offline from saved files/directories via `--numbat-input`), MCPRecon output, YARA matches, and keyword-filtered `strings`, writing one structured JSON bundle with `numbat_summary` and `correlation_summary` for offline LLM triage.
 - `rules/agent_runtime_artifacts.yar` — Starter YARA rule for detecting coding agent runtime strings, MCP JSON-RPC traffic, and credential markers in process memory.
 - `tests/test_collect_agent_artifacts.py` — Unit and end-to-end test suite for `collect_agent_artifacts.py`.
 - `tests/fixtures/sample_agent_mem.raw` — Compact synthetic raw memory capture fixture containing embedded MCP JSON-RPC frames and agent strings.
 
 ## Usage
 
+Run against exported Numbat NDJSON files or directories (such as `~/.numbat/records.ndjson` copied from a target VM or saved `numbat scan --emit all` output):
+
 ```bash
 python3 collect_agent_artifacts.py \
   --memory ./snapshot.vmem \
   --mcprecon ./MCPRecon/tool/mcprecon.py \
+  --numbat-input ./numbat_exports/ \
   --yara-rules ./rules/agent_runtime_artifacts.yar \
-  --agent codex \
   --output ./case_bundle.json
 ```
+
+Omit `--numbat-input` (and optionally pass `--agent codex`) to run `numbat scan --emit all` live on the current host.
 
 ## Running Tests
 

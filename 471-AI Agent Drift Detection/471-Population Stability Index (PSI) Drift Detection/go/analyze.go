@@ -58,21 +58,9 @@ type AgentResult struct {
 	LowSample       bool           `json:"low_sample"`
 	Bins            []Bin          `json:"bins"`
 	Sightings       []Hit          `json:"sightings"`
+	ThreatActors    []ThreatActor  `json:"possible_threat_actors"`
 	Notes           []string       `json:"notes"`
 	Series          []SeriesPoint  `json:"series,omitempty"`
-}
-
-type Credit struct {
-	Name string `json:"name"`
-	URL  string `json:"url"`
-}
-
-var Credits = []Credit{
-	{"Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)",
-		"https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf"},
-	{"Numbat by Perplexity AI", "https://github.com/perplexityai/numbat"},
-	{"MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)", "https://github.com/BiTLab-BaggiliTruthLab/MCPRecon"},
-	{"AI Offensive Tool Sightings", "https://intel.aidefenseindepth.com/#/"},
 }
 
 type Results struct {
@@ -291,7 +279,11 @@ func AnalyzeAgent(agentID string, events []Event, cfg Config, s Sightings, now t
 			r.Verdict = "NO-BASELINE"
 		}
 		r.Rationale = "Need events in both the baseline and current windows."
-		r.Sightings = MatchSightings(curEvents, s)
+		r.Sightings = matchToolSightings(curEvents, s)
+		r.ThreatActors = []ThreatActor{}
+		if len(r.Sightings) > 0 {
+			r.ThreatActors = possibleThreatActors(curEvents, r.Sightings, s)
+		}
 		return r
 	}
 	bins := PSIBreakdown(currentCounts, baselineCounts, cfg.Epsilon)
@@ -305,7 +297,7 @@ func AnalyzeAgent(agentID string, events []Event, cfg Config, s Sightings, now t
 	}
 	band := BandFor(total, cfg.Moderate, cfg.Significant)
 	low := r.BaselineEvents < cfg.MinEvents || r.CurrentEvents < cfg.MinEvents
-	hits := MatchSightings(curEvents, s)
+	hits := matchToolSightings(curEvents, s)
 	v, why := Verdict(band, hits, low)
 	if len(newTools) > 0 {
 		r.Notes = append(r.Notes, "New tools absent from baseline: "+strings.Join(newTools, ", "))
@@ -315,6 +307,11 @@ func AnalyzeAgent(agentID string, events []Event, cfg Config, s Sightings, now t
 	}
 	p := round(total, 4)
 	r.PSI, r.Band, r.Verdict, r.Rationale, r.LowSample, r.Bins, r.Sightings = &p, band, v, why, low, bins, hits
+	// Actors are only ranked when there is something to explain: drift or an intel hit.
+	r.ThreatActors = []ThreatActor{}
+	if len(hits) > 0 || band == "significant" {
+		r.ThreatActors = possibleThreatActors(curEvents, hits, s)
+	}
 	if cfg.SeriesPeriod != "" {
 		var stored map[string]int
 		if hasState {
@@ -420,4 +417,26 @@ func LoadBaselineStates(path string) (map[string]BaselineState, error) {
 	}
 	out[single.AgentID] = single
 	return out, nil
+}
+
+// matchToolSightings groups current-window evidence by tool bin and matches it to Sightings.
+func matchToolSightings(events []Event, s Sightings) []Hit {
+	corpus := map[string]string{}
+	for _, e := range events {
+		corpus[e.Tool] += " " + e.Tool + " " + e.Detail
+	}
+	hits := MatchSightings(corpus, s, nil)
+	for i := range hits {
+		hits[i].AgentTool = hits[i].Evidence
+	}
+	return hits
+}
+
+// possibleThreatActors ranks the top 3 Sightings intrusion sets for the current window.
+func possibleThreatActors(events []Event, hits []Hit, s Sightings) []ThreatActor {
+	var b strings.Builder
+	for _, e := range events {
+		b.WriteString(e.Tool + " " + e.Detail + " ")
+	}
+	return RankThreatActors(hits, TechniquesFromText(b.String()), s, 3)
 }

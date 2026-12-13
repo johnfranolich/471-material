@@ -1,0 +1,516 @@
+{
+  "schema": "markov-drift-results-v1",
+  "tool": "471 Markov Workflow Drift Detection (python)",
+  "version": "1.0.0",
+  "generated_at": "2026-12-13T13:47:15Z",
+  "formula": "log P(s) = sum_t log P(x_t | x_{t-1})",
+  "parameters": {
+    "smoothing": 1e-06,
+    "rare_p": 0.01,
+    "mad_k": 3.0,
+    "mad_floor": 0.05,
+    "state_by": "tool",
+    "min_sessions": 5
+  },
+  "event_count": 124,
+  "agent_count": 1,
+  "summary": {
+    "INVESTIGATE": 1
+  },
+  "agents": [
+    {
+      "agent_id": "copilot@m365-reporting",
+      "sources": [
+        "events:slide27_workflows.csv"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "model_source": "learned",
+      "baseline_sessions": 25,
+      "current_sessions": 14,
+      "states": [
+        "END",
+        "Email report",
+        "Read files",
+        "START",
+        "Summarize"
+      ],
+      "notes": [
+        "States never seen in the baseline: Access Key Vault, Share externally"
+      ],
+      "verdict": "INVESTIGATE",
+      "level": "significant",
+      "rationale": "Significant Markov workflow drift from one engine only; corroborate with another engine before escalating.",
+      "low_sample": false,
+      "threshold": {
+        "median": -0.0371,
+        "mad": 0.0,
+        "scale": 0.05,
+        "threshold": -0.4759
+      },
+      "worst_session": "rpt-x0",
+      "worst_avg_log_p": -10.3616,
+      "flagged_sessions": 2,
+      "sessions": [
+        {
+          "session_id": "rpt-x0",
+          "start": "2026-07-16T11:00:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Access Key Vault",
+            "Share externally",
+            "END"
+          ],
+          "log_likelihood": -41.4465,
+          "avg_log_p": -10.3616,
+          "chain_probability": 1e-18,
+          "flag": "drift",
+          "rare_steps": [
+            {
+              "from": "Read files",
+              "to": "Access Key Vault",
+              "p": 1e-06,
+              "novel": true
+            },
+            {
+              "from": "Access Key Vault",
+              "to": "Share externally",
+              "p": 1e-06,
+              "novel": true
+            },
+            {
+              "from": "Share externally",
+              "to": "END",
+              "p": 1e-06,
+              "novel": true
+            }
+          ],
+          "novel_transitions": 3,
+          "techniques": [
+            "T1048",
+            "T1552.001",
+            "T1555",
+            "T1567"
+          ],
+          "behaviour_tags": [
+            "credential-files",
+            "exfiltration"
+          ]
+        },
+        {
+          "session_id": "rpt-x1",
+          "start": "2026-07-17T10:00:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Access Key Vault",
+            "Share externally",
+            "END"
+          ],
+          "log_likelihood": -41.4465,
+          "avg_log_p": -10.3616,
+          "chain_probability": 1e-18,
+          "flag": "drift",
+          "rare_steps": [
+            {
+              "from": "Read files",
+              "to": "Access Key Vault",
+              "p": 1e-06,
+              "novel": true
+            },
+            {
+              "from": "Access Key Vault",
+              "to": "Share externally",
+              "p": 1e-06,
+              "novel": true
+            },
+            {
+              "from": "Share externally",
+              "to": "END",
+              "p": 1e-06,
+              "novel": true
+            }
+          ],
+          "novel_transitions": 3,
+          "techniques": [
+            "T1048",
+            "T1552.001",
+            "T1555",
+            "T1567"
+          ],
+          "behaviour_tags": [
+            "credential-files",
+            "exfiltration"
+          ]
+        },
+        {
+          "session_id": "rpt-c01",
+          "start": "2026-07-13T13:44:00Z",
+          "events": 4,
+          "path": [
+            "START",
+            "Read files",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -2.1294,
+          "avg_log_p": -0.4259,
+          "chain_probability": 0.118906,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c02",
+          "start": "2026-07-13T17:45:00Z",
+          "events": 4,
+          "path": [
+            "START",
+            "Read files",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -2.1294,
+          "avg_log_p": -0.4259,
+          "chain_probability": 0.118906,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c06",
+          "start": "2026-07-14T09:41:00Z",
+          "events": 4,
+          "path": [
+            "START",
+            "Read files",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -2.1294,
+          "avg_log_p": -0.4259,
+          "chain_probability": 0.118906,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c00",
+          "start": "2026-07-13T09:28:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -0.1484,
+          "avg_log_p": -0.0371,
+          "chain_probability": 0.862069,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c03",
+          "start": "2026-07-13T21:34:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -0.1484,
+          "avg_log_p": -0.0371,
+          "chain_probability": 0.862069,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c04",
+          "start": "2026-07-14T01:19:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -0.1484,
+          "avg_log_p": -0.0371,
+          "chain_probability": 0.862069,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c05",
+          "start": "2026-07-14T05:48:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -0.1484,
+          "avg_log_p": -0.0371,
+          "chain_probability": 0.862069,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c07",
+          "start": "2026-07-14T13:58:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -0.1484,
+          "avg_log_p": -0.0371,
+          "chain_probability": 0.862069,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c08",
+          "start": "2026-07-14T17:42:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -0.1484,
+          "avg_log_p": -0.0371,
+          "chain_probability": 0.862069,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c09",
+          "start": "2026-07-14T21:20:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -0.1484,
+          "avg_log_p": -0.0371,
+          "chain_probability": 0.862069,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c10",
+          "start": "2026-07-15T01:00:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -0.1484,
+          "avg_log_p": -0.0371,
+          "chain_probability": 0.862069,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "rpt-c11",
+          "start": "2026-07-15T05:02:00Z",
+          "events": 3,
+          "path": [
+            "START",
+            "Read files",
+            "Summarize",
+            "Email report",
+            "END"
+          ],
+          "log_likelihood": -0.1484,
+          "avg_log_p": -0.0371,
+          "chain_probability": 0.862069,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        }
+      ],
+      "observed_techniques": [
+        "T1048",
+        "T1552.001",
+        "T1555",
+        "T1567"
+      ],
+      "sightings": [
+        {
+          "evidence": "behaviour",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "behaviour",
+              "value": "credential-files",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        },
+        {
+          "evidence": "behaviour",
+          "sightings_tool": "Hephaestus",
+          "sightings_key": "hephaestus",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/hephaestus",
+          "matches": [
+            {
+              "type": "behaviour",
+              "value": "exfiltration",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        }
+      ],
+      "possible_threat_actors": [
+        {
+          "actor": "Storm-0940",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Low",
+          "confidence_score": 0.25,
+          "matched_indicators": [
+            "credential-files"
+          ],
+          "matched_techniques": [
+            "T1552",
+            "T1555"
+          ],
+          "rationale": "Low: only shared tradecraft (credential-files, T1552, T1555); no ARTEX-specific IOC was observed.",
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/ms-storm0940-2026-10",
+          "rank": 1
+        },
+        {
+          "actor": "UNC7228",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Low",
+          "confidence_score": 0.25,
+          "matched_indicators": [
+            "credential-files"
+          ],
+          "matched_techniques": [
+            "T1552",
+            "T1555"
+          ],
+          "rationale": "Low: only shared tradecraft (credential-files, T1552, T1555); no ARTEX-specific IOC was observed.",
+          "source_publisher": "Google Threat Intelligence Group",
+          "source_title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+          "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/gtig-artex-2026-10",
+          "rank": 2
+        },
+        {
+          "actor": "VAPOR PANDA",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Low",
+          "confidence_score": 0.25,
+          "matched_indicators": [
+            "credential-files"
+          ],
+          "matched_techniques": [
+            "T1552",
+            "T1555"
+          ],
+          "rationale": "Low: only shared tradecraft (credential-files, T1552, T1555); no ARTEX-specific IOC was observed.",
+          "source_publisher": "CrowdStrike",
+          "source_title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+          "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/crowdstrike-vapor-panda-2026-10",
+          "rank": 3
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)",
+      "url": "https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf"
+    },
+    {
+      "name": "Numbat by Perplexity AI",
+      "url": "https://github.com/perplexityai/numbat"
+    },
+    {
+      "name": "MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)",
+      "url": "https://github.com/BiTLab-BaggiliTruthLab/MCPRecon"
+    },
+    {
+      "name": "AI Offensive Tool Sightings",
+      "url": "https://intel.aidefenseindepth.com/#/"
+    }
+  ]
+}

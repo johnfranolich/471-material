@@ -1,8 +1,8 @@
 {
   "schema": "psi-drift-results-v1",
   "tool": "471 PSI Drift Detection (python)",
-  "version": "1.0.0",
-  "generated_at": "2026-12-13T10:05:18Z",
+  "version": "1.1.0",
+  "generated_at": "2026-12-13T13:49:31Z",
   "formula": "PSI = sum_i (a_i - b_i) * ln(a_i / b_i)",
   "thresholds": {
     "stable": "< 0.1",
@@ -10,11 +10,11 @@
     "significant": "> 0.25"
   },
   "epsilon": 0.0001,
-  "event_count": 994,
-  "agent_count": 4,
+  "event_count": 604,
+  "agent_count": 3,
   "summary": {
     "ESCALATE": 1,
-    "INVESTIGATE": 2,
+    "INVESTIGATE": 1,
     "OK": 1
   },
   "agents": [
@@ -150,7 +150,7 @@
       ],
       "sightings": [
         {
-          "agent_tool": "WebFetch",
+          "evidence": "WebFetch",
           "sightings_tool": "ARTEX",
           "sightings_key": "artex",
           "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
@@ -161,10 +161,11 @@
               "fidelity": "medium"
             }
           ],
-          "max_fidelity": "medium"
+          "max_fidelity": "medium",
+          "agent_tool": "WebFetch"
         },
         {
-          "agent_tool": "exec:httpx",
+          "evidence": "exec:httpx",
           "sightings_tool": "ARTEX",
           "sightings_key": "artex",
           "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
@@ -175,10 +176,11 @@
               "fidelity": "low"
             }
           ],
-          "max_fidelity": "low"
+          "max_fidelity": "low",
+          "agent_tool": "exec:httpx"
         },
         {
-          "agent_tool": "exec:nuclei",
+          "evidence": "exec:nuclei",
           "sightings_tool": "ARTEX",
           "sightings_key": "artex",
           "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
@@ -189,10 +191,11 @@
               "fidelity": "low"
             }
           ],
-          "max_fidelity": "low"
+          "max_fidelity": "low",
+          "agent_tool": "exec:nuclei"
         },
         {
-          "agent_tool": "exec:sqlmap",
+          "evidence": "exec:sqlmap",
           "sightings_tool": "ARTEX",
           "sightings_key": "artex",
           "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
@@ -203,10 +206,11 @@
               "fidelity": "low"
             }
           ],
-          "max_fidelity": "low"
+          "max_fidelity": "low",
+          "agent_tool": "exec:sqlmap"
         },
         {
-          "agent_tool": "exec:nuclei",
+          "evidence": "exec:nuclei",
           "sightings_tool": "Hermes",
           "sightings_key": "hermes",
           "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/hermes",
@@ -217,11 +221,86 @@
               "fidelity": "low"
             }
           ],
-          "max_fidelity": "low"
+          "max_fidelity": "low",
+          "agent_tool": "exec:nuclei"
         }
       ],
       "notes": [
         "New tools absent from baseline: exec:nuclei, mcp:query_db, WebFetch, exec:httpx, exec:sqlmap, mcp:fetch, mcp:list_tables"
+      ],
+      "possible_threat_actors": [
+        {
+          "actor": "Storm-0940",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Medium",
+          "confidence_score": 0.7,
+          "matched_indicators": [
+            "norma/0.4",
+            "httpx",
+            "nuclei",
+            "sqlmap"
+          ],
+          "matched_techniques": [
+            "T1190",
+            "T1595"
+          ],
+          "rationale": "4 ARTEX indicator(s) matched (norma/0.4, httpx, nuclei) and 2 shared ATT&CK technique(s); Sightings links Storm-0940 to ARTEX (in-the-wild).",
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/ms-storm0940-2026-10",
+          "rank": 1
+        },
+        {
+          "actor": "UNC7228",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Medium",
+          "confidence_score": 0.7,
+          "matched_indicators": [
+            "norma/0.4",
+            "httpx",
+            "nuclei",
+            "sqlmap"
+          ],
+          "matched_techniques": [
+            "T1190",
+            "T1595"
+          ],
+          "rationale": "4 ARTEX indicator(s) matched (norma/0.4, httpx, nuclei) and 2 shared ATT&CK technique(s); Sightings links UNC7228 to ARTEX (in-the-wild).",
+          "source_publisher": "Google Threat Intelligence Group",
+          "source_title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+          "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/gtig-artex-2026-10",
+          "rank": 2
+        },
+        {
+          "actor": "VAPOR PANDA",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Medium",
+          "confidence_score": 0.7,
+          "matched_indicators": [
+            "norma/0.4",
+            "httpx",
+            "nuclei",
+            "sqlmap"
+          ],
+          "matched_techniques": [
+            "T1190",
+            "T1595"
+          ],
+          "rationale": "4 ARTEX indicator(s) matched (norma/0.4, httpx, nuclei) and 2 shared ATT&CK technique(s); Sightings links VAPOR PANDA to ARTEX (in-the-wild).",
+          "source_publisher": "CrowdStrike",
+          "source_title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+          "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/crowdstrike-vapor-panda-2026-10",
+          "rank": 3
+        }
       ],
       "series": [
         {
@@ -328,6 +407,7 @@
       ],
       "sightings": [],
       "notes": [],
+      "possible_threat_actors": [],
       "series": [
         {
           "period": "2026-W28",
@@ -353,118 +433,6 @@
             "Graph API": 0.62,
             "SharePoint": 0.08,
             "Teams": 0.07
-          }
-        }
-      ]
-    },
-    {
-      "agent_id": "m365-agent-slide11",
-      "sources": [
-        "events:slide11_weekly.csv"
-      ],
-      "window": {
-        "mode": "split",
-        "split": "2026-07-13T00:00:00Z"
-      },
-      "baseline_events": 100,
-      "current_events": 290,
-      "sessions_current": 0,
-      "psi": 0.5046,
-      "band": "significant",
-      "verdict": "INVESTIGATE",
-      "rationale": "Significant PSI shift from one engine only; corroborate with sequence, permission, or cadence drift.",
-      "low_sample": false,
-      "bins": [
-        {
-          "tool": "Graph API",
-          "baseline_count": 5,
-          "current_count": 85,
-          "baseline_pct": 5.0,
-          "current_pct": 29.31,
-          "delta_pct": 24.31,
-          "contribution": 0.4299,
-          "status": "seen"
-        },
-        {
-          "tool": "SharePoint",
-          "baseline_count": 45,
-          "current_count": 92,
-          "baseline_pct": 45.0,
-          "current_pct": 31.72,
-          "delta_pct": -13.28,
-          "contribution": 0.0464,
-          "status": "seen"
-        },
-        {
-          "tool": "Mail",
-          "baseline_count": 20,
-          "current_count": 43,
-          "baseline_pct": 20.0,
-          "current_pct": 14.83,
-          "delta_pct": -5.17,
-          "contribution": 0.0155,
-          "status": "seen"
-        },
-        {
-          "tool": "Teams",
-          "baseline_count": 30,
-          "current_count": 70,
-          "baseline_pct": 30.0,
-          "current_pct": 24.14,
-          "delta_pct": -5.86,
-          "contribution": 0.0127,
-          "status": "seen"
-        }
-      ],
-      "sightings": [],
-      "notes": [],
-      "series": [
-        {
-          "period": "2026-W28",
-          "events": 100,
-          "psi": 0.0,
-          "band": "stable",
-          "mix": {
-            "Graph API": 0.05,
-            "Mail": 0.2,
-            "SharePoint": 0.45,
-            "Teams": 0.3
-          }
-        },
-        {
-          "period": "2026-W29",
-          "events": 100,
-          "psi": 0.122,
-          "band": "moderate",
-          "mix": {
-            "Graph API": 0.15,
-            "Mail": 0.17,
-            "SharePoint": 0.4,
-            "Teams": 0.28
-          }
-        },
-        {
-          "period": "2026-W30",
-          "events": 100,
-          "psi": 0.527,
-          "band": "significant",
-          "mix": {
-            "Graph API": 0.3,
-            "Mail": 0.14,
-            "SharePoint": 0.32,
-            "Teams": 0.24
-          }
-        },
-        {
-          "period": "2026-W31",
-          "events": 90,
-          "psi": 1.0901,
-          "band": "significant",
-          "mix": {
-            "Graph API": 0.4444,
-            "Mail": 0.1333,
-            "SharePoint": 0.2222,
-            "Teams": 0.2
           }
         }
       ]
@@ -540,6 +508,7 @@
       ],
       "sightings": [],
       "notes": [],
+      "possible_threat_actors": [],
       "series": [
         {
           "period": "2026-W28",

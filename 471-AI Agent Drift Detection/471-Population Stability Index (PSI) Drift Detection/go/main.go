@@ -6,41 +6,8 @@ import (
 	"fmt"
 	"os"
 	"sort"
-	"strings"
 	"time"
 )
-
-// listFlag collects repeatable or comma-separated values.
-type listFlag []string
-
-func (l *listFlag) String() string { return strings.Join(*l, ",") }
-func (l *listFlag) Set(v string) error {
-	for _, p := range strings.Split(v, ",") {
-		if p = strings.TrimSpace(p); p != "" {
-			*l = append(*l, p)
-		}
-	}
-	return nil
-}
-
-func tsFlag(v, name string) *time.Time {
-	if v == "" {
-		return nil
-	}
-	t := ParseTS(v)
-	if t == nil {
-		fmt.Fprintf(os.Stderr, "error: -%s is not a valid ISO 8601 timestamp: %s\n", name, v)
-		os.Exit(1)
-	}
-	return t
-}
-
-func writeFile(path, data string) {
-	if err := os.WriteFile(path, []byte(data), 0o644); err != nil {
-		fmt.Fprintf(os.Stderr, "error: %v\n", err)
-		os.Exit(1)
-	}
-}
 
 func main() { os.Exit(run(os.Args[1:])) }
 

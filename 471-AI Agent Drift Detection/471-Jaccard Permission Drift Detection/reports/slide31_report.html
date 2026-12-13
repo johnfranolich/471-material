@@ -1,0 +1,46 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Jaccard Permission Drift Report</title><style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:2rem auto;max-width:1000px;color:#0f172a;padding:0 1rem}h1{color:#1e3a8a}h2{color:#1e40af;border-bottom:1px solid #cbd5e1;padding-bottom:.25rem;margin-top:2rem}table{border-collapse:collapse;width:100%;margin:.75rem 0;font-size:.9rem}th,td{border:1px solid #cbd5e1;padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#eff6ff}td.n{text-align:right;font-variant-numeric:tabular-nums}.v{color:#fff;padding:.1rem .45rem;border-radius:4px;font-weight:600}.bar{display:inline-block;height:.6rem;background:#2563eb;vertical-align:middle}.bar.c{background:#dc2626}code{background:#f1f5f9;padding:0 .2rem;border-radius:3px}.muted{color:#475569}</style></head><body>
+<h1>Jaccard Permission Drift Report</h1>
+<p class='muted'>Generated 2026-12-13T13:38:21Z by 471 Jaccard Permission Drift Detection (python) 1.0.0. 216 events, 2 agent(s). Formula <code>J(A,B) = |A ∩ B| / |A ∪ B|; New = A \ B</code>.</p>
+<table><tr><th>Agent</th><th>J</th><th>Verdict</th><th>Baseline scopes</th><th>Current scopes</th><th>New</th><th>High-risk new</th><th>Top possible actor</th></tr>
+<tr><td><code>copilot-panel</code></td><td class='n'>0.3333</td><td><span class='v' style='background:#c2410c'>INVESTIGATE</span></td><td class='n'>4</td><td class='n'>4</td><td class='n'>2</td><td class='n'>1</td><td>Storm-0940 (Low)</td></tr>
+<tr><td><code>copilot-venn</code></td><td class='n'>0.5000</td><td><span class='v' style='background:#c2410c'>INVESTIGATE</span></td><td class='n'>4</td><td class='n'>5</td><td class='n'>2</td><td class='n'>1</td><td>Storm-0940 (Low)</td></tr>
+</table>
+<h2>copilot-panel</h2><p><strong>INVESTIGATE</strong>: Significant Jaccard permission drift from one engine only; corroborate with another engine before escalating.</p>
+<ul><li>Baseline B (4): Calendars.Read, File.Read, Mail.Read, User.Read</li><li>Current A (4): Directory.Read, File.Read, Mail.ReadWrite, User.Read</li><li>Shared A ∩ B: File.Read, User.Read</li><li>Dropped B \ A: Calendars.Read, Mail.Read</li></ul>
+<table><tr><th>New scope (A \ B)</th><th>Uses</th><th>Risk</th><th>ATT&amp;CK</th><th>Why</th></tr>
+<tr><td><code>Mail.ReadWrite</code></td><td class='n'>12</td><td>high</td><td>T1114.002, T1534, T1564.008</td><td>can read, alter, forward, or send mail as the user</td></tr>
+<tr><td><code>Directory.Read</code></td><td class='n'>17</td><td>medium</td><td>T1087.004, T1069.003</td><td>tenant directory discovery (slide 30: Directory.Read.All)</td></tr>
+</table>
+<p>AI Offensive Tool Sightings matches:</p><ul>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: behaviour=<code>cloud-identity</code> (low)</li>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hephaestus'>Hephaestus</a>: behaviour=<code>exfiltration</code> (low)</li>
+</ul>
+<p>Possible threat actors using AI agents (leads, not attribution):</p>
+<table><tr><th>Rank</th><th>Actor</th><th>Tool</th><th>Confidence</th><th>Score</th><th>Reporting</th><th>Rationale</th></tr>
+<tr><td class='n'>1</td><td>Storm-0940</td><td>ARTEX</td><td>Low</td><td class='n'>0.27</td><td><a href='https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/'>Microsoft Threat Intelligence</a></td><td>Low: only shared tradecraft (cloud-identity, T1069, T1087, T1114); no ARTEX-specific IOC was observed.</td></tr>
+<tr><td class='n'>2</td><td>UNC7228</td><td>ARTEX</td><td>Low</td><td class='n'>0.27</td><td><a href='https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks'>Google Threat Intelligence Group</a></td><td>Low: only shared tradecraft (cloud-identity, T1069, T1087, T1114); no ARTEX-specific IOC was observed.</td></tr>
+<tr><td class='n'>3</td><td>VAPOR PANDA</td><td>ARTEX</td><td>Low</td><td class='n'>0.27</td><td><a href='https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/'>CrowdStrike</a></td><td>Low: only shared tradecraft (cloud-identity, T1069, T1087, T1114); no ARTEX-specific IOC was observed.</td></tr>
+</table>
+<ul><li>Same scope count (4) in both windows, but the identities changed: a count-based alert would miss this (slide 31).</li></ul>
+<h2>copilot-venn</h2><p><strong>INVESTIGATE</strong>: Significant Jaccard permission drift from one engine only; corroborate with another engine before escalating.</p>
+<ul><li>Baseline B (4): Calendars.Read, File.Read, Mail.Read, User.Read</li><li>Current A (5): Calendars.Read, Directory.Read, File.Read, Mail.ReadWrite, User.Read</li><li>Shared A ∩ B: Calendars.Read, File.Read, User.Read</li><li>Dropped B \ A: Mail.Read</li></ul>
+<table><tr><th>New scope (A \ B)</th><th>Uses</th><th>Risk</th><th>ATT&amp;CK</th><th>Why</th></tr>
+<tr><td><code>Mail.ReadWrite</code></td><td class='n'>11</td><td>high</td><td>T1114.002, T1534, T1564.008</td><td>can read, alter, forward, or send mail as the user</td></tr>
+<tr><td><code>Directory.Read</code></td><td class='n'>13</td><td>medium</td><td>T1087.004, T1069.003</td><td>tenant directory discovery (slide 30: Directory.Read.All)</td></tr>
+</table>
+<p>AI Offensive Tool Sightings matches:</p><ul>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: behaviour=<code>cloud-identity</code> (low)</li>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hephaestus'>Hephaestus</a>: behaviour=<code>exfiltration</code> (low)</li>
+</ul>
+<p>Possible threat actors using AI agents (leads, not attribution):</p>
+<table><tr><th>Rank</th><th>Actor</th><th>Tool</th><th>Confidence</th><th>Score</th><th>Reporting</th><th>Rationale</th></tr>
+<tr><td class='n'>1</td><td>Storm-0940</td><td>ARTEX</td><td>Low</td><td class='n'>0.27</td><td><a href='https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/'>Microsoft Threat Intelligence</a></td><td>Low: only shared tradecraft (cloud-identity, T1069, T1087, T1114); no ARTEX-specific IOC was observed.</td></tr>
+<tr><td class='n'>2</td><td>UNC7228</td><td>ARTEX</td><td>Low</td><td class='n'>0.27</td><td><a href='https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks'>Google Threat Intelligence Group</a></td><td>Low: only shared tradecraft (cloud-identity, T1069, T1087, T1114); no ARTEX-specific IOC was observed.</td></tr>
+<tr><td class='n'>3</td><td>VAPOR PANDA</td><td>ARTEX</td><td>Low</td><td class='n'>0.27</td><td><a href='https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/'>CrowdStrike</a></td><td>Low: only shared tradecraft (cloud-identity, T1069, T1087, T1114); no ARTEX-specific IOC was observed.</td></tr>
+</table>
+<h2>Credits</h2><ul>
+<li><a href='https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf'>Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)</a></li>
+<li><a href='https://github.com/perplexityai/numbat'>Numbat by Perplexity AI</a></li>
+<li><a href='https://github.com/BiTLab-BaggiliTruthLab/MCPRecon'>MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)</a></li>
+<li><a href='https://intel.aidefenseindepth.com/#/'>AI Offensive Tool Sightings</a></li>
+</ul></body></html>

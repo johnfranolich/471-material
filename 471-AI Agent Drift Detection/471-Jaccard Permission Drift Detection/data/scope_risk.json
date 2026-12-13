@@ -1,0 +1,22 @@
+{
+  "schema": "jaccard-scope-risk-v1",
+  "note": "First matching rule wins. Patterns are case-insensitive regular expressions over the scope string. Edit for your tenant; techniques are MITRE ATT&CK Enterprise IDs. Scope prefixes: Graph/Entra scopes as-is, perm:<tool> = Numbat permission.approved, mcp-server:<name> = Numbat MCP server, mcp:<tool> = MCPRecon tools/call, tool:<name> = tool label.",
+  "rules": [
+    {"pattern": "^(RoleManagement\\.ReadWrite|Directory\\.ReadWrite|AppRoleAssignment\\.ReadWrite|Application\\.ReadWrite|DelegatedPermissionGrant\\.ReadWrite)", "risk": "high", "techniques": ["T1098.003", "T1098.001"], "tags": ["cloud-identity"], "reason": "can grant itself roles, app credentials, or consent (privilege escalation / persistence)"},
+    {"pattern": "^(Policy\\.ReadWrite|Domain\\.ReadWrite|IdentityRiskyUser\\.ReadWrite|UserAuthenticationMethod\\.ReadWrite)", "risk": "high", "techniques": ["T1556", "T1484.002"], "tags": ["cloud-identity"], "reason": "changes authentication or tenant policy"},
+    {"pattern": "\\.ReadWrite\\.All$", "risk": "high", "techniques": ["T1530", "T1098"], "tags": ["cloud-identity"], "reason": "tenant-wide write access (slide 30: File.ReadWrite.All)"},
+    {"pattern": "^(Mail\\.Send|Mail\\.ReadWrite|MailboxSettings\\.ReadWrite)", "risk": "high", "techniques": ["T1114.002", "T1534", "T1564.008"], "tags": ["cloud-identity", "exfiltration"], "reason": "can read, alter, forward, or send mail as the user"},
+    {"pattern": "^(Directory\\.Read|User\\.Read\\.All|Group\\.Read\\.All|GroupMember\\.Read\\.All|AuditLog\\.Read\\.All|RoleManagement\\.Read)", "risk": "medium", "techniques": ["T1087.004", "T1069.003"], "tags": ["cloud-identity"], "reason": "tenant directory discovery (slide 30: Directory.Read.All)"},
+    {"pattern": "^(Files\\.Read\\.All|File\\.Read\\.All|Sites\\.Read\\.All|Mail\\.Read\\.Shared|Mail\\.Read$|Chat\\.Read\\.All)", "risk": "medium", "techniques": ["T1530", "T1213"], "tags": ["cloud-identity"], "reason": "broad read access to data stores"},
+    {"pattern": "^offline_access$", "risk": "medium", "techniques": ["T1550.001"], "tags": ["cloud-identity"], "reason": "refresh tokens keep access alive"},
+    {"pattern": "^perm:(Bash|Shell|Exec|computer)", "risk": "high", "techniques": ["T1059"], "tags": [], "reason": "agent approved for shell execution"},
+    {"pattern": "^perm:(WebFetch|WebSearch|Fetch)", "risk": "medium", "techniques": ["T1071.001"], "tags": [], "reason": "agent approved for outbound web access"},
+    {"pattern": "^perm:(Write|Edit|MultiEdit|NotebookEdit)", "risk": "medium", "techniques": ["T1565.001"], "tags": [], "reason": "agent approved to modify files"},
+    {"pattern": "^(mcp-server|mcp):.*(hexstrike|nuclei|nmap|metasploit|sqlmap|shodan|burp|kali|pentest|exploit|c2)", "risk": "high", "techniques": ["T1588.002", "T1595"], "tags": ["scanning"], "reason": "offensive-security MCP server or tool"},
+    {"pattern": "^(mcp-server|mcp):.*(shell|exec|terminal|command|ssh)", "risk": "high", "techniques": ["T1059"], "tags": [], "reason": "MCP shell or remote-exec capability"},
+    {"pattern": "^(mcp-server|mcp):.*(secret|vault|credential|keychain|password|token)", "risk": "high", "techniques": ["T1555", "T1552"], "tags": ["credential-files"], "reason": "MCP access to secrets"},
+    {"pattern": "^(mcp-server|mcp):", "risk": "medium", "techniques": [], "tags": [], "reason": "new MCP server or tool: confirm it was approved"},
+    {"pattern": "^(tool|exec):(nmap|masscan|nuclei|sqlmap|hydra|ffuf|gobuster|subfinder|httpx|naabu|impacket|mimikatz|curl|wget|nc)$", "risk": "high", "techniques": ["T1595", "T1046"], "tags": ["scanning"], "reason": "offensive or transfer binary in the agent's tool mix"},
+    {"pattern": "^(tool|exec):(ssh|scp|kubectl|aws|az|gcloud|docker)$", "risk": "medium", "techniques": ["T1021.004", "T1078.004"], "tags": [], "reason": "remote or cloud control-plane tool"}
+  ]
+}

@@ -51,15 +51,8 @@ func RenderMarkdown(r Results) string {
 				w("| %s | %d | %.4f | %s |", s.Period, s.Events, s.PSI, s.Band)
 			}
 		}
-		if len(a.Sightings) > 0 {
-			w("\nAI Offensive Tool Sightings matches:\n")
-			for _, h := range a.Sightings {
-				var vals []string
-				for _, m := range h.Matches {
-					vals = append(vals, fmt.Sprintf("%s=`%s` (%s)", m.Type, m.Value, m.Fidelity))
-				}
-				w("- `%s` matches [%s](%s): %s", h.AgentTool, h.SightingsTool, h.DashboardURL, strings.Join(vals, ", "))
-			}
+		for _, l := range MarkdownIntel(a.Sightings, a.ThreatActors) {
+			w("%s", l)
 		}
 		for _, n := range a.Notes {
 			w("- Note: %s", n)
@@ -120,16 +113,8 @@ func RenderHTML(r Results) string {
 			}
 			w("</table>")
 		}
-		if len(a.Sightings) > 0 {
-			w("<p>AI Offensive Tool Sightings matches:</p><ul>")
-			for _, h := range a.Sightings {
-				var vals []string
-				for _, m := range h.Matches {
-					vals = append(vals, fmt.Sprintf("%s=<code>%s</code> (%s)", e(m.Type), e(m.Value), e(m.Fidelity)))
-				}
-				w(fmt.Sprintf("<li><code>%s</code> matches <a href='%s'>%s</a>: %s</li>", e(h.AgentTool), e(h.DashboardURL), e(h.SightingsTool), strings.Join(vals, ", ")))
-			}
-			w("</ul>")
+		for _, l := range HTMLIntel(a.Sightings, a.ThreatActors) {
+			w(l)
 		}
 		if len(a.Notes) > 0 {
 			var items []string

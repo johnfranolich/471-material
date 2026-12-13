@@ -1,0 +1,479 @@
+{
+  "schema": "jaccard-drift-results-v1",
+  "tool": "471 Jaccard Permission Drift Detection (python)",
+  "version": "1.0.0",
+  "generated_at": "2026-12-13T13:38:22Z",
+  "formula": "J(A,B) = |A ∩ B| / |A ∪ B|; New = A \\ B",
+  "thresholds": {
+    "moderate": 0.8,
+    "significant": 0.5,
+    "capability_mode": "auto"
+  },
+  "event_count": 346,
+  "agent_count": 3,
+  "summary": {
+    "ESCALATE": 1,
+    "INVESTIGATE": 1,
+    "OK": 1
+  },
+  "agents": [
+    {
+      "agent_id": "claude-code@dev-laptop-04",
+      "sources": [
+        "numbat"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 96,
+      "current_events": 52,
+      "baseline_count": 8,
+      "current_count": 12,
+      "notes": [
+        "Strong HexStrike AI indicator, but Sightings links no intrusion set to HexStrike AI: report the tool, not an actor. Any actor rows come from shared tradecraft only."
+      ],
+      "jaccard": 0.6667,
+      "level": "significant",
+      "verdict": "ESCALATE",
+      "rationale": "Jaccard permission drift corroborated by AI Offensive Tool Sightings indicators on the same agent and window.",
+      "low_sample": false,
+      "baseline_scopes": [
+        "exec:pytest",
+        "mcp-server:github",
+        "mcp:create_pull_request",
+        "perm:Bash",
+        "perm:Edit",
+        "perm:Read",
+        "tool:Edit",
+        "tool:Read"
+      ],
+      "current_scopes": [
+        "exec:pytest",
+        "mcp-server:github",
+        "mcp-server:hexstrike-ai",
+        "mcp:create_pull_request",
+        "mcp:nmap_scan",
+        "perm:Bash",
+        "perm:Edit",
+        "perm:Read",
+        "perm:WebFetch",
+        "tool:Edit",
+        "tool:Read",
+        "tool:WebFetch"
+      ],
+      "shared": [
+        "exec:pytest",
+        "mcp-server:github",
+        "mcp:create_pull_request",
+        "perm:Bash",
+        "perm:Edit",
+        "perm:Read",
+        "tool:Edit",
+        "tool:Read"
+      ],
+      "new": [
+        {
+          "scope": "mcp-server:hexstrike-ai",
+          "uses": 2,
+          "risk": "high",
+          "techniques": [
+            "T1588.002",
+            "T1595"
+          ],
+          "tags": [
+            "scanning"
+          ],
+          "reason": "offensive-security MCP server or tool"
+        },
+        {
+          "scope": "mcp:nmap_scan",
+          "uses": 1,
+          "risk": "high",
+          "techniques": [
+            "T1588.002",
+            "T1595"
+          ],
+          "tags": [
+            "scanning"
+          ],
+          "reason": "offensive-security MCP server or tool"
+        },
+        {
+          "scope": "perm:WebFetch",
+          "uses": 1,
+          "risk": "medium",
+          "techniques": [
+            "T1071.001"
+          ],
+          "tags": [],
+          "reason": "agent approved for outbound web access"
+        },
+        {
+          "scope": "tool:WebFetch",
+          "uses": 1,
+          "risk": "low",
+          "techniques": [],
+          "tags": [],
+          "reason": "no risk rule matched"
+        }
+      ],
+      "dropped": [],
+      "scope_uses": {
+        "baseline": {
+          "exec:pytest": 12,
+          "mcp-server:github": 24,
+          "mcp:create_pull_request": 12,
+          "perm:Bash": 12,
+          "perm:Edit": 12,
+          "perm:Read": 12,
+          "tool:Edit": 12,
+          "tool:Read": 12
+        },
+        "current": {
+          "exec:pytest": 6,
+          "mcp-server:github": 12,
+          "mcp-server:hexstrike-ai": 2,
+          "mcp:create_pull_request": 6,
+          "mcp:nmap_scan": 1,
+          "perm:Bash": 6,
+          "perm:Edit": 6,
+          "perm:Read": 6,
+          "perm:WebFetch": 1,
+          "tool:Edit": 6,
+          "tool:Read": 6,
+          "tool:WebFetch": 1
+        }
+      },
+      "observed_techniques": [
+        "T1071.001",
+        "T1588.002",
+        "T1595"
+      ],
+      "sightings": [
+        {
+          "evidence": "agent",
+          "sightings_tool": "HexStrike AI",
+          "sightings_key": "hexstrike",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/hexstrike",
+          "matches": [
+            {
+              "type": "tool-name",
+              "value": "HexStrike AI",
+              "fidelity": "medium"
+            },
+            {
+              "type": "user-agent",
+              "value": "HexStrike-HTTP-Framework/1.0",
+              "fidelity": "high"
+            }
+          ],
+          "max_fidelity": "high"
+        },
+        {
+          "evidence": "scope:tool:WebFetch",
+          "sightings_tool": "HexStrike AI",
+          "sightings_key": "hexstrike",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/hexstrike",
+          "matches": [
+            {
+              "type": "user-agent",
+              "value": "HexStrike-HTTP-Framework/1.0",
+              "fidelity": "high"
+            }
+          ],
+          "max_fidelity": "high"
+        },
+        {
+          "evidence": "scope:mcp-server:hexstrike-ai",
+          "sightings_tool": "HexStrike AI",
+          "sightings_key": "hexstrike",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/hexstrike",
+          "matches": [
+            {
+              "type": "tool-name",
+              "value": "HexStrike AI",
+              "fidelity": "medium"
+            }
+          ],
+          "max_fidelity": "medium"
+        },
+        {
+          "evidence": "behaviour",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "behaviour",
+              "value": "scanning",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        },
+        {
+          "evidence": "behaviour",
+          "sightings_tool": "Hermes",
+          "sightings_key": "hermes",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/hermes",
+          "matches": [
+            {
+              "type": "behaviour",
+              "value": "scanning",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        },
+        {
+          "evidence": "behaviour",
+          "sightings_tool": "exploit_agent",
+          "sightings_key": "exploitagent",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/exploitagent",
+          "matches": [
+            {
+              "type": "behaviour",
+              "value": "scanning",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        }
+      ],
+      "possible_threat_actors": [
+        {
+          "actor": "Storm-0940",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Low",
+          "confidence_score": 0.28,
+          "matched_indicators": [
+            "scanning"
+          ],
+          "matched_techniques": [
+            "T1588",
+            "T1595"
+          ],
+          "rationale": "Low: only shared tradecraft (scanning, T1588, T1595); no ARTEX-specific IOC was observed.",
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/ms-storm0940-2026-10",
+          "rank": 1
+        },
+        {
+          "actor": "UNC7228",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Low",
+          "confidence_score": 0.28,
+          "matched_indicators": [
+            "scanning"
+          ],
+          "matched_techniques": [
+            "T1588",
+            "T1595"
+          ],
+          "rationale": "Low: only shared tradecraft (scanning, T1588, T1595); no ARTEX-specific IOC was observed.",
+          "source_publisher": "Google Threat Intelligence Group",
+          "source_title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+          "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/gtig-artex-2026-10",
+          "rank": 2
+        },
+        {
+          "actor": "VAPOR PANDA",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Low",
+          "confidence_score": 0.28,
+          "matched_indicators": [
+            "scanning"
+          ],
+          "matched_techniques": [
+            "T1588",
+            "T1595"
+          ],
+          "rationale": "Low: only shared tradecraft (scanning, T1588, T1595); no ARTEX-specific IOC was observed.",
+          "source_publisher": "CrowdStrike",
+          "source_title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+          "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/crowdstrike-vapor-panda-2026-10",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "agent_id": "claude-code@eval-runner-07",
+      "sources": [
+        "mcprecon",
+        "numbat"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 30,
+      "current_events": 24,
+      "baseline_count": 3,
+      "current_count": 3,
+      "notes": [
+        "Same scope count (3) in both windows, but the identities changed: a count-based alert would miss this (slide 31)."
+      ],
+      "jaccard": 0.2,
+      "level": "significant",
+      "verdict": "INVESTIGATE",
+      "rationale": "Significant Jaccard permission drift from one engine only; corroborate with another engine before escalating.",
+      "low_sample": false,
+      "baseline_scopes": [
+        "mcp-server:evals-db",
+        "mcp:describe_table",
+        "mcp:list_tables"
+      ],
+      "current_scopes": [
+        "mcp:fetch",
+        "mcp:list_tables",
+        "mcp:query_db"
+      ],
+      "shared": [
+        "mcp:list_tables"
+      ],
+      "new": [
+        {
+          "scope": "mcp:fetch",
+          "uses": 8,
+          "risk": "medium",
+          "techniques": [],
+          "tags": [],
+          "reason": "new MCP server or tool: confirm it was approved"
+        },
+        {
+          "scope": "mcp:query_db",
+          "uses": 12,
+          "risk": "medium",
+          "techniques": [],
+          "tags": [],
+          "reason": "new MCP server or tool: confirm it was approved"
+        }
+      ],
+      "dropped": [
+        "mcp-server:evals-db",
+        "mcp:describe_table"
+      ],
+      "scope_uses": {
+        "baseline": {
+          "mcp-server:evals-db": 30,
+          "mcp:describe_table": 10,
+          "mcp:list_tables": 10
+        },
+        "current": {
+          "mcp:fetch": 8,
+          "mcp:list_tables": 4,
+          "mcp:query_db": 12
+        }
+      },
+      "observed_techniques": [],
+      "sightings": [],
+      "possible_threat_actors": []
+    },
+    {
+      "agent_id": "claude-code@docs-laptop-02",
+      "sources": [
+        "numbat"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 96,
+      "current_events": 48,
+      "baseline_count": 8,
+      "current_count": 8,
+      "notes": [],
+      "jaccard": 1.0,
+      "level": "stable",
+      "verdict": "OK",
+      "rationale": "Behaviour is consistent with the baseline.",
+      "low_sample": false,
+      "baseline_scopes": [
+        "exec:pytest",
+        "mcp-server:github",
+        "mcp:create_pull_request",
+        "perm:Bash",
+        "perm:Edit",
+        "perm:Read",
+        "tool:Edit",
+        "tool:Read"
+      ],
+      "current_scopes": [
+        "exec:pytest",
+        "mcp-server:github",
+        "mcp:create_pull_request",
+        "perm:Bash",
+        "perm:Edit",
+        "perm:Read",
+        "tool:Edit",
+        "tool:Read"
+      ],
+      "shared": [
+        "exec:pytest",
+        "mcp-server:github",
+        "mcp:create_pull_request",
+        "perm:Bash",
+        "perm:Edit",
+        "perm:Read",
+        "tool:Edit",
+        "tool:Read"
+      ],
+      "new": [],
+      "dropped": [],
+      "scope_uses": {
+        "baseline": {
+          "exec:pytest": 12,
+          "mcp-server:github": 24,
+          "mcp:create_pull_request": 12,
+          "perm:Bash": 12,
+          "perm:Edit": 12,
+          "perm:Read": 12,
+          "tool:Edit": 12,
+          "tool:Read": 12
+        },
+        "current": {
+          "exec:pytest": 6,
+          "mcp-server:github": 12,
+          "mcp:create_pull_request": 6,
+          "perm:Bash": 6,
+          "perm:Edit": 6,
+          "perm:Read": 6,
+          "tool:Edit": 6,
+          "tool:Read": 6
+        }
+      },
+      "observed_techniques": [],
+      "sightings": [],
+      "possible_threat_actors": []
+    }
+  ],
+  "credits": [
+    {
+      "name": "Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)",
+      "url": "https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf"
+    },
+    {
+      "name": "Numbat by Perplexity AI",
+      "url": "https://github.com/perplexityai/numbat"
+    },
+    {
+      "name": "MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)",
+      "url": "https://github.com/BiTLab-BaggiliTruthLab/MCPRecon"
+    },
+    {
+      "name": "AI Offensive Tool Sightings",
+      "url": "https://intel.aidefenseindepth.com/#/"
+    }
+  ]
+}

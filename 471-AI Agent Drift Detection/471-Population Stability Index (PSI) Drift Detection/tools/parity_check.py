@@ -2,7 +2,7 @@
 """Run the Python and Go implementations on the same samples and compare results.
 
 Requires Go 1.21+ on PATH. Exits non-zero if any agent's PSI, band, verdict,
-per-tool terms, series, or Sightings hit count differ.
+per-tool terms, series, Sightings hit count, or ranked threat actors differ.
 """
 import json
 import subprocess
@@ -27,7 +27,9 @@ def flags(prefix: str) -> list[str]:
 def key(res: dict) -> list:
     return [(a["agent_id"], a["psi"], a["band"], a["verdict"], len(a["sightings"]),
              [(b["tool"], b["contribution"]) for b in a["bins"]],
-             [(s["period"], s["psi"]) for s in a.get("series") or []]) for a in res["agents"]]
+             [(s["period"], s["psi"]) for s in a.get("series") or []],
+             [(t["actor"], t["confidence"], t["confidence_score"]) for t in a.get("possible_threat_actors") or []])
+            for a in res["agents"]]
 
 
 with tempfile.TemporaryDirectory() as d:
@@ -45,4 +47,4 @@ with tempfile.TemporaryDirectory() as d:
             if x != y:
                 print(" python:", x, "\n go:    ", y)
         sys.exit(1)
-    print(f"Parity OK: {len(a)} agents, identical PSI, bands, verdicts, terms, series, and Sightings hits.")
+    print(f"Parity OK: {len(a)} agents, identical PSI, bands, verdicts, terms, series, Sightings hits, and possible threat actors.")

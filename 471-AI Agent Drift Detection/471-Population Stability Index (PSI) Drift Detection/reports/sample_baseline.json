@@ -4,7 +4,7 @@
       "schema": "psi-tool-baseline-v1",
       "agent_id": "claude-code@eval-runner-07",
       "version": 1,
-      "created_at": "2026-12-13T10:05:18Z",
+      "created_at": "2026-12-13T13:49:31Z",
       "window": {
         "start": "2026-07-06T08:00:00Z",
         "end": "2026-07-11T05:48:00Z"
@@ -29,7 +29,7 @@
       "schema": "psi-tool-baseline-v1",
       "agent_id": "copilot@finance-agent-01",
       "version": 1,
-      "created_at": "2026-12-13T10:05:18Z",
+      "created_at": "2026-12-13T13:49:31Z",
       "window": {
         "start": "2026-07-06T08:00:00Z",
         "end": "2026-07-11T05:48:00Z"
@@ -56,7 +56,7 @@
       "schema": "psi-tool-baseline-v1",
       "agent_id": "copilot@hr-agent-02",
       "version": 1,
-      "created_at": "2026-12-13T10:05:18Z",
+      "created_at": "2026-12-13T13:49:31Z",
       "window": {
         "start": "2026-07-06T08:00:00Z",
         "end": "2026-07-11T05:48:00Z"
@@ -76,31 +76,6 @@
         "Graph API": 0.2,
         "SharePoint": 0.22,
         "Teams": 0.21
-      },
-      "note": ""
-    },
-    {
-      "schema": "psi-tool-baseline-v1",
-      "agent_id": "m365-agent-slide11",
-      "version": 1,
-      "created_at": "2026-12-13T10:05:18Z",
-      "window": {
-        "start": "2026-07-06T12:00:00Z",
-        "end": "2026-07-06T12:00:00Z"
-      },
-      "event_count": 100,
-      "epsilon": 0.0001,
-      "counts": {
-        "Graph API": 5,
-        "Mail": 20,
-        "SharePoint": 45,
-        "Teams": 30
-      },
-      "proportions": {
-        "Graph API": 0.05,
-        "Mail": 0.2,
-        "SharePoint": 0.45,
-        "Teams": 0.3
       },
       "note": ""
     }

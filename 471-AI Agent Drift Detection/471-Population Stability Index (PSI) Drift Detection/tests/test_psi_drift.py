@@ -166,5 +166,17 @@ class TestCLI(unittest.TestCase):
             self.assertEqual(len(json.loads((d / "b.json").read_text())["baselines"]), 3)
 
 
+
+class TestThreatActors(unittest.TestCase):
+    def test_artex_actors_from_norma_user_agent(self):
+        cfg = p.Config(split=datetime(2026, 7, 13, tzinfo=timezone.utc), series_period="week")
+        res = p.run_analysis(sample_events(), cfg, p.dc.load_sightings(None, p.DEFAULT_SIGHTINGS_JSON))
+        by = {a["agent_id"]: a for a in res["agents"]}
+        actors = by["claude-code@eval-runner-07"]["possible_threat_actors"]
+        self.assertEqual([a["actor"] for a in actors], ["Storm-0940", "UNC7228", "VAPOR PANDA"])
+        self.assertTrue(all(a["tool"] == "ARTEX" and a["confidence"] == "Medium" for a in actors))
+        self.assertTrue(all(a["source_url"].startswith("https://") for a in actors))
+        self.assertEqual(by["copilot@hr-agent-02"]["possible_threat_actors"], [])
+
 if __name__ == "__main__":
     unittest.main()

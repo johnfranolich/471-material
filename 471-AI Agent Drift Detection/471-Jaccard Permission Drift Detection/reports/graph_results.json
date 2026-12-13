@@ -1,0 +1,667 @@
+{
+  "schema": "jaccard-drift-results-v1",
+  "tool": "471 Jaccard Permission Drift Detection (python)",
+  "version": "1.0.0",
+  "generated_at": "2026-12-13T13:38:21Z",
+  "formula": "J(A,B) = |A ∩ B| / |A ∪ B|; New = A \\ B",
+  "thresholds": {
+    "moderate": 0.8,
+    "significant": 0.5,
+    "capability_mode": "auto"
+  },
+  "event_count": 166,
+  "agent_count": 4,
+  "summary": {
+    "ESCALATE": 1,
+    "INVESTIGATE": 1,
+    "OK": 1,
+    "NO-BASELINE": 1
+  },
+  "agents": [
+    {
+      "agent_id": "c4f0e2d9-6a17-4f3b-8e52-91d0b7a6c3f2",
+      "sources": [
+        "events:graph_activity.csv"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 25,
+      "current_events": 34,
+      "baseline_count": 3,
+      "current_count": 6,
+      "notes": [],
+      "jaccard": 0.5,
+      "level": "significant",
+      "verdict": "ESCALATE",
+      "rationale": "Jaccard permission drift corroborated by AI Offensive Tool Sightings indicators on the same agent and window.",
+      "low_sample": false,
+      "baseline_scopes": [
+        "Files.Read",
+        "Sites.Read.All",
+        "User.Read"
+      ],
+      "current_scopes": [
+        "Application.ReadWrite.All",
+        "Directory.Read.All",
+        "Files.Read",
+        "RoleManagement.ReadWrite.Directory",
+        "Sites.Read.All",
+        "User.Read"
+      ],
+      "shared": [
+        "Files.Read",
+        "Sites.Read.All",
+        "User.Read"
+      ],
+      "new": [
+        {
+          "scope": "Application.ReadWrite.All",
+          "uses": 1,
+          "risk": "high",
+          "techniques": [
+            "T1098.003",
+            "T1098.001"
+          ],
+          "tags": [
+            "cloud-identity"
+          ],
+          "reason": "can grant itself roles, app credentials, or consent (privilege escalation / persistence)"
+        },
+        {
+          "scope": "RoleManagement.ReadWrite.Directory",
+          "uses": 2,
+          "risk": "high",
+          "techniques": [
+            "T1098.003",
+            "T1098.001"
+          ],
+          "tags": [
+            "cloud-identity"
+          ],
+          "reason": "can grant itself roles, app credentials, or consent (privilege escalation / persistence)"
+        },
+        {
+          "scope": "Directory.Read.All",
+          "uses": 6,
+          "risk": "medium",
+          "techniques": [
+            "T1087.004",
+            "T1069.003"
+          ],
+          "tags": [
+            "cloud-identity"
+          ],
+          "reason": "tenant directory discovery (slide 30: Directory.Read.All)"
+        }
+      ],
+      "dropped": [],
+      "scope_uses": {
+        "baseline": {
+          "Files.Read": 10,
+          "Sites.Read.All": 10,
+          "User.Read": 5
+        },
+        "current": {
+          "Application.ReadWrite.All": 1,
+          "Directory.Read.All": 6,
+          "Files.Read": 10,
+          "RoleManagement.ReadWrite.Directory": 2,
+          "Sites.Read.All": 10,
+          "User.Read": 5
+        }
+      },
+      "observed_techniques": [
+        "T1069.003",
+        "T1087.004",
+        "T1098.001",
+        "T1098.003"
+      ],
+      "sightings": [
+        {
+          "evidence": "agent",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "user-agent",
+              "value": "artex-enrich/1.0",
+              "fidelity": "high"
+            }
+          ],
+          "max_fidelity": "high"
+        },
+        {
+          "evidence": "scope:Application.ReadWrite.All",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "user-agent",
+              "value": "artex-enrich/1.0",
+              "fidelity": "high"
+            }
+          ],
+          "max_fidelity": "high"
+        },
+        {
+          "evidence": "scope:Directory.Read.All",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "user-agent",
+              "value": "artex-enrich/1.0",
+              "fidelity": "high"
+            }
+          ],
+          "max_fidelity": "high"
+        },
+        {
+          "evidence": "scope:RoleManagement.ReadWrite.Directory",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "user-agent",
+              "value": "artex-enrich/1.0",
+              "fidelity": "high"
+            }
+          ],
+          "max_fidelity": "high"
+        },
+        {
+          "evidence": "behaviour",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "behaviour",
+              "value": "cloud-identity",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        }
+      ],
+      "possible_threat_actors": [
+        {
+          "actor": "Storm-0940",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "High",
+          "confidence_score": 0.85,
+          "matched_indicators": [
+            "artex-enrich/1.0",
+            "cloud-identity"
+          ],
+          "matched_techniques": [
+            "T1069",
+            "T1087",
+            "T1098"
+          ],
+          "rationale": "2 ARTEX indicator(s) matched (artex-enrich/1.0, cloud-identity) and 3 shared ATT&CK technique(s); Sightings links Storm-0940 to ARTEX (in-the-wild).",
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/ms-storm0940-2026-10",
+          "rank": 1
+        },
+        {
+          "actor": "UNC7228",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "High",
+          "confidence_score": 0.85,
+          "matched_indicators": [
+            "artex-enrich/1.0",
+            "cloud-identity"
+          ],
+          "matched_techniques": [
+            "T1069",
+            "T1087",
+            "T1098"
+          ],
+          "rationale": "2 ARTEX indicator(s) matched (artex-enrich/1.0, cloud-identity) and 3 shared ATT&CK technique(s); Sightings links UNC7228 to ARTEX (in-the-wild).",
+          "source_publisher": "Google Threat Intelligence Group",
+          "source_title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+          "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/gtig-artex-2026-10",
+          "rank": 2
+        },
+        {
+          "actor": "VAPOR PANDA",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "High",
+          "confidence_score": 0.85,
+          "matched_indicators": [
+            "artex-enrich/1.0",
+            "cloud-identity"
+          ],
+          "matched_techniques": [
+            "T1069",
+            "T1087",
+            "T1098"
+          ],
+          "rationale": "2 ARTEX indicator(s) matched (artex-enrich/1.0, cloud-identity) and 3 shared ATT&CK technique(s); Sightings links VAPOR PANDA to ARTEX (in-the-wild).",
+          "source_publisher": "CrowdStrike",
+          "source_title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+          "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/crowdstrike-vapor-panda-2026-10",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "agent_id": "7d3c1a52-0b4e-4c55-9d1e-3a7b2f6c8e01",
+      "sources": [
+        "events:graph_activity.csv"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 20,
+      "current_events": 36,
+      "baseline_count": 3,
+      "current_count": 5,
+      "notes": [],
+      "jaccard": 0.6,
+      "level": "significant",
+      "verdict": "INVESTIGATE",
+      "rationale": "Significant Jaccard permission drift from one engine only; corroborate with another engine before escalating.",
+      "low_sample": false,
+      "baseline_scopes": [
+        "File.Read",
+        "Mail.Read",
+        "User.Read"
+      ],
+      "current_scopes": [
+        "Directory.Read.All",
+        "File.Read",
+        "File.ReadWrite.All",
+        "Mail.Read",
+        "User.Read"
+      ],
+      "shared": [
+        "File.Read",
+        "Mail.Read",
+        "User.Read"
+      ],
+      "new": [
+        {
+          "scope": "File.ReadWrite.All",
+          "uses": 7,
+          "risk": "high",
+          "techniques": [
+            "T1530",
+            "T1098"
+          ],
+          "tags": [
+            "cloud-identity"
+          ],
+          "reason": "tenant-wide write access (slide 30: File.ReadWrite.All)"
+        },
+        {
+          "scope": "Directory.Read.All",
+          "uses": 9,
+          "risk": "medium",
+          "techniques": [
+            "T1087.004",
+            "T1069.003"
+          ],
+          "tags": [
+            "cloud-identity"
+          ],
+          "reason": "tenant directory discovery (slide 30: Directory.Read.All)"
+        }
+      ],
+      "dropped": [],
+      "scope_uses": {
+        "baseline": {
+          "File.Read": 5,
+          "Mail.Read": 5,
+          "User.Read": 10
+        },
+        "current": {
+          "Directory.Read.All": 9,
+          "File.Read": 5,
+          "File.ReadWrite.All": 7,
+          "Mail.Read": 5,
+          "User.Read": 10
+        }
+      },
+      "observed_techniques": [
+        "T1069.003",
+        "T1087.004",
+        "T1098",
+        "T1530"
+      ],
+      "sightings": [
+        {
+          "evidence": "behaviour",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "behaviour",
+              "value": "cloud-identity",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        }
+      ],
+      "possible_threat_actors": [
+        {
+          "actor": "Storm-0940",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Low",
+          "confidence_score": 0.35,
+          "matched_indicators": [
+            "cloud-identity"
+          ],
+          "matched_techniques": [
+            "T1069",
+            "T1087",
+            "T1098",
+            "T1530"
+          ],
+          "rationale": "Low: only shared tradecraft (cloud-identity, T1069, T1087, T1098); no ARTEX-specific IOC was observed.",
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/ms-storm0940-2026-10",
+          "rank": 1
+        },
+        {
+          "actor": "UNC7228",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Low",
+          "confidence_score": 0.35,
+          "matched_indicators": [
+            "cloud-identity"
+          ],
+          "matched_techniques": [
+            "T1069",
+            "T1087",
+            "T1098",
+            "T1530"
+          ],
+          "rationale": "Low: only shared tradecraft (cloud-identity, T1069, T1087, T1098); no ARTEX-specific IOC was observed.",
+          "source_publisher": "Google Threat Intelligence Group",
+          "source_title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+          "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/gtig-artex-2026-10",
+          "rank": 2
+        },
+        {
+          "actor": "VAPOR PANDA",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Low",
+          "confidence_score": 0.35,
+          "matched_indicators": [
+            "cloud-identity"
+          ],
+          "matched_techniques": [
+            "T1069",
+            "T1087",
+            "T1098",
+            "T1530"
+          ],
+          "rationale": "Low: only shared tradecraft (cloud-identity, T1069, T1087, T1098); no ARTEX-specific IOC was observed.",
+          "source_publisher": "CrowdStrike",
+          "source_title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+          "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/crowdstrike-vapor-panda-2026-10",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "agent_id": "2b9e7f14-5c3a-4d86-a0f1-6e8c2d4b9a73",
+      "sources": [
+        "events:graph_activity.csv"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 20,
+      "current_events": 20,
+      "baseline_count": 2,
+      "current_count": 2,
+      "notes": [],
+      "jaccard": 1.0,
+      "level": "stable",
+      "verdict": "OK",
+      "rationale": "Behaviour is consistent with the baseline.",
+      "low_sample": false,
+      "baseline_scopes": [
+        "Mail.Read",
+        "User.Read"
+      ],
+      "current_scopes": [
+        "Mail.Read",
+        "User.Read"
+      ],
+      "shared": [
+        "Mail.Read",
+        "User.Read"
+      ],
+      "new": [],
+      "dropped": [],
+      "scope_uses": {
+        "baseline": {
+          "Mail.Read": 15,
+          "User.Read": 5
+        },
+        "current": {
+          "Mail.Read": 15,
+          "User.Read": 5
+        }
+      },
+      "observed_techniques": [],
+      "sightings": [],
+      "possible_threat_actors": []
+    },
+    {
+      "agent_id": "506e08f9-6e9a-4da4-942b-a099a03644ae",
+      "sources": [
+        "events:graph_activity.csv"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 0,
+      "current_events": 11,
+      "baseline_count": 0,
+      "current_count": 3,
+      "notes": [
+        "No baseline: every current scope is new. Treat a first-seen app or agent as its own lead."
+      ],
+      "jaccard": null,
+      "level": "insufficient-data",
+      "verdict": "NO-BASELINE",
+      "rationale": "Need exercised scopes in both the baseline and current windows.",
+      "baseline_scopes": [],
+      "current_scopes": [
+        "Directory.Read.All",
+        "Mail.Send",
+        "User.Read.All"
+      ],
+      "shared": [],
+      "new": [
+        {
+          "scope": "Mail.Send",
+          "uses": 2,
+          "risk": "high",
+          "techniques": [
+            "T1114.002",
+            "T1534",
+            "T1564.008"
+          ],
+          "tags": [
+            "cloud-identity",
+            "exfiltration"
+          ],
+          "reason": "can read, alter, forward, or send mail as the user"
+        },
+        {
+          "scope": "Directory.Read.All",
+          "uses": 4,
+          "risk": "medium",
+          "techniques": [
+            "T1087.004",
+            "T1069.003"
+          ],
+          "tags": [
+            "cloud-identity"
+          ],
+          "reason": "tenant directory discovery (slide 30: Directory.Read.All)"
+        },
+        {
+          "scope": "User.Read.All",
+          "uses": 5,
+          "risk": "medium",
+          "techniques": [
+            "T1087.004",
+            "T1069.003"
+          ],
+          "tags": [
+            "cloud-identity"
+          ],
+          "reason": "tenant directory discovery (slide 30: Directory.Read.All)"
+        }
+      ],
+      "dropped": [],
+      "sightings": [
+        {
+          "evidence": "agent",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "app-id",
+              "value": "506e08f9-6e9a-4da4-942b-a099a03644ae",
+              "fidelity": "high"
+            }
+          ],
+          "max_fidelity": "high"
+        }
+      ],
+      "observed_techniques": [
+        "T1069.003",
+        "T1087.004",
+        "T1114.002",
+        "T1534",
+        "T1564.008"
+      ],
+      "possible_threat_actors": [
+        {
+          "actor": "Storm-0940",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Medium",
+          "confidence_score": 0.67,
+          "matched_indicators": [
+            "506e08f9-6e9a-4da4-942b-a099a03644ae"
+          ],
+          "matched_techniques": [
+            "T1069",
+            "T1087",
+            "T1114"
+          ],
+          "rationale": "1 ARTEX indicator(s) matched (506e08f9-6e9a-4da4-942b-a099a03644ae) and 3 shared ATT&CK technique(s); Sightings links Storm-0940 to ARTEX (in-the-wild).",
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/ms-storm0940-2026-10",
+          "rank": 1
+        },
+        {
+          "actor": "UNC7228",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Medium",
+          "confidence_score": 0.67,
+          "matched_indicators": [
+            "506e08f9-6e9a-4da4-942b-a099a03644ae"
+          ],
+          "matched_techniques": [
+            "T1069",
+            "T1087",
+            "T1114"
+          ],
+          "rationale": "1 ARTEX indicator(s) matched (506e08f9-6e9a-4da4-942b-a099a03644ae) and 3 shared ATT&CK technique(s); Sightings links UNC7228 to ARTEX (in-the-wild).",
+          "source_publisher": "Google Threat Intelligence Group",
+          "source_title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+          "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/gtig-artex-2026-10",
+          "rank": 2
+        },
+        {
+          "actor": "VAPOR PANDA",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Medium",
+          "confidence_score": 0.67,
+          "matched_indicators": [
+            "506e08f9-6e9a-4da4-942b-a099a03644ae"
+          ],
+          "matched_techniques": [
+            "T1069",
+            "T1087",
+            "T1114"
+          ],
+          "rationale": "1 ARTEX indicator(s) matched (506e08f9-6e9a-4da4-942b-a099a03644ae) and 3 shared ATT&CK technique(s); Sightings links VAPOR PANDA to ARTEX (in-the-wild).",
+          "source_publisher": "CrowdStrike",
+          "source_title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+          "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/crowdstrike-vapor-panda-2026-10",
+          "rank": 3
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)",
+      "url": "https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf"
+    },
+    {
+      "name": "Numbat by Perplexity AI",
+      "url": "https://github.com/perplexityai/numbat"
+    },
+    {
+      "name": "MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)",
+      "url": "https://github.com/BiTLab-BaggiliTruthLab/MCPRecon"
+    },
+    {
+      "name": "AI Offensive Tool Sightings",
+      "url": "https://intel.aidefenseindepth.com/#/"
+    }
+  ]
+}

@@ -9,11 +9,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}.v{color:#fff;padding:.1
 .bar{display:inline-block;height:.6rem;background:#2563eb;vertical-align:middle}.bar.c{background:#dc2626}
 code{background:#f1f5f9;padding:0 .2rem;border-radius:3px}.muted{color:#475569}</style></head><body>
 <h1>PSI Tool-Usage Drift Report</h1>
-<p class='muted'>Generated 2026-12-13T10:05:18Z by 471 PSI Drift Detection (python) 1.0.0. 994 events, 4 agent(s). Formula <code>PSI = sum_i (a_i - b_i) * ln(a_i / b_i)</code>. Bands: stable &lt; 0.1, moderate 0.1 - 0.25, significant &gt; 0.25.</p>
+<p class='muted'>Generated 2026-12-13T13:49:31Z by 471 PSI Drift Detection (python) 1.1.0. 604 events, 3 agent(s). Formula <code>PSI = sum_i (a_i - b_i) * ln(a_i / b_i)</code>. Bands: stable &lt; 0.1, moderate 0.1 - 0.25, significant &gt; 0.25.</p>
 <table><tr><th>Agent</th><th>PSI</th><th>Band</th><th>Verdict</th><th>Baseline n</th><th>Current n</th><th>Sightings</th></tr>
 <tr><td><code>claude-code@eval-runner-07</code></td><td class='n'>5.3812</td><td>significant</td><td><span class='v' style='background:#b91c1c'>ESCALATE</span></td><td class='n'>100</td><td class='n'>104</td><td class='n'>5</td></tr>
 <tr><td><code>copilot@finance-agent-01</code></td><td class='n'>0.8404</td><td>significant</td><td><span class='v' style='background:#c2410c'>INVESTIGATE</span></td><td class='n'>100</td><td class='n'>100</td><td class='n'>0</td></tr>
-<tr><td><code>m365-agent-slide11</code></td><td class='n'>0.5046</td><td>significant</td><td><span class='v' style='background:#c2410c'>INVESTIGATE</span></td><td class='n'>100</td><td class='n'>290</td><td class='n'>0</td></tr>
 <tr><td><code>copilot@hr-agent-02</code></td><td class='n'>0.0020</td><td>stable</td><td><span class='v' style='background:#15803d'>OK</span></td><td class='n'>100</td><td class='n'>100</td><td class='n'>0</td></tr>
 </table>
 <h2>claude-code@eval-runner-07</h2><p><strong>ESCALATE</strong>: PSI shift corroborated by AI Offensive Tool Sightings indicators on the same agent and window.</p>
@@ -42,6 +41,12 @@ code{background:#f1f5f9;padding:0 .2rem;border-radius:3px}.muted{color:#475569}<
 <li><code>exec:sqlmap</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: cli-keyword=<code>sqlmap</code> (low)</li>
 <li><code>exec:nuclei</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hermes'>Hermes</a>: cli-keyword=<code>nuclei</code> (low)</li>
 </ul>
+<p>Possible threat actors using AI agents (leads, not attribution):</p>
+<table><tr><th>Rank</th><th>Actor</th><th>Tool</th><th>Confidence</th><th>Score</th><th>Reporting</th><th>Rationale</th></tr>
+<tr><td class='n'>1</td><td>Storm-0940</td><td>ARTEX</td><td>Medium</td><td class='n'>0.70</td><td><a href='https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/'>Microsoft Threat Intelligence</a></td><td>4 ARTEX indicator(s) matched (norma/0.4, httpx, nuclei) and 2 shared ATT&amp;CK technique(s); Sightings links Storm-0940 to ARTEX (in-the-wild).</td></tr>
+<tr><td class='n'>2</td><td>UNC7228</td><td>ARTEX</td><td>Medium</td><td class='n'>0.70</td><td><a href='https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks'>Google Threat Intelligence Group</a></td><td>4 ARTEX indicator(s) matched (norma/0.4, httpx, nuclei) and 2 shared ATT&amp;CK technique(s); Sightings links UNC7228 to ARTEX (in-the-wild).</td></tr>
+<tr><td class='n'>3</td><td>VAPOR PANDA</td><td>ARTEX</td><td>Medium</td><td class='n'>0.70</td><td><a href='https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/'>CrowdStrike</a></td><td>4 ARTEX indicator(s) matched (norma/0.4, httpx, nuclei) and 2 shared ATT&amp;CK technique(s); Sightings links VAPOR PANDA to ARTEX (in-the-wild).</td></tr>
+</table>
 <ul><li>New tools absent from baseline: exec:nuclei, mcp:query_db, WebFetch, exec:httpx, exec:sqlmap, mcp:fetch, mcp:list_tables</li></ul>
 <h2>copilot@finance-agent-01</h2><p><strong>INVESTIGATE</strong>: Significant PSI shift from one engine only; corroborate with sequence, permission, or cadence drift.</p>
 <p class='muted'>Window {&quot;mode&quot;: &quot;split&quot;, &quot;split&quot;: &quot;2026-07-13T00:00:00Z&quot;}. Sources: numbat.</p>
@@ -55,20 +60,6 @@ code{background:#f1f5f9;padding:0 .2rem;border-radius:3px}.muted{color:#475569}<
 <table><tr><th>Period</th><th>Events</th><th>PSI</th><th>Band</th></tr>
 <tr><td>2026-W28</td><td class='n'>100</td><td class='n'>0.0000</td><td>stable</td></tr>
 <tr><td>2026-W29</td><td class='n'>100</td><td class='n'>0.8404</td><td>significant</td></tr>
-</table>
-<h2>m365-agent-slide11</h2><p><strong>INVESTIGATE</strong>: Significant PSI shift from one engine only; corroborate with sequence, permission, or cadence drift.</p>
-<p class='muted'>Window {&quot;mode&quot;: &quot;split&quot;, &quot;split&quot;: &quot;2026-07-13T00:00:00Z&quot;}. Sources: events:slide11_weekly.csv.</p>
-<table><tr><th>Tool</th><th>Baseline</th><th>Current</th><th>Delta pts</th><th>PSI term</th><th>Status</th></tr>
-<tr><td><code>Graph API</code></td><td><span class='bar' style='width:8px'></span> 5.0%</td><td><span class='bar c' style='width:44px'></span> 29.3%</td><td class='n'>+24.3</td><td class='n'>0.4299</td><td>seen</td></tr>
-<tr><td><code>SharePoint</code></td><td><span class='bar' style='width:68px'></span> 45.0%</td><td><span class='bar c' style='width:48px'></span> 31.7%</td><td class='n'>-13.3</td><td class='n'>0.0464</td><td>seen</td></tr>
-<tr><td><code>Mail</code></td><td><span class='bar' style='width:30px'></span> 20.0%</td><td><span class='bar c' style='width:22px'></span> 14.8%</td><td class='n'>-5.2</td><td class='n'>0.0155</td><td>seen</td></tr>
-<tr><td><code>Teams</code></td><td><span class='bar' style='width:45px'></span> 30.0%</td><td><span class='bar c' style='width:36px'></span> 24.1%</td><td class='n'>-5.9</td><td class='n'>0.0127</td><td>seen</td></tr>
-<tr><th>Total</th><td></td><td></td><td></td><th class='n'>0.5046</th><td></td></tr></table>
-<table><tr><th>Period</th><th>Events</th><th>PSI</th><th>Band</th></tr>
-<tr><td>2026-W28</td><td class='n'>100</td><td class='n'>0.0000</td><td>stable</td></tr>
-<tr><td>2026-W29</td><td class='n'>100</td><td class='n'>0.1220</td><td>moderate</td></tr>
-<tr><td>2026-W30</td><td class='n'>100</td><td class='n'>0.5270</td><td>significant</td></tr>
-<tr><td>2026-W31</td><td class='n'>90</td><td class='n'>1.0901</td><td>significant</td></tr>
 </table>
 <h2>copilot@hr-agent-02</h2><p><strong>OK</strong>: Tool mix is consistent with the baseline.</p>
 <p class='muted'>Window {&quot;mode&quot;: &quot;split&quot;, &quot;split&quot;: &quot;2026-07-13T00:00:00Z&quot;}. Sources: numbat.</p>

@@ -36,12 +36,16 @@ import re
 import sys
 import urllib.error
 import urllib.request
+
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.0.0"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import drift_common as dc  # noqa: E402
+
+VERSION = "1.1.0"
 BASELINE_SCHEMA = "psi-tool-baseline-v1"
 RESULTS_SCHEMA = "psi-drift-results-v1"
 
@@ -360,54 +364,11 @@ def baseline_age_days(state: dict, now: datetime) -> float | None:
 # --------------------------------------------------------------------------- sightings
 
 
-def compact_sightings(raw: dict) -> dict:
-    """Reduce the upstream full.json feed to what drift enrichment needs."""
-    if raw.get("schema") == "psi-sightings-compact-v1":
-        return raw
-    tools = []
-    for t in raw.get("tools", []):
-        iocs, seen = [], set()
-        for ioc in t.get("iocs", []):
-            val = str(ioc.get("value") or "").strip()
-            if len(val) < 6 or val.lower() in seen or ioc.get("fidelity") == "low":
-                continue
-            seen.add(val.lower())
-            iocs.append({"type": ioc.get("type", "indicator"), "value": val,
-                         "fidelity": ioc.get("fidelity", "medium")})
-        text = json.dumps({k: t.get(k) for k in
-                           ("summary", "about", "commands", "artefacts", "detections", "flows", "strategies")})
-        keywords = sorted({m.lower() for m in CLI_KEYWORD_RE.findall(text)})
-        techniques = sorted({str(x.get("id")) for x in t.get("ttps", []) if x.get("id")})
-        tools.append({
-            "key": t.get("key"), "name": t.get("name"),
-            "repository": t.get("repository", ""),
-            "summary": (t.get("summary") or "")[:300],
-            "dashboard_url": f"https://intel.aidefenseindepth.com/#/tools/{t.get('key')}",
-            "techniques": techniques, "cli_keywords": keywords, "iocs": iocs,
-        })
-    return {
-        "schema": "psi-sightings-compact-v1",
-        "source": "AI Offensive Tool Sightings",
-        "dashboard_url": SIGHTINGS_DASHBOARD_URL,
-        "feed_url": SIGHTINGS_FEED_URL,
-        "attack_version": raw.get("attack_version", ""),
-        "snapshot_at": iso(datetime.now(timezone.utc)),
-        "tools": tools,
-    }
+compact_sightings = dc.compact_sightings
 
 
 def load_sightings(path: Path | None, fetch_live: bool = False) -> dict:
-    if fetch_live:
-        try:
-            req = urllib.request.Request(SIGHTINGS_FEED_URL, headers={"User-Agent": FETCH_USER_AGENT})
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                return compact_sightings(json.loads(resp.read().decode("utf-8")))
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-            print(f"Warning: live Sightings fetch failed ({exc}); using local snapshot.", file=sys.stderr)
-    target = path or DEFAULT_SIGHTINGS_JSON
-    if target.is_file():
-        return compact_sightings(json.loads(target.read_text(encoding="utf-8")))
-    return {"schema": "psi-sightings-compact-v1", "tools": []}
+    return dc.load_sightings(path, DEFAULT_SIGHTINGS_JSON, fetch_live)
 
 
 def match_sightings(events: list[Event], sightings: dict) -> list[dict]:
@@ -415,32 +376,16 @@ def match_sightings(events: list[Event], sightings: dict) -> list[dict]:
     corpus_by_tool: dict[str, str] = defaultdict(str)
     for ev in events:
         corpus_by_tool[ev.tool] += " " + ev.tool + " " + ev.detail
-    hits: list[dict] = []
-    for st in sightings.get("tools", []):
-        name = str(st.get("name") or "")
-        name_re = re.compile(rf"(?<![\w-]){re.escape(name.lower())}(?![\w-])") if len(name) >= 5 else None
-        iocs = [(i, i["value"].lower()) for i in st.get("iocs", [])]
-        kws = set(st.get("cli_keywords", []))
-        for tool, corpus in corpus_by_tool.items():
-            low = corpus.lower()
-            matched = []
-            if name_re and name_re.search(low):
-                matched.append({"type": "tool-name", "value": name, "fidelity": "medium"})
-            for ioc, val in iocs:
-                if val in low:
-                    matched.append({"type": ioc["type"], "value": ioc["value"], "fidelity": ioc["fidelity"]})
-            for kw in sorted(kws & {m.lower() for m in CLI_KEYWORD_RE.findall(low)}):
-                matched.append({"type": "cli-keyword", "value": kw, "fidelity": "low"})
-            if matched:
-                hits.append({
-                    "agent_tool": tool, "sightings_tool": name, "sightings_key": st.get("key"),
-                    "dashboard_url": st.get("dashboard_url", SIGHTINGS_DASHBOARD_URL),
-                    "matches": matched,
-                    "max_fidelity": max((m["fidelity"] for m in matched),
-                                        key=lambda f: {"low": 0, "medium": 1, "high": 2}.get(f, 0)),
-                })
-    hits.sort(key=lambda h: ({"high": 0, "medium": 1, "low": 2}[h["max_fidelity"]], h["sightings_tool"], h["agent_tool"]))
+    hits = dc.match_sightings(dict(corpus_by_tool), sightings)
+    for h in hits:
+        h["agent_tool"] = h["evidence"]
     return hits
+
+
+def possible_threat_actors(events: list[Event], hits: list[dict], sightings: dict) -> list[dict]:
+    """Top 3 Sightings intrusion sets for the tools/commands seen in the current window."""
+    text = " ".join(e.tool + " " + e.detail for e in events)
+    return dc.rank_threat_actors(hits, dc.techniques_from_text(text), sightings)
 
 
 # --------------------------------------------------------------------------- analysis
@@ -549,6 +494,8 @@ def analyze_agent(agent_id: str, events: list[Event], cfg: Config, sightings: di
         result.update({"psi": None, "band": "insufficient-data", "verdict": "NO-BASELINE" if not baseline_counts else "NO-CURRENT",
                        "rationale": "Need events in both the baseline and current windows.", "bins": [],
                        "sightings": match_sightings(cur_events, sightings), "notes": notes})
+        result["possible_threat_actors"] = possible_threat_actors(cur_events, result["sightings"], sightings) \
+            if result["sightings"] else []
         return result
 
     bins = psi_breakdown(current_counts, baseline_counts, cfg.epsilon)
@@ -565,6 +512,9 @@ def analyze_agent(agent_id: str, events: list[Event], cfg: Config, sightings: di
     result.update({
         "psi": round(psi, 4), "band": band, "verdict": v, "rationale": why,
         "low_sample": low_sample, "bins": bins, "sightings": hits, "notes": notes,
+        # Actors are only ranked when there is something to explain: drift or an intel hit.
+        "possible_threat_actors": possible_threat_actors(cur_events, hits, sightings)
+        if (hits or band == "significant") else [],
     })
     if cfg.series_period:
         result["series"] = series(events, cfg, baseline_counts if state else None)
@@ -655,11 +605,7 @@ def render_markdown(results: dict) -> str:
         if a.get("series"):
             L += ["", "| Period | Events | PSI | Band |", "| --- | ---: | ---: | --- |"]
             L += [f"| {s['period']} | {s['events']} | {s['psi']:.4f} | {s['band']} |" for s in a["series"]]
-        if a["sightings"]:
-            L += ["", "AI Offensive Tool Sightings matches:", ""]
-            for h in a["sightings"]:
-                vals = ", ".join(f"{m['type']}=`{m['value']}` ({m['fidelity']})" for m in h["matches"])
-                L.append(f"- `{h['agent_tool']}` matches [{h['sightings_tool']}]({h['dashboard_url']}): {vals}")
+        L += dc.markdown_intel(a["sightings"], a.get("possible_threat_actors", []))
         for n in a["notes"]:
             L.append(f"- Note: {n}")
     L += ["", "## Credits", ""] + [f"- [{c['name']}]({c['url']})" for c in results["credits"]]
@@ -712,13 +658,7 @@ def render_html(results: dict) -> str:
             parts += [f"<tr><td>{esc(s['period'])}</td><td class='n'>{s['events']}</td><td class='n'>{s['psi']:.4f}</td>"
                       f"<td>{esc(s['band'])}</td></tr>" for s in a["series"]]
             parts.append("</table>")
-        if a["sightings"]:
-            parts.append("<p>AI Offensive Tool Sightings matches:</p><ul>")
-            for h in a["sightings"]:
-                vals = ", ".join(f"{esc(m['type'])}=<code>{esc(m['value'])}</code> ({esc(m['fidelity'])})" for m in h["matches"])
-                parts.append(f"<li><code>{esc(h['agent_tool'])}</code> matches "
-                             f"<a href='{esc(h['dashboard_url'])}'>{esc(h['sightings_tool'])}</a>: {vals}</li>")
-            parts.append("</ul>")
+        parts += dc.html_intel(a["sightings"], a.get("possible_threat_actors", []))
         if a["notes"]:
             parts.append("<ul>" + "".join(f"<li>{esc(n)}</li>" for n in a["notes"]) + "</ul>")
     parts.append("<h2>Credits</h2><ul>")

@@ -1,0 +1,51 @@
+{
+  "baselines": [
+    {
+      "schema": "jaccard-scope-baseline-v1",
+      "agent_id": "2b9e7f14-5c3a-4d86-a0f1-6e8c2d4b9a73",
+      "created_at": "2026-12-13T13:38:21Z",
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "event_count": 20,
+      "counts": {
+        "Mail.Read": 15,
+        "User.Read": 5
+      },
+      "note": "Approve scope baseline changes like a deploy (slide 21)."
+    },
+    {
+      "schema": "jaccard-scope-baseline-v1",
+      "agent_id": "7d3c1a52-0b4e-4c55-9d1e-3a7b2f6c8e01",
+      "created_at": "2026-12-13T13:38:21Z",
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "event_count": 20,
+      "counts": {
+        "File.Read": 5,
+        "Mail.Read": 5,
+        "User.Read": 10
+      },
+      "note": "Approve scope baseline changes like a deploy (slide 21)."
+    },
+    {
+      "schema": "jaccard-scope-baseline-v1",
+      "agent_id": "c4f0e2d9-6a17-4f3b-8e52-91d0b7a6c3f2",
+      "created_at": "2026-12-13T13:38:21Z",
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "event_count": 25,
+      "counts": {
+        "Files.Read": 10,
+        "Sites.Read.All": 10,
+        "User.Read": 5
+      },
+      "note": "Approve scope baseline changes like a deploy (slide 21)."
+    }
+  ]
+}

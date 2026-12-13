@@ -1,0 +1,20 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Markov Workflow Drift Report</title><style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:2rem auto;max-width:1000px;color:#0f172a;padding:0 1rem}h1{color:#1e3a8a}h2{color:#1e40af;border-bottom:1px solid #cbd5e1;padding-bottom:.25rem;margin-top:2rem}table{border-collapse:collapse;width:100%;margin:.75rem 0;font-size:.9rem}th,td{border:1px solid #cbd5e1;padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#eff6ff}td.n{text-align:right;font-variant-numeric:tabular-nums}.v{color:#fff;padding:.1rem .45rem;border-radius:4px;font-weight:600}.bar{display:inline-block;height:.6rem;background:#2563eb;vertical-align:middle}.bar.c{background:#dc2626}code{background:#f1f5f9;padding:0 .2rem;border-radius:3px}.muted{color:#475569}</style></head><body>
+<h1>Markov Workflow Drift Report</h1>
+<p class='muted'>Generated 2026-12-13T13:47:15Z by 471 Markov Workflow Drift Detection (python) 1.0.0. 9 events, 1 agent(s). Formula <code>log P(s) = sum_t log P(x_t | x_{t-1})</code>.</p>
+<table><tr><th>Agent</th><th>Verdict</th><th>Model</th><th>Baseline sessions</th><th>Current sessions</th><th>Flagged</th><th>Worst avg log p</th><th>Top possible actor</th></tr>
+<tr><td><code>slide28-agent</code></td><td><span class='v' style='background:#c2410c'>INVESTIGATE</span></td><td>spec</td><td class='n'>0</td><td class='n'>2</td><td class='n'>1</td><td class='n'>-2.2639</td><td>-</td></tr>
+</table>
+<h2>slide28-agent</h2><p><strong>INVESTIGATE</strong>: Significant Markov workflow drift from one engine only; corroborate with another engine before escalating.</p>
+<table><tr><th>Session</th><th>Steps</th><th>log P(s)</th><th>Avg log p</th><th>Chain P</th><th>Flag</th><th>Path</th></tr>
+<tr><td><code>wrong-order</code></td><td class='n'>3</td><td class='n'>-6.7916</td><td class='n'>-2.2639</td><td class='n'>0.00112</td><td>drift</td><td>Auth → Query → Read → Send</td></tr>
+<tr><td><code>expected</code></td><td class='n'>4</td><td class='n'>-1.0621</td><td class='n'>-0.2655</td><td class='n'>0.346</td><td>normal</td><td>Auth → Query → Read → Write → Send</td></tr>
+</table>
+<p>Rarest steps in <code>wrong-order</code>:</p><ul>
+<li>Read → Send: p = 0.002</li>
+</ul>
+<h2>Credits</h2><ul>
+<li><a href='https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf'>Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)</a></li>
+<li><a href='https://github.com/perplexityai/numbat'>Numbat by Perplexity AI</a></li>
+<li><a href='https://github.com/BiTLab-BaggiliTruthLab/MCPRecon'>MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)</a></li>
+<li><a href='https://intel.aidefenseindepth.com/#/'>AI Offensive Tool Sightings</a></li>
+</ul></body></html>

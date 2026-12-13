@@ -230,3 +230,21 @@ func TestCLIEndToEnd(t *testing.T) {
 		t.Fatalf("baselines: %d", len(bs.Baselines))
 	}
 }
+
+func TestPossibleThreatActors(t *testing.T) {
+	cfg := DefaultConfig()
+	cfg.Split, cfg.SeriesPeriod = split, "week"
+	res := RunAnalysis(sampleEvents(), cfg, LoadSightings("../data/ai_offensive_tool_sightings.json", false), *split)
+	for _, a := range res.Agents {
+		switch a.AgentID {
+		case "claude-code@eval-runner-07":
+			if len(a.ThreatActors) != 3 || a.ThreatActors[0].Actor != "Storm-0940" || a.ThreatActors[0].Tool != "ARTEX" || a.ThreatActors[0].Confidence != "Medium" {
+				t.Fatalf("unexpected actors: %+v", a.ThreatActors)
+			}
+		case "copilot@hr-agent-02", "copilot@finance-agent-01":
+			if len(a.ThreatActors) != 0 {
+				t.Fatalf("%s should have no actor leads", a.AgentID)
+			}
+		}
+	}
+}

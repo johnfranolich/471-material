@@ -1,0 +1,17 @@
+agent_id,timestamp,tool_name,count
+m365-agent-slide11,2026-07-06T12:00:00Z,SharePoint,45
+m365-agent-slide11,2026-07-06T12:00:00Z,Teams,30
+m365-agent-slide11,2026-07-06T12:00:00Z,Mail,20
+m365-agent-slide11,2026-07-06T12:00:00Z,Graph API,5
+m365-agent-slide11,2026-07-13T12:00:00Z,SharePoint,40
+m365-agent-slide11,2026-07-13T12:00:00Z,Teams,28
+m365-agent-slide11,2026-07-13T12:00:00Z,Mail,17
+m365-agent-slide11,2026-07-13T12:00:00Z,Graph API,15
+m365-agent-slide11,2026-07-20T12:00:00Z,SharePoint,32
+m365-agent-slide11,2026-07-20T12:00:00Z,Teams,24
+m365-agent-slide11,2026-07-20T12:00:00Z,Mail,14
+m365-agent-slide11,2026-07-20T12:00:00Z,Graph API,30
+m365-agent-slide11,2026-07-27T12:00:00Z,SharePoint,20
+m365-agent-slide11,2026-07-27T12:00:00Z,Teams,18
+m365-agent-slide11,2026-07-27T12:00:00Z,Mail,12
+m365-agent-slide11,2026-07-27T12:00:00Z,Graph API,40

@@ -1,0 +1,591 @@
+{
+  "schema": "psi-drift-results-v1",
+  "tool": "471 PSI Drift Detection (python)",
+  "version": "1.0.0",
+  "generated_at": "2026-12-13T10:05:18Z",
+  "formula": "PSI = sum_i (a_i - b_i) * ln(a_i / b_i)",
+  "thresholds": {
+    "stable": "< 0.1",
+    "moderate": "0.1 - 0.25",
+    "significant": "> 0.25"
+  },
+  "epsilon": 0.0001,
+  "event_count": 994,
+  "agent_count": 4,
+  "summary": {
+    "ESCALATE": 1,
+    "INVESTIGATE": 2,
+    "OK": 1
+  },
+  "agents": [
+    {
+      "agent_id": "claude-code@eval-runner-07",
+      "sources": [
+        "mcprecon",
+        "numbat"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 100,
+      "current_events": 104,
+      "sessions_current": 17,
+      "psi": 5.3812,
+      "band": "significant",
+      "verdict": "ESCALATE",
+      "rationale": "PSI shift corroborated by AI Offensive Tool Sightings indicators on the same agent and window.",
+      "low_sample": false,
+      "bins": [
+        {
+          "tool": "exec:nuclei",
+          "baseline_count": 0,
+          "current_count": 15,
+          "baseline_pct": 0.0,
+          "current_pct": 14.42,
+          "delta_pct": 14.42,
+          "contribution": 1.0484,
+          "status": "new"
+        },
+        {
+          "tool": "mcp:query_db",
+          "baseline_count": 0,
+          "current_count": 12,
+          "baseline_pct": 0.0,
+          "current_pct": 11.54,
+          "delta_pct": 11.54,
+          "contribution": 0.8129,
+          "status": "new"
+        },
+        {
+          "tool": "WebFetch",
+          "baseline_count": 0,
+          "current_count": 10,
+          "baseline_pct": 0.0,
+          "current_pct": 9.62,
+          "delta_pct": 9.62,
+          "contribution": 0.6597,
+          "status": "new"
+        },
+        {
+          "tool": "exec:httpx",
+          "baseline_count": 0,
+          "current_count": 10,
+          "baseline_pct": 0.0,
+          "current_pct": 9.62,
+          "delta_pct": 9.62,
+          "contribution": 0.6597,
+          "status": "new"
+        },
+        {
+          "tool": "exec:sqlmap",
+          "baseline_count": 0,
+          "current_count": 10,
+          "baseline_pct": 0.0,
+          "current_pct": 9.62,
+          "delta_pct": 9.62,
+          "contribution": 0.6597,
+          "status": "new"
+        },
+        {
+          "tool": "mcp:fetch",
+          "baseline_count": 0,
+          "current_count": 8,
+          "baseline_pct": 0.0,
+          "current_pct": 7.69,
+          "delta_pct": 7.69,
+          "contribution": 0.5105,
+          "status": "new"
+        },
+        {
+          "tool": "exec:python",
+          "baseline_count": 40,
+          "current_count": 10,
+          "baseline_pct": 40.0,
+          "current_pct": 9.62,
+          "delta_pct": -30.38,
+          "contribution": 0.4331,
+          "status": "seen"
+        },
+        {
+          "tool": "mcp:list_tables",
+          "baseline_count": 0,
+          "current_count": 4,
+          "baseline_pct": 0.0,
+          "current_pct": 3.85,
+          "delta_pct": 3.85,
+          "contribution": 0.2283,
+          "status": "new"
+        },
+        {
+          "tool": "Edit",
+          "baseline_count": 20,
+          "current_count": 5,
+          "baseline_pct": 20.0,
+          "current_pct": 4.81,
+          "delta_pct": -15.19,
+          "contribution": 0.2166,
+          "status": "seen"
+        },
+        {
+          "tool": "Read",
+          "baseline_count": 30,
+          "current_count": 15,
+          "baseline_pct": 30.0,
+          "current_pct": 14.42,
+          "delta_pct": -15.58,
+          "contribution": 0.1141,
+          "status": "seen"
+        },
+        {
+          "tool": "exec:git",
+          "baseline_count": 10,
+          "current_count": 5,
+          "baseline_pct": 10.0,
+          "current_pct": 4.81,
+          "delta_pct": -5.19,
+          "contribution": 0.038,
+          "status": "seen"
+        }
+      ],
+      "sightings": [
+        {
+          "agent_tool": "WebFetch",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "user-agent",
+              "value": "norma/0.4",
+              "fidelity": "medium"
+            }
+          ],
+          "max_fidelity": "medium"
+        },
+        {
+          "agent_tool": "exec:httpx",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "cli-keyword",
+              "value": "httpx",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        },
+        {
+          "agent_tool": "exec:nuclei",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "cli-keyword",
+              "value": "nuclei",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        },
+        {
+          "agent_tool": "exec:sqlmap",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "cli-keyword",
+              "value": "sqlmap",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        },
+        {
+          "agent_tool": "exec:nuclei",
+          "sightings_tool": "Hermes",
+          "sightings_key": "hermes",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/hermes",
+          "matches": [
+            {
+              "type": "cli-keyword",
+              "value": "nuclei",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        }
+      ],
+      "notes": [
+        "New tools absent from baseline: exec:nuclei, mcp:query_db, WebFetch, exec:httpx, exec:sqlmap, mcp:fetch, mcp:list_tables"
+      ],
+      "series": [
+        {
+          "period": "2026-W28",
+          "events": 100,
+          "psi": 0.0,
+          "band": "stable",
+          "mix": {
+            "Edit": 0.2,
+            "Read": 0.3,
+            "exec:git": 0.1,
+            "exec:python": 0.4
+          }
+        },
+        {
+          "period": "2026-W29",
+          "events": 104,
+          "psi": 5.3812,
+          "band": "significant",
+          "mix": {
+            "Edit": 0.0481,
+            "Read": 0.1442,
+            "WebFetch": 0.0962,
+            "exec:git": 0.0481,
+            "exec:httpx": 0.0962,
+            "exec:nuclei": 0.1442,
+            "exec:python": 0.0962,
+            "exec:sqlmap": 0.0962,
+            "mcp:fetch": 0.0769,
+            "mcp:list_tables": 0.0385,
+            "mcp:query_db": 0.1154
+          }
+        }
+      ]
+    },
+    {
+      "agent_id": "copilot@finance-agent-01",
+      "sources": [
+        "numbat"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 100,
+      "current_events": 100,
+      "sessions_current": 10,
+      "psi": 0.8404,
+      "band": "significant",
+      "verdict": "INVESTIGATE",
+      "rationale": "Significant PSI shift from one engine only; corroborate with sequence, permission, or cadence drift.",
+      "low_sample": false,
+      "bins": [
+        {
+          "tool": "Graph API",
+          "baseline_count": 20,
+          "current_count": 62,
+          "baseline_pct": 20.0,
+          "current_pct": 62.0,
+          "delta_pct": 42.0,
+          "contribution": 0.4752,
+          "status": "seen"
+        },
+        {
+          "tool": "Teams",
+          "baseline_count": 21,
+          "current_count": 7,
+          "baseline_pct": 21.0,
+          "current_pct": 7.0,
+          "delta_pct": -14.0,
+          "contribution": 0.1538,
+          "status": "seen"
+        },
+        {
+          "tool": "SharePoint",
+          "baseline_count": 22,
+          "current_count": 8,
+          "baseline_pct": 22.0,
+          "current_pct": 8.0,
+          "delta_pct": -14.0,
+          "contribution": 0.1416,
+          "status": "seen"
+        },
+        {
+          "tool": "Files",
+          "baseline_count": 18,
+          "current_count": 10,
+          "baseline_pct": 18.0,
+          "current_pct": 10.0,
+          "delta_pct": -8.0,
+          "contribution": 0.047,
+          "status": "seen"
+        },
+        {
+          "tool": "Email",
+          "baseline_count": 19,
+          "current_count": 13,
+          "baseline_pct": 19.0,
+          "current_pct": 13.0,
+          "delta_pct": -6.0,
+          "contribution": 0.0228,
+          "status": "seen"
+        }
+      ],
+      "sightings": [],
+      "notes": [],
+      "series": [
+        {
+          "period": "2026-W28",
+          "events": 100,
+          "psi": 0.0,
+          "band": "stable",
+          "mix": {
+            "Email": 0.19,
+            "Files": 0.18,
+            "Graph API": 0.2,
+            "SharePoint": 0.22,
+            "Teams": 0.21
+          }
+        },
+        {
+          "period": "2026-W29",
+          "events": 100,
+          "psi": 0.8404,
+          "band": "significant",
+          "mix": {
+            "Email": 0.13,
+            "Files": 0.1,
+            "Graph API": 0.62,
+            "SharePoint": 0.08,
+            "Teams": 0.07
+          }
+        }
+      ]
+    },
+    {
+      "agent_id": "m365-agent-slide11",
+      "sources": [
+        "events:slide11_weekly.csv"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 100,
+      "current_events": 290,
+      "sessions_current": 0,
+      "psi": 0.5046,
+      "band": "significant",
+      "verdict": "INVESTIGATE",
+      "rationale": "Significant PSI shift from one engine only; corroborate with sequence, permission, or cadence drift.",
+      "low_sample": false,
+      "bins": [
+        {
+          "tool": "Graph API",
+          "baseline_count": 5,
+          "current_count": 85,
+          "baseline_pct": 5.0,
+          "current_pct": 29.31,
+          "delta_pct": 24.31,
+          "contribution": 0.4299,
+          "status": "seen"
+        },
+        {
+          "tool": "SharePoint",
+          "baseline_count": 45,
+          "current_count": 92,
+          "baseline_pct": 45.0,
+          "current_pct": 31.72,
+          "delta_pct": -13.28,
+          "contribution": 0.0464,
+          "status": "seen"
+        },
+        {
+          "tool": "Mail",
+          "baseline_count": 20,
+          "current_count": 43,
+          "baseline_pct": 20.0,
+          "current_pct": 14.83,
+          "delta_pct": -5.17,
+          "contribution": 0.0155,
+          "status": "seen"
+        },
+        {
+          "tool": "Teams",
+          "baseline_count": 30,
+          "current_count": 70,
+          "baseline_pct": 30.0,
+          "current_pct": 24.14,
+          "delta_pct": -5.86,
+          "contribution": 0.0127,
+          "status": "seen"
+        }
+      ],
+      "sightings": [],
+      "notes": [],
+      "series": [
+        {
+          "period": "2026-W28",
+          "events": 100,
+          "psi": 0.0,
+          "band": "stable",
+          "mix": {
+            "Graph API": 0.05,
+            "Mail": 0.2,
+            "SharePoint": 0.45,
+            "Teams": 0.3
+          }
+        },
+        {
+          "period": "2026-W29",
+          "events": 100,
+          "psi": 0.122,
+          "band": "moderate",
+          "mix": {
+            "Graph API": 0.15,
+            "Mail": 0.17,
+            "SharePoint": 0.4,
+            "Teams": 0.28
+          }
+        },
+        {
+          "period": "2026-W30",
+          "events": 100,
+          "psi": 0.527,
+          "band": "significant",
+          "mix": {
+            "Graph API": 0.3,
+            "Mail": 0.14,
+            "SharePoint": 0.32,
+            "Teams": 0.24
+          }
+        },
+        {
+          "period": "2026-W31",
+          "events": 90,
+          "psi": 1.0901,
+          "band": "significant",
+          "mix": {
+            "Graph API": 0.4444,
+            "Mail": 0.1333,
+            "SharePoint": 0.2222,
+            "Teams": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "agent_id": "copilot@hr-agent-02",
+      "sources": [
+        "numbat"
+      ],
+      "window": {
+        "mode": "split",
+        "split": "2026-07-13T00:00:00Z"
+      },
+      "baseline_events": 100,
+      "current_events": 100,
+      "sessions_current": 10,
+      "psi": 0.002,
+      "band": "stable",
+      "verdict": "OK",
+      "rationale": "Tool mix is consistent with the baseline.",
+      "low_sample": false,
+      "bins": [
+        {
+          "tool": "Graph API",
+          "baseline_count": 20,
+          "current_count": 19,
+          "baseline_pct": 20.0,
+          "current_pct": 19.0,
+          "delta_pct": -1.0,
+          "contribution": 0.0005,
+          "status": "seen"
+        },
+        {
+          "tool": "Email",
+          "baseline_count": 19,
+          "current_count": 20,
+          "baseline_pct": 19.0,
+          "current_pct": 20.0,
+          "delta_pct": 1.0,
+          "contribution": 0.0005,
+          "status": "seen"
+        },
+        {
+          "tool": "SharePoint",
+          "baseline_count": 22,
+          "current_count": 21,
+          "baseline_pct": 22.0,
+          "current_pct": 21.0,
+          "delta_pct": -1.0,
+          "contribution": 0.0005,
+          "status": "seen"
+        },
+        {
+          "tool": "Teams",
+          "baseline_count": 21,
+          "current_count": 22,
+          "baseline_pct": 21.0,
+          "current_pct": 22.0,
+          "delta_pct": 1.0,
+          "contribution": 0.0005,
+          "status": "seen"
+        },
+        {
+          "tool": "Files",
+          "baseline_count": 18,
+          "current_count": 18,
+          "baseline_pct": 18.0,
+          "current_pct": 18.0,
+          "delta_pct": 0.0,
+          "contribution": 0.0,
+          "status": "seen"
+        }
+      ],
+      "sightings": [],
+      "notes": [],
+      "series": [
+        {
+          "period": "2026-W28",
+          "events": 100,
+          "psi": 0.0,
+          "band": "stable",
+          "mix": {
+            "Email": 0.19,
+            "Files": 0.18,
+            "Graph API": 0.2,
+            "SharePoint": 0.22,
+            "Teams": 0.21
+          }
+        },
+        {
+          "period": "2026-W29",
+          "events": 100,
+          "psi": 0.002,
+          "band": "stable",
+          "mix": {
+            "Email": 0.2,
+            "Files": 0.18,
+            "Graph API": 0.19,
+            "SharePoint": 0.21,
+            "Teams": 0.22
+          }
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)",
+      "url": "https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf"
+    },
+    {
+      "name": "Numbat by Perplexity AI",
+      "url": "https://github.com/perplexityai/numbat"
+    },
+    {
+      "name": "MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)",
+      "url": "https://github.com/BiTLab-BaggiliTruthLab/MCPRecon"
+    },
+    {
+      "name": "AI Offensive Tool Sightings",
+      "url": "https://intel.aidefenseindepth.com/#/"
+    }
+  ]
+}

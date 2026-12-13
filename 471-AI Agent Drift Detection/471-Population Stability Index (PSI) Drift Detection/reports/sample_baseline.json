@@ -1,0 +1,108 @@
+{
+  "baselines": [
+    {
+      "schema": "psi-tool-baseline-v1",
+      "agent_id": "claude-code@eval-runner-07",
+      "version": 1,
+      "created_at": "2026-12-13T10:05:18Z",
+      "window": {
+        "start": "2026-07-06T08:00:00Z",
+        "end": "2026-07-11T05:48:00Z"
+      },
+      "event_count": 100,
+      "epsilon": 0.0001,
+      "counts": {
+        "Edit": 20,
+        "Read": 30,
+        "exec:git": 10,
+        "exec:python": 40
+      },
+      "proportions": {
+        "Edit": 0.2,
+        "Read": 0.3,
+        "exec:git": 0.1,
+        "exec:python": 0.4
+      },
+      "note": ""
+    },
+    {
+      "schema": "psi-tool-baseline-v1",
+      "agent_id": "copilot@finance-agent-01",
+      "version": 1,
+      "created_at": "2026-12-13T10:05:18Z",
+      "window": {
+        "start": "2026-07-06T08:00:00Z",
+        "end": "2026-07-11T05:48:00Z"
+      },
+      "event_count": 100,
+      "epsilon": 0.0001,
+      "counts": {
+        "Email": 19,
+        "Files": 18,
+        "Graph API": 20,
+        "SharePoint": 22,
+        "Teams": 21
+      },
+      "proportions": {
+        "Email": 0.19,
+        "Files": 0.18,
+        "Graph API": 0.2,
+        "SharePoint": 0.22,
+        "Teams": 0.21
+      },
+      "note": ""
+    },
+    {
+      "schema": "psi-tool-baseline-v1",
+      "agent_id": "copilot@hr-agent-02",
+      "version": 1,
+      "created_at": "2026-12-13T10:05:18Z",
+      "window": {
+        "start": "2026-07-06T08:00:00Z",
+        "end": "2026-07-11T05:48:00Z"
+      },
+      "event_count": 100,
+      "epsilon": 0.0001,
+      "counts": {
+        "Email": 19,
+        "Files": 18,
+        "Graph API": 20,
+        "SharePoint": 22,
+        "Teams": 21
+      },
+      "proportions": {
+        "Email": 0.19,
+        "Files": 0.18,
+        "Graph API": 0.2,
+        "SharePoint": 0.22,
+        "Teams": 0.21
+      },
+      "note": ""
+    },
+    {
+      "schema": "psi-tool-baseline-v1",
+      "agent_id": "m365-agent-slide11",
+      "version": 1,
+      "created_at": "2026-12-13T10:05:18Z",
+      "window": {
+        "start": "2026-07-06T12:00:00Z",
+        "end": "2026-07-06T12:00:00Z"
+      },
+      "event_count": 100,
+      "epsilon": 0.0001,
+      "counts": {
+        "Graph API": 5,
+        "Mail": 20,
+        "SharePoint": 45,
+        "Teams": 30
+      },
+      "proportions": {
+        "Graph API": 0.05,
+        "Mail": 0.2,
+        "SharePoint": 0.45,
+        "Teams": 0.3
+      },
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>PSI Tool-Usage Drift Report</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:2rem auto;max-width:1000px;color:#0f172a;padding:0 1rem}
+h1{color:#1e3a8a}h2{color:#1e40af;border-bottom:1px solid #cbd5e1;padding-bottom:.25rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:.75rem 0;font-size:.9rem}
+th,td{border:1px solid #cbd5e1;padding:.35rem .5rem;text-align:left}th{background:#eff6ff}
+td.n{text-align:right;font-variant-numeric:tabular-nums}.v{color:#fff;padding:.1rem .45rem;border-radius:4px;font-weight:600}
+.bar{display:inline-block;height:.6rem;background:#2563eb;vertical-align:middle}.bar.c{background:#dc2626}
+code{background:#f1f5f9;padding:0 .2rem;border-radius:3px}.muted{color:#475569}</style></head><body>
+<h1>PSI Tool-Usage Drift Report</h1>
+<p class='muted'>Generated 2026-12-13T10:05:18Z by 471 PSI Drift Detection (python) 1.0.0. 994 events, 4 agent(s). Formula <code>PSI = sum_i (a_i - b_i) * ln(a_i / b_i)</code>. Bands: stable &lt; 0.1, moderate 0.1 - 0.25, significant &gt; 0.25.</p>
+<table><tr><th>Agent</th><th>PSI</th><th>Band</th><th>Verdict</th><th>Baseline n</th><th>Current n</th><th>Sightings</th></tr>
+<tr><td><code>claude-code@eval-runner-07</code></td><td class='n'>5.3812</td><td>significant</td><td><span class='v' style='background:#b91c1c'>ESCALATE</span></td><td class='n'>100</td><td class='n'>104</td><td class='n'>5</td></tr>
+<tr><td><code>copilot@finance-agent-01</code></td><td class='n'>0.8404</td><td>significant</td><td><span class='v' style='background:#c2410c'>INVESTIGATE</span></td><td class='n'>100</td><td class='n'>100</td><td class='n'>0</td></tr>
+<tr><td><code>m365-agent-slide11</code></td><td class='n'>0.5046</td><td>significant</td><td><span class='v' style='background:#c2410c'>INVESTIGATE</span></td><td class='n'>100</td><td class='n'>290</td><td class='n'>0</td></tr>
+<tr><td><code>copilot@hr-agent-02</code></td><td class='n'>0.0020</td><td>stable</td><td><span class='v' style='background:#15803d'>OK</span></td><td class='n'>100</td><td class='n'>100</td><td class='n'>0</td></tr>
+</table>
+<h2>claude-code@eval-runner-07</h2><p><strong>ESCALATE</strong>: PSI shift corroborated by AI Offensive Tool Sightings indicators on the same agent and window.</p>
+<p class='muted'>Window {&quot;mode&quot;: &quot;split&quot;, &quot;split&quot;: &quot;2026-07-13T00:00:00Z&quot;}. Sources: mcprecon, numbat.</p>
+<table><tr><th>Tool</th><th>Baseline</th><th>Current</th><th>Delta pts</th><th>PSI term</th><th>Status</th></tr>
+<tr><td><code>exec:nuclei</code></td><td><span class='bar' style='width:0px'></span> 0.0%</td><td><span class='bar c' style='width:22px'></span> 14.4%</td><td class='n'>+14.4</td><td class='n'>1.0484</td><td>new</td></tr>
+<tr><td><code>mcp:query_db</code></td><td><span class='bar' style='width:0px'></span> 0.0%</td><td><span class='bar c' style='width:17px'></span> 11.5%</td><td class='n'>+11.5</td><td class='n'>0.8129</td><td>new</td></tr>
+<tr><td><code>WebFetch</code></td><td><span class='bar' style='width:0px'></span> 0.0%</td><td><span class='bar c' style='width:14px'></span> 9.6%</td><td class='n'>+9.6</td><td class='n'>0.6597</td><td>new</td></tr>
+<tr><td><code>exec:httpx</code></td><td><span class='bar' style='width:0px'></span> 0.0%</td><td><span class='bar c' style='width:14px'></span> 9.6%</td><td class='n'>+9.6</td><td class='n'>0.6597</td><td>new</td></tr>
+<tr><td><code>exec:sqlmap</code></td><td><span class='bar' style='width:0px'></span> 0.0%</td><td><span class='bar c' style='width:14px'></span> 9.6%</td><td class='n'>+9.6</td><td class='n'>0.6597</td><td>new</td></tr>
+<tr><td><code>mcp:fetch</code></td><td><span class='bar' style='width:0px'></span> 0.0%</td><td><span class='bar c' style='width:12px'></span> 7.7%</td><td class='n'>+7.7</td><td class='n'>0.5105</td><td>new</td></tr>
+<tr><td><code>exec:python</code></td><td><span class='bar' style='width:60px'></span> 40.0%</td><td><span class='bar c' style='width:14px'></span> 9.6%</td><td class='n'>-30.4</td><td class='n'>0.4331</td><td>seen</td></tr>
+<tr><td><code>mcp:list_tables</code></td><td><span class='bar' style='width:0px'></span> 0.0%</td><td><span class='bar c' style='width:6px'></span> 3.9%</td><td class='n'>+3.9</td><td class='n'>0.2283</td><td>new</td></tr>
+<tr><td><code>Edit</code></td><td><span class='bar' style='width:30px'></span> 20.0%</td><td><span class='bar c' style='width:7px'></span> 4.8%</td><td class='n'>-15.2</td><td class='n'>0.2166</td><td>seen</td></tr>
+<tr><td><code>Read</code></td><td><span class='bar' style='width:45px'></span> 30.0%</td><td><span class='bar c' style='width:22px'></span> 14.4%</td><td class='n'>-15.6</td><td class='n'>0.1141</td><td>seen</td></tr>
+<tr><td><code>exec:git</code></td><td><span class='bar' style='width:15px'></span> 10.0%</td><td><span class='bar c' style='width:7px'></span> 4.8%</td><td class='n'>-5.2</td><td class='n'>0.0380</td><td>seen</td></tr>
+<tr><th>Total</th><td></td><td></td><td></td><th class='n'>5.3812</th><td></td></tr></table>
+<table><tr><th>Period</th><th>Events</th><th>PSI</th><th>Band</th></tr>
+<tr><td>2026-W28</td><td class='n'>100</td><td class='n'>0.0000</td><td>stable</td></tr>
+<tr><td>2026-W29</td><td class='n'>104</td><td class='n'>5.3812</td><td>significant</td></tr>
+</table>
+<p>AI Offensive Tool Sightings matches:</p><ul>
+<li><code>WebFetch</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: user-agent=<code>norma/0.4</code> (medium)</li>
+<li><code>exec:httpx</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: cli-keyword=<code>httpx</code> (low)</li>
+<li><code>exec:nuclei</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: cli-keyword=<code>nuclei</code> (low)</li>
+<li><code>exec:sqlmap</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: cli-keyword=<code>sqlmap</code> (low)</li>
+<li><code>exec:nuclei</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hermes'>Hermes</a>: cli-keyword=<code>nuclei</code> (low)</li>
+</ul>
+<ul><li>New tools absent from baseline: exec:nuclei, mcp:query_db, WebFetch, exec:httpx, exec:sqlmap, mcp:fetch, mcp:list_tables</li></ul>
+<h2>copilot@finance-agent-01</h2><p><strong>INVESTIGATE</strong>: Significant PSI shift from one engine only; corroborate with sequence, permission, or cadence drift.</p>
+<p class='muted'>Window {&quot;mode&quot;: &quot;split&quot;, &quot;split&quot;: &quot;2026-07-13T00:00:00Z&quot;}. Sources: numbat.</p>
+<table><tr><th>Tool</th><th>Baseline</th><th>Current</th><th>Delta pts</th><th>PSI term</th><th>Status</th></tr>
+<tr><td><code>Graph API</code></td><td><span class='bar' style='width:30px'></span> 20.0%</td><td><span class='bar c' style='width:93px'></span> 62.0%</td><td class='n'>+42.0</td><td class='n'>0.4752</td><td>seen</td></tr>
+<tr><td><code>Teams</code></td><td><span class='bar' style='width:32px'></span> 21.0%</td><td><span class='bar c' style='width:10px'></span> 7.0%</td><td class='n'>-14.0</td><td class='n'>0.1538</td><td>seen</td></tr>
+<tr><td><code>SharePoint</code></td><td><span class='bar' style='width:33px'></span> 22.0%</td><td><span class='bar c' style='width:12px'></span> 8.0%</td><td class='n'>-14.0</td><td class='n'>0.1416</td><td>seen</td></tr>
+<tr><td><code>Files</code></td><td><span class='bar' style='width:27px'></span> 18.0%</td><td><span class='bar c' style='width:15px'></span> 10.0%</td><td class='n'>-8.0</td><td class='n'>0.0470</td><td>seen</td></tr>
+<tr><td><code>Email</code></td><td><span class='bar' style='width:28px'></span> 19.0%</td><td><span class='bar c' style='width:20px'></span> 13.0%</td><td class='n'>-6.0</td><td class='n'>0.0228</td><td>seen</td></tr>
+<tr><th>Total</th><td></td><td></td><td></td><th class='n'>0.8404</th><td></td></tr></table>
+<table><tr><th>Period</th><th>Events</th><th>PSI</th><th>Band</th></tr>
+<tr><td>2026-W28</td><td class='n'>100</td><td class='n'>0.0000</td><td>stable</td></tr>
+<tr><td>2026-W29</td><td class='n'>100</td><td class='n'>0.8404</td><td>significant</td></tr>
+</table>
+<h2>m365-agent-slide11</h2><p><strong>INVESTIGATE</strong>: Significant PSI shift from one engine only; corroborate with sequence, permission, or cadence drift.</p>
+<p class='muted'>Window {&quot;mode&quot;: &quot;split&quot;, &quot;split&quot;: &quot;2026-07-13T00:00:00Z&quot;}. Sources: events:slide11_weekly.csv.</p>
+<table><tr><th>Tool</th><th>Baseline</th><th>Current</th><th>Delta pts</th><th>PSI term</th><th>Status</th></tr>
+<tr><td><code>Graph API</code></td><td><span class='bar' style='width:8px'></span> 5.0%</td><td><span class='bar c' style='width:44px'></span> 29.3%</td><td class='n'>+24.3</td><td class='n'>0.4299</td><td>seen</td></tr>
+<tr><td><code>SharePoint</code></td><td><span class='bar' style='width:68px'></span> 45.0%</td><td><span class='bar c' style='width:48px'></span> 31.7%</td><td class='n'>-13.3</td><td class='n'>0.0464</td><td>seen</td></tr>
+<tr><td><code>Mail</code></td><td><span class='bar' style='width:30px'></span> 20.0%</td><td><span class='bar c' style='width:22px'></span> 14.8%</td><td class='n'>-5.2</td><td class='n'>0.0155</td><td>seen</td></tr>
+<tr><td><code>Teams</code></td><td><span class='bar' style='width:45px'></span> 30.0%</td><td><span class='bar c' style='width:36px'></span> 24.1%</td><td class='n'>-5.9</td><td class='n'>0.0127</td><td>seen</td></tr>
+<tr><th>Total</th><td></td><td></td><td></td><th class='n'>0.5046</th><td></td></tr></table>
+<table><tr><th>Period</th><th>Events</th><th>PSI</th><th>Band</th></tr>
+<tr><td>2026-W28</td><td class='n'>100</td><td class='n'>0.0000</td><td>stable</td></tr>
+<tr><td>2026-W29</td><td class='n'>100</td><td class='n'>0.1220</td><td>moderate</td></tr>
+<tr><td>2026-W30</td><td class='n'>100</td><td class='n'>0.5270</td><td>significant</td></tr>
+<tr><td>2026-W31</td><td class='n'>90</td><td class='n'>1.0901</td><td>significant</td></tr>
+</table>
+<h2>copilot@hr-agent-02</h2><p><strong>OK</strong>: Tool mix is consistent with the baseline.</p>
+<p class='muted'>Window {&quot;mode&quot;: &quot;split&quot;, &quot;split&quot;: &quot;2026-07-13T00:00:00Z&quot;}. Sources: numbat.</p>
+<table><tr><th>Tool</th><th>Baseline</th><th>Current</th><th>Delta pts</th><th>PSI term</th><th>Status</th></tr>
+<tr><td><code>Graph API</code></td><td><span class='bar' style='width:30px'></span> 20.0%</td><td><span class='bar c' style='width:28px'></span> 19.0%</td><td class='n'>-1.0</td><td class='n'>0.0005</td><td>seen</td></tr>
+<tr><td><code>Email</code></td><td><span class='bar' style='width:28px'></span> 19.0%</td><td><span class='bar c' style='width:30px'></span> 20.0%</td><td class='n'>+1.0</td><td class='n'>0.0005</td><td>seen</td></tr>
+<tr><td><code>SharePoint</code></td><td><span class='bar' style='width:33px'></span> 22.0%</td><td><span class='bar c' style='width:32px'></span> 21.0%</td><td class='n'>-1.0</td><td class='n'>0.0005</td><td>seen</td></tr>
+<tr><td><code>Teams</code></td><td><span class='bar' style='width:32px'></span> 21.0%</td><td><span class='bar c' style='width:33px'></span> 22.0%</td><td class='n'>+1.0</td><td class='n'>0.0005</td><td>seen</td></tr>
+<tr><td><code>Files</code></td><td><span class='bar' style='width:27px'></span> 18.0%</td><td><span class='bar c' style='width:27px'></span> 18.0%</td><td class='n'>+0.0</td><td class='n'>0.0000</td><td>seen</td></tr>
+<tr><th>Total</th><td></td><td></td><td></td><th class='n'>0.0020</th><td></td></tr></table>
+<table><tr><th>Period</th><th>Events</th><th>PSI</th><th>Band</th></tr>
+<tr><td>2026-W28</td><td class='n'>100</td><td class='n'>0.0000</td><td>stable</td></tr>
+<tr><td>2026-W29</td><td class='n'>100</td><td class='n'>0.0020</td><td>stable</td></tr>
+</table>
+<h2>Credits</h2><ul>
+<li><a href='https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf'>Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)</a></li>
+<li><a href='https://github.com/perplexityai/numbat'>Numbat by Perplexity AI</a></li>
+<li><a href='https://github.com/BiTLab-BaggiliTruthLab/MCPRecon'>MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)</a></li>
+<li><a href='https://intel.aidefenseindepth.com/#/'>AI Offensive Tool Sightings</a></li>
+</ul></body></html>

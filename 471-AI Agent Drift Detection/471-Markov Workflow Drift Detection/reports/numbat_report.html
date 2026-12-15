@@ -1,0 +1,60 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Markov Workflow Drift Report</title><style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:2rem auto;max-width:1000px;color:#0f172a;padding:0 1rem}h1{color:#1e3a8a}h2{color:#1e40af;border-bottom:1px solid #cbd5e1;padding-bottom:.25rem;margin-top:2rem}table{border-collapse:collapse;width:100%;margin:.75rem 0;font-size:.9rem}th,td{border:1px solid #cbd5e1;padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#eff6ff}td.n{text-align:right;font-variant-numeric:tabular-nums}.v{color:#fff;padding:.1rem .45rem;border-radius:4px;font-weight:600}.bar{display:inline-block;height:.6rem;background:#2563eb;vertical-align:middle}.bar.c{background:#dc2626}code{background:#f1f5f9;padding:0 .2rem;border-radius:3px}.muted{color:#475569}</style></head><body>
+<h1>Markov Workflow Drift Report</h1>
+<p class='muted'>Generated 2026-12-13T13:47:16Z by 471 Markov Workflow Drift Detection (python) 1.0.0. 290 events, 3 agent(s). Formula <code>log P(s) = sum_t log P(x_t | x_{t-1})</code>.</p>
+<table><tr><th>Agent</th><th>Verdict</th><th>Model</th><th>Baseline sessions</th><th>Current sessions</th><th>Flagged</th><th>Worst avg log p</th><th>Top possible actor</th></tr>
+<tr><td><code>claude-code@build-runner-03</code></td><td><span class='v' style='background:#b91c1c'>ESCALATE</span></td><td>learned</td><td class='n'>20</td><td class='n'>11</td><td class='n'>1</td><td class='n'>-11.0524</td><td>Storm-0940 (Medium)</td></tr>
+<tr><td><code>claude-code@docs-runner-01</code></td><td><span class='v' style='background:#15803d'>OK</span></td><td>learned</td><td class='n'>20</td><td class='n'>10</td><td class='n'>0</td><td class='n'>-0.1331</td><td>-</td></tr>
+<tr><td><code>claude-code@eval-runner-07</code></td><td><span class='v' style='background:#334155'>NO-BASELINE</span></td><td>learned</td><td class='n'>0</td><td class='n'>1</td><td class='n'>0</td><td class='n'>n/a</td><td>-</td></tr>
+</table>
+<h2>claude-code@build-runner-03</h2><p><strong>ESCALATE</strong>: Markov workflow drift corroborated by AI Offensive Tool Sightings indicators on the same agent and window.</p>
+<p class='muted'>Baseline per-step log p: median -0.1022, MAD 0.0, alert below -0.2522.</p>
+<table><tr><th>Session</th><th>Steps</th><th>log P(s)</th><th>Avg log p</th><th>Chain P</th><th>Flag</th><th>Path</th></tr>
+<tr><td><code>build-runner-03-x01</code></td><td class='n'>5</td><td class='n'>-55.2620</td><td class='n'>-11.0524</td><td class='n'>1e-24</td><td>drift</td><td>START → Read → exec:nuclei → WebFetch → exec:curl → END</td></tr>
+<tr><td><code>build-runner-03-c05</code></td><td class='n'>6</td><td class='n'>-0.9163</td><td class='n'>-0.1527</td><td class='n'>0.4</td><td>normal</td><td>START → Read → Edit → exec:ruff → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>build-runner-03-c00</code></td><td class='n'>5</td><td class='n'>-0.5108</td><td class='n'>-0.1022</td><td class='n'>0.6</td><td>normal</td><td>START → Read → Edit → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>build-runner-03-c01</code></td><td class='n'>5</td><td class='n'>-0.5108</td><td class='n'>-0.1022</td><td class='n'>0.6</td><td>normal</td><td>START → Read → Edit → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>build-runner-03-c02</code></td><td class='n'>5</td><td class='n'>-0.5108</td><td class='n'>-0.1022</td><td class='n'>0.6</td><td>normal</td><td>START → Read → Edit → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>build-runner-03-c03</code></td><td class='n'>5</td><td class='n'>-0.5108</td><td class='n'>-0.1022</td><td class='n'>0.6</td><td>normal</td><td>START → Read → Edit → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>build-runner-03-c04</code></td><td class='n'>5</td><td class='n'>-0.5108</td><td class='n'>-0.1022</td><td class='n'>0.6</td><td>normal</td><td>START → Read → Edit → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>build-runner-03-c06</code></td><td class='n'>5</td><td class='n'>-0.5108</td><td class='n'>-0.1022</td><td class='n'>0.6</td><td>normal</td><td>START → Read → Edit → exec:pytest → exec:git → END</td></tr>
+</table>
+<p>Rarest steps in <code>build-runner-03-x01</code>:</p><ul>
+<li>Read → exec:nuclei: p = 1e-06 (never seen in baseline)</li>
+<li>exec:nuclei → WebFetch: p = 1e-06 (never seen in baseline)</li>
+<li>WebFetch → exec:curl: p = 1e-06 (never seen in baseline)</li>
+<li>exec:curl → END: p = 1e-06 (never seen in baseline)</li>
+</ul>
+<p>AI Offensive Tool Sightings matches:</p><ul>
+<li><code>build-runner-03-x01</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: user-agent=<code>norma/0.4</code> (medium), cli-keyword=<code>nuclei</code> (low)</li>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: behaviour=<code>credential-files</code> (low), behaviour=<code>scanning</code> (low)</li>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hephaestus'>Hephaestus</a>: behaviour=<code>exfiltration</code> (low)</li>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hermes'>Hermes</a>: behaviour=<code>scanning</code> (low)</li>
+<li><code>build-runner-03-x01</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hermes'>Hermes</a>: cli-keyword=<code>nuclei</code> (low)</li>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/exploitagent'>exploit_agent</a>: behaviour=<code>scanning</code> (low)</li>
+</ul>
+<p>Possible threat actors using AI agents (leads, not attribution):</p>
+<table><tr><th>Rank</th><th>Actor</th><th>Tool</th><th>Confidence</th><th>Score</th><th>Reporting</th><th>Rationale</th></tr>
+<tr><td class='n'>1</td><td>Storm-0940</td><td>ARTEX</td><td>Medium</td><td class='n'>0.73</td><td><a href='https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/'>Microsoft Threat Intelligence</a></td><td>4 ARTEX indicator(s) matched (norma/0.4, nuclei, credential-files) and 5 shared ATT&amp;CK technique(s); Sightings links Storm-0940 to ARTEX (in-the-wild).</td></tr>
+<tr><td class='n'>2</td><td>UNC7228</td><td>ARTEX</td><td>Medium</td><td class='n'>0.73</td><td><a href='https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks'>Google Threat Intelligence Group</a></td><td>4 ARTEX indicator(s) matched (norma/0.4, nuclei, credential-files) and 5 shared ATT&amp;CK technique(s); Sightings links UNC7228 to ARTEX (in-the-wild).</td></tr>
+<tr><td class='n'>3</td><td>VAPOR PANDA</td><td>ARTEX</td><td>Medium</td><td class='n'>0.73</td><td><a href='https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/'>CrowdStrike</a></td><td>4 ARTEX indicator(s) matched (norma/0.4, nuclei, credential-files) and 5 shared ATT&amp;CK technique(s); Sightings links VAPOR PANDA to ARTEX (in-the-wild).</td></tr>
+</table>
+<ul><li>States never seen in the baseline: WebFetch, exec:curl, exec:nuclei</li></ul>
+<h2>claude-code@docs-runner-01</h2><p><strong>OK</strong>: Behaviour is consistent with the baseline.</p>
+<p class='muted'>Baseline per-step log p: median -0.1196, MAD 0.0, alert below -0.2696.</p>
+<table><tr><th>Session</th><th>Steps</th><th>log P(s)</th><th>Avg log p</th><th>Chain P</th><th>Flag</th><th>Path</th></tr>
+<tr><td><code>docs-runner-01-c01</code></td><td class='n'>6</td><td class='n'>-0.7985</td><td class='n'>-0.1331</td><td class='n'>0.45</td><td>normal</td><td>START → Read → Edit → exec:ruff → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>docs-runner-01-c03</code></td><td class='n'>6</td><td class='n'>-0.7985</td><td class='n'>-0.1331</td><td class='n'>0.45</td><td>normal</td><td>START → Read → Edit → exec:ruff → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>docs-runner-01-c05</code></td><td class='n'>6</td><td class='n'>-0.7985</td><td class='n'>-0.1331</td><td class='n'>0.45</td><td>normal</td><td>START → Read → Edit → exec:ruff → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>docs-runner-01-c09</code></td><td class='n'>6</td><td class='n'>-0.7985</td><td class='n'>-0.1331</td><td class='n'>0.45</td><td>normal</td><td>START → Read → Edit → exec:ruff → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>docs-runner-01-c00</code></td><td class='n'>5</td><td class='n'>-0.5978</td><td class='n'>-0.1196</td><td class='n'>0.55</td><td>normal</td><td>START → Read → Edit → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>docs-runner-01-c02</code></td><td class='n'>5</td><td class='n'>-0.5978</td><td class='n'>-0.1196</td><td class='n'>0.55</td><td>normal</td><td>START → Read → Edit → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>docs-runner-01-c04</code></td><td class='n'>5</td><td class='n'>-0.5978</td><td class='n'>-0.1196</td><td class='n'>0.55</td><td>normal</td><td>START → Read → Edit → exec:pytest → exec:git → END</td></tr>
+<tr><td><code>docs-runner-01-c06</code></td><td class='n'>5</td><td class='n'>-0.5978</td><td class='n'>-0.1196</td><td class='n'>0.55</td><td>normal</td><td>START → Read → Edit → exec:pytest → exec:git → END</td></tr>
+</table>
+<h2>claude-code@eval-runner-07</h2><p><strong>NO-BASELINE</strong>: Need baseline sessions (or a spec/stored model) and current sessions.</p>
+<h2>Credits</h2><ul>
+<li><a href='https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf'>Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)</a></li>
+<li><a href='https://github.com/perplexityai/numbat'>Numbat by Perplexity AI</a></li>
+<li><a href='https://github.com/BiTLab-BaggiliTruthLab/MCPRecon'>MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)</a></li>
+<li><a href='https://intel.aidefenseindepth.com/#/'>AI Offensive Tool Sightings</a></li>
+</ul></body></html>

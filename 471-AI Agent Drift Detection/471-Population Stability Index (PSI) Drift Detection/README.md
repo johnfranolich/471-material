@@ -69,6 +69,18 @@ Current-window tool labels and details (commands, URLs, `tool_input`, MCP argume
 | Sightings IOC values (user agents, IPs, domains, file names, app IDs; low-fidelity IOCs excluded) | fidelity as listed in the feed | ARTEX's `norma/0.4` web-fetch User-Agent |
 | Offensive CLI keywords taken from each tool's artefacts, commands, and detections | always low, because many frameworks share them | `nuclei`, `sqlmap`, `httpx` |
 
+## Possible Threat Actors
+
+All four labs in `471-AI Agent Drift Detection` share `drift_common.py` / `go/common.go`. When PSI flags an agent, the current window's Sightings hits and implied ATT&CK techniques are followed to the intrusion sets that AI Offensive Tool Sightings links to each matched tool, and up to three actors are ranked:
+
+| Confidence | Meaning |
+| --- | --- |
+| High | A tool-specific indicator of high fidelity matched, plus shared ATT&CK techniques |
+| Medium | A tool-specific indicator of medium fidelity matched (for example ARTEX's `norma/0.4` user agent) |
+| Low | Only shared tradecraft matched (offensive CLI keywords, behaviour tags, techniques) |
+
+In the sample, `claude-code@eval-runner-07` matches `norma/0.4`, so Storm-0940 ([Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/)), UNC7228 ([Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)) and VAPOR PANDA ([CrowdStrike](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/)) are Medium leads. These are leads for a hunt, not attribution: one user agent can be copied, and tools such as HexStrike AI and CyberStrikeAI have indicators but no linked actor.
+
 ## Quick Start
 
 Python 3.10+:
@@ -196,7 +208,8 @@ python3 tools/parity_check.py
 ## Files
 
 - `psi_drift.py`: Python collector, PSI engine, Sightings enrichment, baseline state, and JSON/Markdown/HTML reports.
-- `go/`: Go port (`psi.go` core, `collect.go`, `sightings.go`, `analyze.go`, `report.go`, `main.go`, `psi_test.go`).
+- `drift_common.py`: shared loaders, Sightings matching, actor ranking and reporting (identical in all four labs).
+- `go/`: Go port (`psi.go` core, `analyze.go`, `report.go`, `main.go`, `psi_test.go`, and `common.go`, the Go port of `drift_common.py`).
 - `data/ai_offensive_tool_sightings.json`: compact AI Offensive Tool Sightings snapshot.
 - `samples/numbat_agents.ndjson`: synthetic Numbat v0.5.0 event records for three agents.
 - `samples/eval_runner_07.mem` and `samples/eval_runner_07_mcprecon.jsonl`: synthetic memory image and the MCPRecon carve of it.
@@ -207,7 +220,7 @@ python3 tools/parity_check.py
 
 ## Limitations
 
-- PSI measures one dimension, the tool mix. It will not see a change in order with the same mix (Markov, slide 28), new permission scopes (Jaccard, slide 31), or cadence bursts (EWMA, slides 32–33, 40).
+- PSI measures one dimension, the tool mix. It will not see a change in order with the same mix, new permission scopes, or cadence bursts. Use the sibling labs: [Markov](../471-Markov%20Workflow%20Drift%20Detection/) (slide 28), [Jaccard](../471-Jaccard%20Permission%20Drift%20Detection/) (slide 31) and [EWMA](../471-EWMA%20Cadence%20Drift%20Detection/) (slides 32–33, 40).
 - PSI is unstable at small sample sizes and depends on bin granularity and epsilon. Keep the low-sample flag in any alerting logic.
 - Sightings matching is substring and keyword based. Treat it as corroboration, not attribution.
 - The bundled data is synthetic and simplified. Real Numbat streams need deduplication across repeated scans (`event_id` is used) and a consistent agent partition key.

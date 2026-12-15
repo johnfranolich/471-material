@@ -1,26 +1,26 @@
 # PSI Tool-Usage Drift Report
 
-Generated 2026-12-13T10:10:15Z by 471 PSI Drift Detection (python) 1.0.0. 390 events across 1 agent(s).
+Generated 2026-12-13T13:49:31Z by 471 PSI Drift Detection (python) 1.1.0. 390 events across 1 agent(s).
 
 Formula: `PSI = sum_i (a_i - b_i) * ln(a_i / b_i)`. Bands: stable < 0.1, moderate 0.1 - 0.25, significant > 0.25.
 
 | Agent | PSI | Band | Verdict | Baseline n | Current n | Sightings hits |
 | --- | ---: | --- | --- | ---: | ---: | ---: |
-| `m365-agent-slide11` | 0.5046 | significant | **INVESTIGATE** | 100 | 290 | 0 |
+| `m365-agent-slide11` | 0.4499 | significant | **INVESTIGATE** | 200 | 190 | 0 |
 
 ## m365-agent-slide11
 
 **INVESTIGATE**: Significant PSI shift from one engine only; corroborate with sequence, permission, or cadence drift.
 
-Window: `{"mode": "split", "split": "2026-07-13T00:00:00Z"}`. Sources: events:slide11_weekly.csv.
+Window: `{"mode": "midpoint", "split": "2026-07-17T00:00:00Z"}`. Sources: events:slide11_weekly.csv.
 
 | Tool | Baseline % | Current % | Delta pts | PSI term | Status |
 | --- | ---: | ---: | ---: | ---: | --- |
-| `Graph API` | 5.0 | 29.3 | +24.3 | 0.4299 | seen |
-| `SharePoint` | 45.0 | 31.7 | -13.3 | 0.0464 | seen |
-| `Mail` | 20.0 | 14.8 | -5.2 | 0.0155 | seen |
-| `Teams` | 30.0 | 24.1 | -5.9 | 0.0127 | seen |
-| **Total** | | | | **0.5046** | |
+| `Graph API` | 10.0 | 36.8 | +26.8 | 0.3500 | seen |
+| `SharePoint` | 42.5 | 27.4 | -15.1 | 0.0666 | seen |
+| `Teams` | 29.0 | 22.1 | -6.9 | 0.0187 | seen |
+| `Mail` | 18.5 | 13.7 | -4.8 | 0.0145 | seen |
+| **Total** | | | | **0.4499** | |
 
 | Period | Events | PSI | Band |
 | --- | ---: | ---: | --- |

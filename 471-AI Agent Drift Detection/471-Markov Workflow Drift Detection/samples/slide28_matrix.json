@@ -1,0 +1,12 @@
+{
+  "note": "Slide 28 spec (declared) transition matrix over Auth/Query/Read/Write/Send, taken from the slide's state diagram. The slide's printed matrix shows Read->Write as 0.07 while the diagram shows 0.81, and its rows do not sum to 1; the diagram values are used here. Unlisted transitions fall back to the smoothing value (slide 29).",
+  "use_start_end": false,
+  "states": ["Auth", "Query", "Read", "Write", "Send"],
+  "T": {
+    "Auth": {"Query": 0.78, "Read": 0.08, "Write": 0.03},
+    "Query": {"Read": 0.72, "Write": 0.09},
+    "Read": {"Write": 0.81, "Send": 0.002},
+    "Write": {"Send": 0.76},
+    "Send": {"Send": 0.96}
+  }
+}

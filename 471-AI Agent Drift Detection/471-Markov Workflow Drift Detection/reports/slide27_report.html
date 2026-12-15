@@ -1,0 +1,40 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Markov Workflow Drift Report</title><style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:2rem auto;max-width:1000px;color:#0f172a;padding:0 1rem}h1{color:#1e3a8a}h2{color:#1e40af;border-bottom:1px solid #cbd5e1;padding-bottom:.25rem;margin-top:2rem}table{border-collapse:collapse;width:100%;margin:.75rem 0;font-size:.9rem}th,td{border:1px solid #cbd5e1;padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#eff6ff}td.n{text-align:right;font-variant-numeric:tabular-nums}.v{color:#fff;padding:.1rem .45rem;border-radius:4px;font-weight:600}.bar{display:inline-block;height:.6rem;background:#2563eb;vertical-align:middle}.bar.c{background:#dc2626}code{background:#f1f5f9;padding:0 .2rem;border-radius:3px}.muted{color:#475569}</style></head><body>
+<h1>Markov Workflow Drift Report</h1>
+<p class='muted'>Generated 2026-12-13T13:47:15Z by 471 Markov Workflow Drift Detection (python) 1.0.0. 124 events, 1 agent(s). Formula <code>log P(s) = sum_t log P(x_t | x_{t-1})</code>.</p>
+<table><tr><th>Agent</th><th>Verdict</th><th>Model</th><th>Baseline sessions</th><th>Current sessions</th><th>Flagged</th><th>Worst avg log p</th><th>Top possible actor</th></tr>
+<tr><td><code>copilot@m365-reporting</code></td><td><span class='v' style='background:#c2410c'>INVESTIGATE</span></td><td>learned</td><td class='n'>25</td><td class='n'>14</td><td class='n'>2</td><td class='n'>-10.3616</td><td>Storm-0940 (Low)</td></tr>
+</table>
+<h2>copilot@m365-reporting</h2><p><strong>INVESTIGATE</strong>: Significant Markov workflow drift from one engine only; corroborate with another engine before escalating.</p>
+<p class='muted'>Baseline per-step log p: median -0.0371, MAD 0.0, alert below -0.4759.</p>
+<table><tr><th>Session</th><th>Steps</th><th>log P(s)</th><th>Avg log p</th><th>Chain P</th><th>Flag</th><th>Path</th></tr>
+<tr><td><code>rpt-x0</code></td><td class='n'>4</td><td class='n'>-41.4465</td><td class='n'>-10.3616</td><td class='n'>1e-18</td><td>drift</td><td>START → Read files → Access Key Vault → Share externally → END</td></tr>
+<tr><td><code>rpt-x1</code></td><td class='n'>4</td><td class='n'>-41.4465</td><td class='n'>-10.3616</td><td class='n'>1e-18</td><td>drift</td><td>START → Read files → Access Key Vault → Share externally → END</td></tr>
+<tr><td><code>rpt-c01</code></td><td class='n'>5</td><td class='n'>-2.1294</td><td class='n'>-0.4259</td><td class='n'>0.119</td><td>normal</td><td>START → Read files → Read files → Summarize → Email report → END</td></tr>
+<tr><td><code>rpt-c02</code></td><td class='n'>5</td><td class='n'>-2.1294</td><td class='n'>-0.4259</td><td class='n'>0.119</td><td>normal</td><td>START → Read files → Read files → Summarize → Email report → END</td></tr>
+<tr><td><code>rpt-c06</code></td><td class='n'>5</td><td class='n'>-2.1294</td><td class='n'>-0.4259</td><td class='n'>0.119</td><td>normal</td><td>START → Read files → Read files → Summarize → Email report → END</td></tr>
+<tr><td><code>rpt-c00</code></td><td class='n'>4</td><td class='n'>-0.1484</td><td class='n'>-0.0371</td><td class='n'>0.862</td><td>normal</td><td>START → Read files → Summarize → Email report → END</td></tr>
+<tr><td><code>rpt-c03</code></td><td class='n'>4</td><td class='n'>-0.1484</td><td class='n'>-0.0371</td><td class='n'>0.862</td><td>normal</td><td>START → Read files → Summarize → Email report → END</td></tr>
+<tr><td><code>rpt-c04</code></td><td class='n'>4</td><td class='n'>-0.1484</td><td class='n'>-0.0371</td><td class='n'>0.862</td><td>normal</td><td>START → Read files → Summarize → Email report → END</td></tr>
+</table>
+<p>Rarest steps in <code>rpt-x0</code>:</p><ul>
+<li>Read files → Access Key Vault: p = 1e-06 (never seen in baseline)</li>
+<li>Access Key Vault → Share externally: p = 1e-06 (never seen in baseline)</li>
+<li>Share externally → END: p = 1e-06 (never seen in baseline)</li>
+</ul>
+<p>AI Offensive Tool Sightings matches:</p><ul>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: behaviour=<code>credential-files</code> (low)</li>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hephaestus'>Hephaestus</a>: behaviour=<code>exfiltration</code> (low)</li>
+</ul>
+<p>Possible threat actors using AI agents (leads, not attribution):</p>
+<table><tr><th>Rank</th><th>Actor</th><th>Tool</th><th>Confidence</th><th>Score</th><th>Reporting</th><th>Rationale</th></tr>
+<tr><td class='n'>1</td><td>Storm-0940</td><td>ARTEX</td><td>Low</td><td class='n'>0.25</td><td><a href='https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/'>Microsoft Threat Intelligence</a></td><td>Low: only shared tradecraft (credential-files, T1552, T1555); no ARTEX-specific IOC was observed.</td></tr>
+<tr><td class='n'>2</td><td>UNC7228</td><td>ARTEX</td><td>Low</td><td class='n'>0.25</td><td><a href='https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks'>Google Threat Intelligence Group</a></td><td>Low: only shared tradecraft (credential-files, T1552, T1555); no ARTEX-specific IOC was observed.</td></tr>
+<tr><td class='n'>3</td><td>VAPOR PANDA</td><td>ARTEX</td><td>Low</td><td class='n'>0.25</td><td><a href='https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/'>CrowdStrike</a></td><td>Low: only shared tradecraft (credential-files, T1552, T1555); no ARTEX-specific IOC was observed.</td></tr>
+</table>
+<ul><li>States never seen in the baseline: Access Key Vault, Share externally</li></ul>
+<h2>Credits</h2><ul>
+<li><a href='https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf'>Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)</a></li>
+<li><a href='https://github.com/perplexityai/numbat'>Numbat by Perplexity AI</a></li>
+<li><a href='https://github.com/BiTLab-BaggiliTruthLab/MCPRecon'>MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)</a></li>
+<li><a href='https://intel.aidefenseindepth.com/#/'>AI Offensive Tool Sightings</a></li>
+</ul></body></html>

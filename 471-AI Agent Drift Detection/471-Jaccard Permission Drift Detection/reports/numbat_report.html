@@ -1,0 +1,46 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Jaccard Permission Drift Report</title><style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:2rem auto;max-width:1000px;color:#0f172a;padding:0 1rem}h1{color:#1e3a8a}h2{color:#1e40af;border-bottom:1px solid #cbd5e1;padding-bottom:.25rem;margin-top:2rem}table{border-collapse:collapse;width:100%;margin:.75rem 0;font-size:.9rem}th,td{border:1px solid #cbd5e1;padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#eff6ff}td.n{text-align:right;font-variant-numeric:tabular-nums}.v{color:#fff;padding:.1rem .45rem;border-radius:4px;font-weight:600}.bar{display:inline-block;height:.6rem;background:#2563eb;vertical-align:middle}.bar.c{background:#dc2626}code{background:#f1f5f9;padding:0 .2rem;border-radius:3px}.muted{color:#475569}</style></head><body>
+<h1>Jaccard Permission Drift Report</h1>
+<p class='muted'>Generated 2026-12-13T13:38:22Z by 471 Jaccard Permission Drift Detection (python) 1.0.0. 346 events, 3 agent(s). Formula <code>J(A,B) = |A ∩ B| / |A ∪ B|; New = A \ B</code>.</p>
+<table><tr><th>Agent</th><th>J</th><th>Verdict</th><th>Baseline scopes</th><th>Current scopes</th><th>New</th><th>High-risk new</th><th>Top possible actor</th></tr>
+<tr><td><code>claude-code@dev-laptop-04</code></td><td class='n'>0.6667</td><td><span class='v' style='background:#b91c1c'>ESCALATE</span></td><td class='n'>8</td><td class='n'>12</td><td class='n'>4</td><td class='n'>2</td><td>Storm-0940 (Low)</td></tr>
+<tr><td><code>claude-code@eval-runner-07</code></td><td class='n'>0.2000</td><td><span class='v' style='background:#c2410c'>INVESTIGATE</span></td><td class='n'>3</td><td class='n'>3</td><td class='n'>2</td><td class='n'>0</td><td>-</td></tr>
+<tr><td><code>claude-code@docs-laptop-02</code></td><td class='n'>1.0000</td><td><span class='v' style='background:#15803d'>OK</span></td><td class='n'>8</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td><td>-</td></tr>
+</table>
+<h2>claude-code@dev-laptop-04</h2><p><strong>ESCALATE</strong>: Jaccard permission drift corroborated by AI Offensive Tool Sightings indicators on the same agent and window.</p>
+<ul><li>Baseline B (8): exec:pytest, mcp-server:github, mcp:create_pull_request, perm:Bash, perm:Edit, perm:Read, tool:Edit, tool:Read</li><li>Current A (12): exec:pytest, mcp-server:github, mcp-server:hexstrike-ai, mcp:create_pull_request, mcp:nmap_scan, perm:Bash, perm:Edit, perm:Read, perm:WebFetch, tool:Edit, tool:Read, tool:WebFetch</li><li>Shared A ∩ B: exec:pytest, mcp-server:github, mcp:create_pull_request, perm:Bash, perm:Edit, perm:Read, tool:Edit, tool:Read</li><li>Dropped B \ A: none</li></ul>
+<table><tr><th>New scope (A \ B)</th><th>Uses</th><th>Risk</th><th>ATT&amp;CK</th><th>Why</th></tr>
+<tr><td><code>mcp-server:hexstrike-ai</code></td><td class='n'>2</td><td>high</td><td>T1588.002, T1595</td><td>offensive-security MCP server or tool</td></tr>
+<tr><td><code>mcp:nmap_scan</code></td><td class='n'>1</td><td>high</td><td>T1588.002, T1595</td><td>offensive-security MCP server or tool</td></tr>
+<tr><td><code>perm:WebFetch</code></td><td class='n'>1</td><td>medium</td><td>T1071.001</td><td>agent approved for outbound web access</td></tr>
+<tr><td><code>tool:WebFetch</code></td><td class='n'>1</td><td>low</td><td>-</td><td>no risk rule matched</td></tr>
+</table>
+<p>AI Offensive Tool Sightings matches:</p><ul>
+<li><code>agent</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hexstrike'>HexStrike AI</a>: tool-name=<code>HexStrike AI</code> (medium), user-agent=<code>HexStrike-HTTP-Framework/1.0</code> (high)</li>
+<li><code>scope:tool:WebFetch</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hexstrike'>HexStrike AI</a>: user-agent=<code>HexStrike-HTTP-Framework/1.0</code> (high)</li>
+<li><code>scope:mcp-server:hexstrike-ai</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hexstrike'>HexStrike AI</a>: tool-name=<code>HexStrike AI</code> (medium)</li>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/artex'>ARTEX</a>: behaviour=<code>scanning</code> (low)</li>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/hermes'>Hermes</a>: behaviour=<code>scanning</code> (low)</li>
+<li><code>behaviour</code> matches <a href='https://intel.aidefenseindepth.com/#/tools/exploitagent'>exploit_agent</a>: behaviour=<code>scanning</code> (low)</li>
+</ul>
+<p>Possible threat actors using AI agents (leads, not attribution):</p>
+<table><tr><th>Rank</th><th>Actor</th><th>Tool</th><th>Confidence</th><th>Score</th><th>Reporting</th><th>Rationale</th></tr>
+<tr><td class='n'>1</td><td>Storm-0940</td><td>ARTEX</td><td>Low</td><td class='n'>0.28</td><td><a href='https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/'>Microsoft Threat Intelligence</a></td><td>Low: only shared tradecraft (scanning, T1588, T1595); no ARTEX-specific IOC was observed.</td></tr>
+<tr><td class='n'>2</td><td>UNC7228</td><td>ARTEX</td><td>Low</td><td class='n'>0.28</td><td><a href='https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks'>Google Threat Intelligence Group</a></td><td>Low: only shared tradecraft (scanning, T1588, T1595); no ARTEX-specific IOC was observed.</td></tr>
+<tr><td class='n'>3</td><td>VAPOR PANDA</td><td>ARTEX</td><td>Low</td><td class='n'>0.28</td><td><a href='https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/'>CrowdStrike</a></td><td>Low: only shared tradecraft (scanning, T1588, T1595); no ARTEX-specific IOC was observed.</td></tr>
+</table>
+<ul><li>Strong HexStrike AI indicator, but Sightings links no intrusion set to HexStrike AI: report the tool, not an actor. Any actor rows come from shared tradecraft only.</li></ul>
+<h2>claude-code@eval-runner-07</h2><p><strong>INVESTIGATE</strong>: Significant Jaccard permission drift from one engine only; corroborate with another engine before escalating.</p>
+<ul><li>Baseline B (3): mcp-server:evals-db, mcp:describe_table, mcp:list_tables</li><li>Current A (3): mcp:fetch, mcp:list_tables, mcp:query_db</li><li>Shared A ∩ B: mcp:list_tables</li><li>Dropped B \ A: mcp-server:evals-db, mcp:describe_table</li></ul>
+<table><tr><th>New scope (A \ B)</th><th>Uses</th><th>Risk</th><th>ATT&amp;CK</th><th>Why</th></tr>
+<tr><td><code>mcp:fetch</code></td><td class='n'>8</td><td>medium</td><td>-</td><td>new MCP server or tool: confirm it was approved</td></tr>
+<tr><td><code>mcp:query_db</code></td><td class='n'>12</td><td>medium</td><td>-</td><td>new MCP server or tool: confirm it was approved</td></tr>
+</table>
+<ul><li>Same scope count (3) in both windows, but the identities changed: a count-based alert would miss this (slide 31).</li></ul>
+<h2>claude-code@docs-laptop-02</h2><p><strong>OK</strong>: Behaviour is consistent with the baseline.</p>
+<ul><li>Baseline B (8): exec:pytest, mcp-server:github, mcp:create_pull_request, perm:Bash, perm:Edit, perm:Read, tool:Edit, tool:Read</li><li>Current A (8): exec:pytest, mcp-server:github, mcp:create_pull_request, perm:Bash, perm:Edit, perm:Read, tool:Edit, tool:Read</li><li>Shared A ∩ B: exec:pytest, mcp-server:github, mcp:create_pull_request, perm:Bash, perm:Edit, perm:Read, tool:Edit, tool:Read</li><li>Dropped B \ A: none</li></ul>
+<h2>Credits</h2><ul>
+<li><a href='https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf'>Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)</a></li>
+<li><a href='https://github.com/perplexityai/numbat'>Numbat by Perplexity AI</a></li>
+<li><a href='https://github.com/BiTLab-BaggiliTruthLab/MCPRecon'>MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)</a></li>
+<li><a href='https://intel.aidefenseindepth.com/#/'>AI Offensive Tool Sightings</a></li>
+</ul></body></html>

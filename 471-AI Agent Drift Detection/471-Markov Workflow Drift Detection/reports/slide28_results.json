@@ -1,0 +1,120 @@
+{
+  "schema": "markov-drift-results-v1",
+  "tool": "471 Markov Workflow Drift Detection (python)",
+  "version": "1.0.0",
+  "generated_at": "2026-12-13T13:47:15Z",
+  "formula": "log P(s) = sum_t log P(x_t | x_{t-1})",
+  "parameters": {
+    "smoothing": 1e-06,
+    "rare_p": 0.01,
+    "mad_k": 3.0,
+    "mad_floor": 0.05,
+    "state_by": "tool",
+    "min_sessions": 5
+  },
+  "event_count": 9,
+  "agent_count": 1,
+  "summary": {
+    "INVESTIGATE": 1
+  },
+  "agents": [
+    {
+      "agent_id": "slide28-agent",
+      "sources": [
+        "events:slide28_sequences.csv"
+      ],
+      "window": {
+        "mode": "midpoint",
+        "split": "2026-07-15T09:30:05Z"
+      },
+      "model_source": "spec",
+      "baseline_sessions": 0,
+      "current_sessions": 2,
+      "states": [
+        "Auth",
+        "Query",
+        "Read",
+        "Send",
+        "Write"
+      ],
+      "notes": [],
+      "verdict": "INVESTIGATE",
+      "level": "significant",
+      "rationale": "Significant Markov workflow drift from one engine only; corroborate with another engine before escalating.",
+      "low_sample": false,
+      "threshold": null,
+      "worst_session": "wrong-order",
+      "worst_avg_log_p": -2.2639,
+      "flagged_sessions": 1,
+      "sessions": [
+        {
+          "session_id": "wrong-order",
+          "start": "2026-07-15T10:00:00Z",
+          "events": 4,
+          "path": [
+            "Auth",
+            "Query",
+            "Read",
+            "Send"
+          ],
+          "log_likelihood": -6.7916,
+          "avg_log_p": -2.2639,
+          "chain_probability": 0.0011232,
+          "flag": "drift",
+          "rare_steps": [
+            {
+              "from": "Read",
+              "to": "Send",
+              "p": 0.002,
+              "novel": false
+            }
+          ],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        },
+        {
+          "session_id": "expected",
+          "start": "2026-07-15T09:00:00Z",
+          "events": 5,
+          "path": [
+            "Auth",
+            "Query",
+            "Read",
+            "Write",
+            "Send"
+          ],
+          "log_likelihood": -1.0621,
+          "avg_log_p": -0.2655,
+          "chain_probability": 0.345721,
+          "flag": "normal",
+          "rare_steps": [],
+          "novel_transitions": 0,
+          "techniques": [],
+          "behaviour_tags": []
+        }
+      ],
+      "observed_techniques": [],
+      "sightings": [],
+      "possible_threat_actors": []
+    }
+  ],
+  "credits": [
+    {
+      "name": "Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)",
+      "url": "https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf"
+    },
+    {
+      "name": "Numbat by Perplexity AI",
+      "url": "https://github.com/perplexityai/numbat"
+    },
+    {
+      "name": "MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)",
+      "url": "https://github.com/BiTLab-BaggiliTruthLab/MCPRecon"
+    },
+    {
+      "name": "AI Offensive Tool Sightings",
+      "url": "https://intel.aidefenseindepth.com/#/"
+    }
+  ]
+}

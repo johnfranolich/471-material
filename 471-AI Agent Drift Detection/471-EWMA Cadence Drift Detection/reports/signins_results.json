@@ -1,0 +1,945 @@
+{
+  "schema": "ewma-drift-results-v1",
+  "tool": "471 EWMA Cadence Drift Detection (python)",
+  "version": "1.0.0",
+  "generated_at": "2026-12-13T13:45:55Z",
+  "formula": "EWMA_t = α·X_t + (1−α)·EWMA_{t−1}; UCL_t = μ0 + L·σ·sqrt(α/(2−α)·(1−(1−α)^(2t)))",
+  "parameters": {
+    "alpha": 0.3,
+    "L": 3.0,
+    "persist": 5,
+    "interval_seconds": 300,
+    "metric": "events",
+    "robust": false,
+    "sigma_floor": 1.0
+  },
+  "event_count": 1276,
+  "agent_count": 2,
+  "summary": {
+    "ESCALATE": 1,
+    "OK": 1
+  },
+  "agents": [
+    {
+      "agent_id": "agent-ops-triage@lab.example",
+      "sources": [
+        "events:azure_signins.csv"
+      ],
+      "window": {
+        "mode": "explicit",
+        "baseline": [
+          "2026-07-14T08:00:00Z",
+          "2026-07-14T20:00:00Z"
+        ],
+        "current": [
+          "2026-07-15T08:00:00Z",
+          ""
+        ]
+      },
+      "metric": "events",
+      "interval_seconds": 300,
+      "baseline_intervals": 144,
+      "current_intervals": 48,
+      "baseline_events": 272,
+      "current_events": 416,
+      "notes": [
+        "Baseline sigma 0.7301 was raised to the floor 1.0."
+      ],
+      "level": "significant",
+      "verdict": "ESCALATE",
+      "rationale": "EWMA cadence drift corroborated by AI Offensive Tool Sightings indicators on the same agent and window.",
+      "low_sample": false,
+      "baseline": {
+        "mean": 1.8889,
+        "sigma": 1.0,
+        "sigma_source": "sample-stdev",
+        "mean_source": "mean",
+        "steady_ucl": 3.1491,
+        "steady_lcl": 0.6286
+      },
+      "current_mean": 8.6667,
+      "peak_x": 32.0,
+      "series": [
+        {
+          "t": "2026-07-15T08:00:00Z",
+          "x": 3.0,
+          "ewma": 2.2222,
+          "ucl": 2.7889,
+          "lcl": 0.9889
+        },
+        {
+          "t": "2026-07-15T08:05:00Z",
+          "x": 2.0,
+          "ewma": 2.1556,
+          "ucl": 2.9875,
+          "lcl": 0.7903
+        },
+        {
+          "t": "2026-07-15T08:10:00Z",
+          "x": 3.0,
+          "ewma": 2.4089,
+          "ucl": 3.0727,
+          "lcl": 0.7051
+        },
+        {
+          "t": "2026-07-15T08:15:00Z",
+          "x": 3.0,
+          "ewma": 2.5862,
+          "ucl": 3.1123,
+          "lcl": 0.6655
+        },
+        {
+          "t": "2026-07-15T08:20:00Z",
+          "x": 3.0,
+          "ewma": 2.7104,
+          "ucl": 3.1312,
+          "lcl": 0.6466
+        },
+        {
+          "t": "2026-07-15T08:25:00Z",
+          "x": 2.0,
+          "ewma": 2.4972,
+          "ucl": 3.1404,
+          "lcl": 0.6374
+        },
+        {
+          "t": "2026-07-15T08:30:00Z",
+          "x": 1.0,
+          "ewma": 2.0481,
+          "ucl": 3.1449,
+          "lcl": 0.6329
+        },
+        {
+          "t": "2026-07-15T08:35:00Z",
+          "x": 2.0,
+          "ewma": 2.0337,
+          "ucl": 3.147,
+          "lcl": 0.6307
+        },
+        {
+          "t": "2026-07-15T08:40:00Z",
+          "x": 2.0,
+          "ewma": 2.0236,
+          "ucl": 3.1481,
+          "lcl": 0.6297
+        },
+        {
+          "t": "2026-07-15T08:45:00Z",
+          "x": 3.0,
+          "ewma": 2.3165,
+          "ucl": 3.1486,
+          "lcl": 0.6291
+        },
+        {
+          "t": "2026-07-15T08:50:00Z",
+          "x": 3.0,
+          "ewma": 2.5215,
+          "ucl": 3.1489,
+          "lcl": 0.6289
+        },
+        {
+          "t": "2026-07-15T08:55:00Z",
+          "x": 2.0,
+          "ewma": 2.3651,
+          "ucl": 3.149,
+          "lcl": 0.6288
+        },
+        {
+          "t": "2026-07-15T09:00:00Z",
+          "x": 1.0,
+          "ewma": 1.9556,
+          "ucl": 3.1491,
+          "lcl": 0.6287
+        },
+        {
+          "t": "2026-07-15T09:05:00Z",
+          "x": 3.0,
+          "ewma": 2.2689,
+          "ucl": 3.1491,
+          "lcl": 0.6287
+        },
+        {
+          "t": "2026-07-15T09:10:00Z",
+          "x": 1.0,
+          "ewma": 1.8882,
+          "ucl": 3.1491,
+          "lcl": 0.6287
+        },
+        {
+          "t": "2026-07-15T09:15:00Z",
+          "x": 2.0,
+          "ewma": 1.9218,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T09:20:00Z",
+          "x": 2.0,
+          "ewma": 1.9452,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T09:25:00Z",
+          "x": 3.0,
+          "ewma": 2.2617,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T09:30:00Z",
+          "x": 2.0,
+          "ewma": 2.1832,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T09:35:00Z",
+          "x": 2.0,
+          "ewma": 2.1282,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T09:40:00Z",
+          "x": 1.0,
+          "ewma": 1.7897,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T09:45:00Z",
+          "x": 1.0,
+          "ewma": 1.5528,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T09:50:00Z",
+          "x": 2.0,
+          "ewma": 1.687,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T09:55:00Z",
+          "x": 2.0,
+          "ewma": 1.7809,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:00:00Z",
+          "x": 28.0,
+          "ewma": 9.6466,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:05:00Z",
+          "x": 24.0,
+          "ewma": 13.9526,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:10:00Z",
+          "x": 30.0,
+          "ewma": 18.7668,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:15:00Z",
+          "x": 29.0,
+          "ewma": 21.8368,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:20:00Z",
+          "x": 25.0,
+          "ewma": 22.7858,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:25:00Z",
+          "x": 29.0,
+          "ewma": 24.65,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:30:00Z",
+          "x": 32.0,
+          "ewma": 26.855,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:35:00Z",
+          "x": 29.0,
+          "ewma": 27.4985,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:40:00Z",
+          "x": 32.0,
+          "ewma": 28.849,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:45:00Z",
+          "x": 32.0,
+          "ewma": 29.7943,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:50:00Z",
+          "x": 26.0,
+          "ewma": 28.656,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T10:55:00Z",
+          "x": 24.0,
+          "ewma": 27.2592,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:00:00Z",
+          "x": 2.0,
+          "ewma": 19.6814,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:05:00Z",
+          "x": 3.0,
+          "ewma": 14.677,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:10:00Z",
+          "x": 3.0,
+          "ewma": 11.1739,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:15:00Z",
+          "x": 2.0,
+          "ewma": 8.4217,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:20:00Z",
+          "x": 2.0,
+          "ewma": 6.4952,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:25:00Z",
+          "x": 2.0,
+          "ewma": 5.1466,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:30:00Z",
+          "x": 1.0,
+          "ewma": 3.9027,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:35:00Z",
+          "x": 1.0,
+          "ewma": 3.0319,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:40:00Z",
+          "x": 3.0,
+          "ewma": 3.0223,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:45:00Z",
+          "x": 3.0,
+          "ewma": 3.0156,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:50:00Z",
+          "x": 1.0,
+          "ewma": 2.4109,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        },
+        {
+          "t": "2026-07-15T11:55:00Z",
+          "x": 2.0,
+          "ewma": 2.2876,
+          "ucl": 3.1491,
+          "lcl": 0.6286
+        }
+      ],
+      "runs": [
+        {
+          "kind": "high",
+          "start": "2026-07-15T10:00:00Z",
+          "end": "2026-07-15T11:30:00Z",
+          "intervals": 19,
+          "minutes": 95.0,
+          "sustained": true,
+          "alert_at": "2026-07-15T10:20:00Z",
+          "ongoing": false,
+          "peak_ewma": 29.7943
+        }
+      ],
+      "alert": {
+        "kind": "high",
+        "start": "2026-07-15T10:00:00Z",
+        "end": "2026-07-15T11:30:00Z",
+        "intervals": 19,
+        "minutes": 95.0,
+        "sustained": true,
+        "alert_at": "2026-07-15T10:20:00Z",
+        "ongoing": false,
+        "peak_ewma": 29.7943,
+        "first_detected": "2026-07-15T10:00:00Z",
+        "duration_minutes": 95.0,
+        "ewma_at_end": 3.9027,
+        "ucl_at_end": 3.1491,
+        "x_at_end": 1.0,
+        "deviation": 2.0138,
+        "beyond_limit_by": 0.7535,
+        "deviation_sigma": 2.0138,
+        "deviation_sigma_ewma": 4.7937,
+        "events_in_window": 355
+      },
+      "behaviour_tags": [
+        "burst"
+      ],
+      "observed_techniques": [],
+      "sightings": [
+        {
+          "evidence": "agent",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "user-agent",
+              "value": "norma/0.4",
+              "fidelity": "medium"
+            }
+          ],
+          "max_fidelity": "medium"
+        },
+        {
+          "evidence": "behaviour",
+          "sightings_tool": "ARTEX",
+          "sightings_key": "artex",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/artex",
+          "matches": [
+            {
+              "type": "behaviour",
+              "value": "burst",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        },
+        {
+          "evidence": "behaviour",
+          "sightings_tool": "CyberStrikeAI",
+          "sightings_key": "cyberstrikeai",
+          "dashboard_url": "https://intel.aidefenseindepth.com/#/tools/cyberstrikeai",
+          "matches": [
+            {
+              "type": "behaviour",
+              "value": "burst",
+              "fidelity": "low"
+            }
+          ],
+          "max_fidelity": "low"
+        }
+      ],
+      "possible_threat_actors": [
+        {
+          "actor": "Storm-0940",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Medium",
+          "confidence_score": 0.5,
+          "matched_indicators": [
+            "norma/0.4",
+            "burst"
+          ],
+          "matched_techniques": [],
+          "rationale": "2 ARTEX indicator(s) matched (norma/0.4, burst) and 0 shared ATT&CK technique(s); Sightings links Storm-0940 to ARTEX (in-the-wild).",
+          "source_publisher": "Microsoft Threat Intelligence",
+          "source_title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/ms-storm0940-2026-10",
+          "rank": 1
+        },
+        {
+          "actor": "UNC7228",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Medium",
+          "confidence_score": 0.5,
+          "matched_indicators": [
+            "norma/0.4",
+            "burst"
+          ],
+          "matched_techniques": [],
+          "rationale": "2 ARTEX indicator(s) matched (norma/0.4, burst) and 0 shared ATT&CK technique(s); Sightings links UNC7228 to ARTEX (in-the-wild).",
+          "source_publisher": "Google Threat Intelligence Group",
+          "source_title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+          "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/gtig-artex-2026-10",
+          "rank": 2
+        },
+        {
+          "actor": "VAPOR PANDA",
+          "tool": "ARTEX",
+          "tool_key": "artex",
+          "status": "in-the-wild",
+          "confidence": "Medium",
+          "confidence_score": 0.5,
+          "matched_indicators": [
+            "norma/0.4",
+            "burst"
+          ],
+          "matched_techniques": [],
+          "rationale": "2 ARTEX indicator(s) matched (norma/0.4, burst) and 0 shared ATT&CK technique(s); Sightings links VAPOR PANDA to ARTEX (in-the-wild).",
+          "source_publisher": "CrowdStrike",
+          "source_title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+          "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+          "report_url": "https://intel.aidefenseindepth.com/#/reports/crowdstrike-vapor-panda-2026-10",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "agent_id": "svc-teams-bot@lab.example",
+      "sources": [
+        "events:azure_signins.csv"
+      ],
+      "window": {
+        "mode": "explicit",
+        "baseline": [
+          "2026-07-14T08:00:00Z",
+          "2026-07-14T20:00:00Z"
+        ],
+        "current": [
+          "2026-07-15T08:00:00Z",
+          ""
+        ]
+      },
+      "metric": "events",
+      "interval_seconds": 300,
+      "baseline_intervals": 144,
+      "current_intervals": 48,
+      "baseline_events": 437,
+      "current_events": 151,
+      "notes": [
+        "Baseline sigma 0.6836 was raised to the floor 1.0."
+      ],
+      "level": "stable",
+      "verdict": "OK",
+      "rationale": "Behaviour is consistent with the baseline.",
+      "low_sample": false,
+      "baseline": {
+        "mean": 3.0347,
+        "sigma": 1.0,
+        "sigma_source": "sample-stdev",
+        "mean_source": "mean",
+        "steady_ucl": 4.295,
+        "steady_lcl": 1.7745
+      },
+      "current_mean": 3.1458,
+      "peak_x": 4.0,
+      "series": [
+        {
+          "t": "2026-07-15T08:00:00Z",
+          "x": 4.0,
+          "ewma": 3.3243,
+          "ucl": 3.9347,
+          "lcl": 2.1347
+        },
+        {
+          "t": "2026-07-15T08:05:00Z",
+          "x": 3.0,
+          "ewma": 3.227,
+          "ucl": 4.1333,
+          "lcl": 1.9361
+        },
+        {
+          "t": "2026-07-15T08:10:00Z",
+          "x": 4.0,
+          "ewma": 3.4589,
+          "ucl": 4.2185,
+          "lcl": 1.8509
+        },
+        {
+          "t": "2026-07-15T08:15:00Z",
+          "x": 2.0,
+          "ewma": 3.0212,
+          "ucl": 4.2581,
+          "lcl": 1.8113
+        },
+        {
+          "t": "2026-07-15T08:20:00Z",
+          "x": 3.0,
+          "ewma": 3.0149,
+          "ucl": 4.277,
+          "lcl": 1.7924
+        },
+        {
+          "t": "2026-07-15T08:25:00Z",
+          "x": 2.0,
+          "ewma": 2.7104,
+          "ucl": 4.2862,
+          "lcl": 1.7832
+        },
+        {
+          "t": "2026-07-15T08:30:00Z",
+          "x": 3.0,
+          "ewma": 2.7973,
+          "ucl": 4.2907,
+          "lcl": 1.7788
+        },
+        {
+          "t": "2026-07-15T08:35:00Z",
+          "x": 2.0,
+          "ewma": 2.5581,
+          "ucl": 4.2929,
+          "lcl": 1.7766
+        },
+        {
+          "t": "2026-07-15T08:40:00Z",
+          "x": 2.0,
+          "ewma": 2.3907,
+          "ucl": 4.2939,
+          "lcl": 1.7755
+        },
+        {
+          "t": "2026-07-15T08:45:00Z",
+          "x": 3.0,
+          "ewma": 2.5735,
+          "ucl": 4.2945,
+          "lcl": 1.775
+        },
+        {
+          "t": "2026-07-15T08:50:00Z",
+          "x": 4.0,
+          "ewma": 3.0014,
+          "ucl": 4.2947,
+          "lcl": 1.7747
+        },
+        {
+          "t": "2026-07-15T08:55:00Z",
+          "x": 3.0,
+          "ewma": 3.001,
+          "ucl": 4.2949,
+          "lcl": 1.7746
+        },
+        {
+          "t": "2026-07-15T09:00:00Z",
+          "x": 3.0,
+          "ewma": 3.0007,
+          "ucl": 4.2949,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:05:00Z",
+          "x": 4.0,
+          "ewma": 3.3005,
+          "ucl": 4.2949,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:10:00Z",
+          "x": 3.0,
+          "ewma": 3.2103,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:15:00Z",
+          "x": 3.0,
+          "ewma": 3.1472,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:20:00Z",
+          "x": 4.0,
+          "ewma": 3.4031,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:25:00Z",
+          "x": 3.0,
+          "ewma": 3.2821,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:30:00Z",
+          "x": 4.0,
+          "ewma": 3.4975,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:35:00Z",
+          "x": 2.0,
+          "ewma": 3.0483,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:40:00Z",
+          "x": 2.0,
+          "ewma": 2.7338,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:45:00Z",
+          "x": 4.0,
+          "ewma": 3.1136,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:50:00Z",
+          "x": 2.0,
+          "ewma": 2.7796,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T09:55:00Z",
+          "x": 2.0,
+          "ewma": 2.5457,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:00:00Z",
+          "x": 3.0,
+          "ewma": 2.682,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:05:00Z",
+          "x": 4.0,
+          "ewma": 3.0774,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:10:00Z",
+          "x": 4.0,
+          "ewma": 3.3542,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:15:00Z",
+          "x": 3.0,
+          "ewma": 3.2479,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:20:00Z",
+          "x": 2.0,
+          "ewma": 2.8735,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:25:00Z",
+          "x": 2.0,
+          "ewma": 2.6115,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:30:00Z",
+          "x": 4.0,
+          "ewma": 3.028,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:35:00Z",
+          "x": 4.0,
+          "ewma": 3.3196,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:40:00Z",
+          "x": 3.0,
+          "ewma": 3.2237,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:45:00Z",
+          "x": 2.0,
+          "ewma": 2.8566,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:50:00Z",
+          "x": 3.0,
+          "ewma": 2.8996,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T10:55:00Z",
+          "x": 4.0,
+          "ewma": 3.2297,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:00:00Z",
+          "x": 4.0,
+          "ewma": 3.4608,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:05:00Z",
+          "x": 4.0,
+          "ewma": 3.6226,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:10:00Z",
+          "x": 3.0,
+          "ewma": 3.4358,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:15:00Z",
+          "x": 3.0,
+          "ewma": 3.3051,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:20:00Z",
+          "x": 3.0,
+          "ewma": 3.2135,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:25:00Z",
+          "x": 3.0,
+          "ewma": 3.1495,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:30:00Z",
+          "x": 4.0,
+          "ewma": 3.4046,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:35:00Z",
+          "x": 3.0,
+          "ewma": 3.2832,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:40:00Z",
+          "x": 4.0,
+          "ewma": 3.4983,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:45:00Z",
+          "x": 3.0,
+          "ewma": 3.3488,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:50:00Z",
+          "x": 4.0,
+          "ewma": 3.5442,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        },
+        {
+          "t": "2026-07-15T11:55:00Z",
+          "x": 4.0,
+          "ewma": 3.6809,
+          "ucl": 4.295,
+          "lcl": 1.7745
+        }
+      ],
+      "runs": [],
+      "alert": null,
+      "behaviour_tags": [],
+      "observed_techniques": [],
+      "sightings": [],
+      "possible_threat_actors": []
+    }
+  ],
+  "credits": [
+    {
+      "name": "Agent UEBA: Applying Data Science to AI Security (Thomas Prigg, Antisyphon Training)",
+      "url": "https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf"
+    },
+    {
+      "name": "Numbat by Perplexity AI",
+      "url": "https://github.com/perplexityai/numbat"
+    },
+    {
+      "name": "MCPRecon by BiTLab (Baggili Truth Lab, DFRWS USA 2026)",
+      "url": "https://github.com/BiTLab-BaggiliTruthLab/MCPRecon"
+    },
+    {
+      "name": "AI Offensive Tool Sightings",
+      "url": "https://intel.aidefenseindepth.com/#/"
+    }
+  ]
+}

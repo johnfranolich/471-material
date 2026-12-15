@@ -1,0 +1,10 @@
+agent_id,session_id,timestamp,tool_name,detail
+slide28-agent,expected,2026-07-15T09:00:00Z,Auth,token issued
+slide28-agent,expected,2026-07-15T09:00:05Z,Query,search tickets
+slide28-agent,expected,2026-07-15T09:00:09Z,Read,open ticket
+slide28-agent,expected,2026-07-15T09:00:14Z,Write,update ticket
+slide28-agent,expected,2026-07-15T09:00:20Z,Send,notify requester
+slide28-agent,wrong-order,2026-07-15T10:00:00Z,Auth,token issued
+slide28-agent,wrong-order,2026-07-15T10:00:04Z,Query,search tickets
+slide28-agent,wrong-order,2026-07-15T10:00:08Z,Read,open ticket
+slide28-agent,wrong-order,2026-07-15T10:00:10Z,Send,send ticket body to external address

@@ -16,8 +16,11 @@ The labs collect agent telemetry with three tools:
 | [471-Markov Workflow Drift Detection](<./471-Markov Workflow Drift Detection/>) | Order of steps ("same tools, wrong order") | First-order Markov log-likelihood | 27–29, 41 |
 | [471-Jaccard Permission Drift Detection](<./471-Jaccard Permission Drift Detection/>) | New permission scopes and capabilities | Jaccard similarity and set difference | 30–31 |
 | [471-EWMA Cadence Drift Detection](<./471-EWMA Cadence Drift Detection/>) | Cadence bursts and error rate | EWMA control chart | 32–33, 40 |
+| [471-Jaccard Open Directory Drift Detection](<./471-Jaccard Open Directory Drift Detection/>) | Attacker open-directory toolkits over time and against known kits | Jaccard, weighted Jaccard and containment | 30–31 (applied to attacker infrastructure) |
 
-Every lab has Python and Go implementations with identical results (checked by `tools/parity_check.py`), Numbat and MCPRecon collectors plus a generic CSV/JSONL loader, synthetic samples that reproduce the slide examples, pre-built JSON, Markdown and HTML reports, exercises, and tests in both languages.
+The four agent labs (PSI, Markov, Jaccard Permission and EWMA) have Python and Go implementations with identical results (checked by `tools/parity_check.py`), Numbat and MCPRecon collectors plus a generic CSV/JSONL loader, synthetic samples that reproduce the slide examples, pre-built JSON, Markdown and HTML reports, exercises, and tests in both languages.
+
+The Jaccard Open Directory lab is Python only and stands apart from the shared module. It compares attacker open-directory listings (metadata only) between snapshots and against synthetic toolkit profiles modelled on Hunt.io reports. It also explains why Jaccard suits this data better than other data-science methods.
 
 ### Shared Module
 

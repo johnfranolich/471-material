@@ -1,0 +1,587 @@
+{
+ "schema": "od-jaccard-results-v1",
+ "version": "1.0.0",
+ "feature_mode": "names",
+ "thresholds": {
+  "moderate": 0.8,
+  "significant": 0.5,
+  "lead_low": 0.3,
+  "lead_medium": 0.5
+ },
+ "directories": [
+  {
+   "dir_id": "od-101",
+   "host": "203.0.113.10",
+   "port": "8787",
+   "snapshots": 3,
+   "latest": "2026-12-08T12:00:00Z",
+   "file_count": 12,
+   "verdict": "INVESTIGATE",
+   "drift": [
+    {
+     "from": "2026-11-24T12:00:00Z",
+     "to": "2026-12-01T12:00:00Z",
+     "count_from": 8,
+     "count_to": 10,
+     "intersection": 8,
+     "union": 10,
+     "jaccard": 0.8,
+     "weighted_jaccard": 0.737,
+     "level": "moderate",
+     "verdict": "WATCH",
+     "new": [
+      {
+       "file": "prompts/exploit.md",
+       "interest": "low",
+       "tag": "other",
+       "techniques": [],
+       "why": "No rule matched"
+      },
+      {
+       "file": "reports/summary.md",
+       "interest": "low",
+       "tag": "other",
+       "techniques": [],
+       "why": "No rule matched"
+      }
+     ],
+     "removed": [],
+     "note": ""
+    },
+    {
+     "from": "2026-12-01T12:00:00Z",
+     "to": "2026-12-08T12:00:00Z",
+     "count_from": 10,
+     "count_to": 12,
+     "intersection": 9,
+     "union": 13,
+     "jaccard": 0.692,
+     "weighted_jaccard": 0.698,
+     "level": "significant",
+     "verdict": "INVESTIGATE",
+     "new": [
+      {
+       "file": "deepseek_proxy.py",
+       "interest": "high",
+       "tag": "llm-proxy",
+       "techniques": [
+        "T1090",
+        "T1588.007"
+       ],
+       "why": "Proxy shim that routes tooling to a hosted model, often with someone else's key"
+      },
+      {
+       "file": "keys_valid.txt",
+       "interest": "high",
+       "tag": "stolen-credentials",
+       "techniques": [
+        "T1552.001",
+        "T1078.004"
+       ],
+       "why": "Key lists or key checkers, the core of LLMjacking"
+      },
+      {
+       "file": "litellm_config.yaml",
+       "interest": "high",
+       "tag": "llm-proxy",
+       "techniques": [
+        "T1090",
+        "T1588.007"
+       ],
+       "why": "Proxy shim that routes tooling to a hosted model, often with someone else's key"
+      }
+     ],
+     "removed": [
+      "nuclei"
+     ],
+     "note": ""
+    }
+   ],
+   "first_seen": [],
+   "matches": [
+    {
+     "match": "toolkit:artex-jump",
+     "name": "ARTEX jump server (synthetic profile)",
+     "report_url": "https://hunt.io/malware-families/artex",
+     "jaccard": 0.643,
+     "weighted_jaccard": 0.685,
+     "containment": 0.818,
+     "shared": [
+      "agents.yaml",
+      "artex.yaml",
+      "artex_linux_amd64",
+      "chisel_linux_amd64",
+      "frpc.toml",
+      "prompts/exploit.md",
+      "prompts/recon.md",
+      "reports/summary.md",
+      "targets.txt"
+     ],
+     "shared_rare": [
+      "agents.yaml",
+      "artex.yaml",
+      "artex_linux_amd64",
+      "prompts/exploit.md",
+      "prompts/recon.md",
+      "reports/summary.md",
+      "targets.txt"
+     ],
+     "confidence": "Medium"
+    },
+    {
+     "match": "dir:od-102",
+     "name": "Open directory od-102 (198.51.100.23:8000, 2026-12-08)",
+     "report_url": "",
+     "jaccard": 0.105,
+     "weighted_jaccard": 0.127,
+     "containment": 0.222,
+     "shared": [
+      "deepseek_proxy.py",
+      "litellm_config.yaml"
+     ],
+     "shared_rare": [
+      "deepseek_proxy.py",
+      "litellm_config.yaml"
+     ],
+     "confidence": ""
+    },
+    {
+     "match": "dir:od-104",
+     "name": "Open directory od-104 (192.0.2.44:80, 2026-12-08)",
+     "report_url": "",
+     "jaccard": 0.188,
+     "weighted_jaccard": 0.125,
+     "containment": 0.429,
+     "shared": [
+      "chisel_linux_amd64",
+      "frpc.toml",
+      "targets.txt"
+     ],
+     "shared_rare": [
+      "targets.txt"
+     ],
+     "confidence": ""
+    }
+   ],
+   "previous_matches": []
+  },
+  {
+   "dir_id": "od-102",
+   "host": "198.51.100.23",
+   "port": "8000",
+   "snapshots": 1,
+   "latest": "2026-12-08T12:00:00Z",
+   "file_count": 9,
+   "verdict": "NO-BASELINE",
+   "drift": [],
+   "first_seen": [
+    {
+     "file": "deepseek_proxy.py",
+     "interest": "high",
+     "tag": "llm-proxy",
+     "techniques": [
+      "T1090",
+      "T1588.007"
+     ],
+     "why": "Proxy shim that routes tooling to a hosted model, often with someone else's key"
+    },
+    {
+     "file": "litellm_config.yaml",
+     "interest": "high",
+     "tag": "llm-proxy",
+     "techniques": [
+      "T1090",
+      "T1588.007"
+     ],
+     "why": "Proxy shim that routes tooling to a hosted model, often with someone else's key"
+    },
+    {
+     "file": ".claude/settings.json",
+     "interest": "medium",
+     "tag": "hosted-llm",
+     "techniques": [
+      "T1588.007"
+     ],
+     "why": "Hosted model client, prompt or settings file"
+    },
+    {
+     "file": "claude.md",
+     "interest": "medium",
+     "tag": "hosted-llm",
+     "techniques": [
+      "T1588.007"
+     ],
+     "why": "Hosted model client, prompt or settings file"
+    },
+    {
+     "file": "gov_targets.txt",
+     "interest": "medium",
+     "tag": "target-list",
+     "techniques": [
+      "T1595",
+      "T1589"
+     ],
+     "why": "Target list: shows intent and possibly victims to notify"
+    },
+    {
+     "file": "exploit_notes.md",
+     "interest": "low",
+     "tag": "other",
+     "techniques": [],
+     "why": "No rule matched"
+    },
+    {
+     "file": "fscan",
+     "interest": "low",
+     "tag": "common-tool",
+     "techniques": [],
+     "why": "Common public tool"
+    },
+    {
+     "file": "nuclei",
+     "interest": "low",
+     "tag": "common-tool",
+     "techniques": [],
+     "why": "Common public tool"
+    },
+    {
+     "file": "recon_out.json",
+     "interest": "low",
+     "tag": "other",
+     "techniques": [],
+     "why": "No rule matched"
+    }
+   ],
+   "matches": [
+    {
+     "match": "toolkit:claude-deepseek",
+     "name": "Claude Code plus DeepSeek operator (synthetic profile)",
+     "report_url": "https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion",
+     "jaccard": 0.636,
+     "weighted_jaccard": 0.66,
+     "containment": 0.778,
+     "shared": [
+      ".claude/settings.json",
+      "claude.md",
+      "deepseek_proxy.py",
+      "exploit_notes.md",
+      "fscan",
+      "gov_targets.txt",
+      "litellm_config.yaml"
+     ],
+     "shared_rare": [
+      ".claude/settings.json",
+      "claude.md",
+      "deepseek_proxy.py",
+      "exploit_notes.md",
+      "gov_targets.txt",
+      "litellm_config.yaml"
+     ],
+     "confidence": "Medium"
+    },
+    {
+     "match": "dir:od-101",
+     "name": "Open directory od-101 (203.0.113.10:8787, 2026-12-08)",
+     "report_url": "",
+     "jaccard": 0.105,
+     "weighted_jaccard": 0.127,
+     "containment": 0.222,
+     "shared": [
+      "deepseek_proxy.py",
+      "litellm_config.yaml"
+     ],
+     "shared_rare": [
+      "deepseek_proxy.py",
+      "litellm_config.yaml"
+     ],
+     "confidence": ""
+    },
+    {
+     "match": "dir:od-104",
+     "name": "Open directory od-104 (192.0.2.44:80, 2026-12-08)",
+     "report_url": "",
+     "jaccard": 0.067,
+     "weighted_jaccard": 0.021,
+     "containment": 0.143,
+     "shared": [
+      "nuclei"
+     ],
+     "shared_rare": [],
+     "confidence": ""
+    }
+   ],
+   "previous_matches": []
+  },
+  {
+   "dir_id": "od-103",
+   "host": "203.0.113.77",
+   "port": "8888",
+   "snapshots": 2,
+   "latest": "2026-12-08T12:00:00Z",
+   "file_count": 5,
+   "verdict": "INVESTIGATE",
+   "drift": [
+    {
+     "from": "2026-12-01T12:00:00Z",
+     "to": "2026-12-08T12:00:00Z",
+     "count_from": 5,
+     "count_to": 5,
+     "intersection": 2,
+     "union": 8,
+     "jaccard": 0.25,
+     "weighted_jaccard": 0.357,
+     "level": "significant",
+     "verdict": "INVESTIGATE",
+     "new": [
+      {
+       "file": "hexstrike_mcp.json",
+       "interest": "high",
+       "tag": "offensive-mcp",
+       "techniques": [
+        "T1059",
+        "T1588.007"
+       ],
+       "why": "Offensive MCP server config: an agent was given attack tools"
+      },
+      {
+       "file": "mcp_servers.json",
+       "interest": "high",
+       "tag": "offensive-mcp",
+       "techniques": [
+        "T1059",
+        "T1588.007"
+       ],
+       "why": "Offensive MCP server config: an agent was given attack tools"
+      },
+      {
+       "file": "run_agent.sh",
+       "interest": "low",
+       "tag": "other",
+       "techniques": [],
+       "why": "No rule matched"
+      }
+     ],
+     "removed": [
+      "linpeas.sh",
+      "masscan",
+      "nmap"
+     ],
+     "note": "Same file count (5) in both snapshots. A count-based alert would miss this change."
+    }
+   ],
+   "first_seen": [],
+   "matches": [],
+   "previous_matches": []
+  },
+  {
+   "dir_id": "od-104",
+   "host": "192.0.2.44",
+   "port": "80",
+   "snapshots": 1,
+   "latest": "2026-12-08T12:00:00Z",
+   "file_count": 7,
+   "verdict": "NO-BASELINE",
+   "drift": [],
+   "first_seen": [
+    {
+     "file": "targets.txt",
+     "interest": "medium",
+     "tag": "target-list",
+     "techniques": [
+      "T1595",
+      "T1589"
+     ],
+     "why": "Target list: shows intent and possibly victims to notify"
+    },
+    {
+     "file": "chisel_linux_amd64",
+     "interest": "low",
+     "tag": "common-tool",
+     "techniques": [],
+     "why": "Common public tool"
+    },
+    {
+     "file": "frpc.toml",
+     "interest": "low",
+     "tag": "common-tool",
+     "techniques": [],
+     "why": "Common public tool"
+    },
+    {
+     "file": "linpeas.sh",
+     "interest": "low",
+     "tag": "common-tool",
+     "techniques": [],
+     "why": "Common public tool"
+    },
+    {
+     "file": "nmap",
+     "interest": "low",
+     "tag": "common-tool",
+     "techniques": [],
+     "why": "Common public tool"
+    },
+    {
+     "file": "nuclei",
+     "interest": "low",
+     "tag": "common-tool",
+     "techniques": [],
+     "why": "Common public tool"
+    },
+    {
+     "file": "subfinder",
+     "interest": "low",
+     "tag": "common-tool",
+     "techniques": [],
+     "why": "Common public tool"
+    }
+   ],
+   "matches": [
+    {
+     "match": "toolkit:artex-jump",
+     "name": "ARTEX jump server (synthetic profile)",
+     "report_url": "https://hunt.io/malware-families/artex",
+     "jaccard": 0.385,
+     "weighted_jaccard": 0.22,
+     "containment": 0.714,
+     "shared": [
+      "chisel_linux_amd64",
+      "frpc.toml",
+      "nuclei",
+      "subfinder",
+      "targets.txt"
+     ],
+     "shared_rare": [
+      "targets.txt"
+     ],
+     "confidence": ""
+    },
+    {
+     "match": "dir:od-101",
+     "name": "Open directory od-101 (203.0.113.10:8787, 2026-12-08)",
+     "report_url": "",
+     "jaccard": 0.188,
+     "weighted_jaccard": 0.125,
+     "containment": 0.429,
+     "shared": [
+      "chisel_linux_amd64",
+      "frpc.toml",
+      "targets.txt"
+     ],
+     "shared_rare": [
+      "targets.txt"
+     ],
+     "confidence": ""
+    },
+    {
+     "match": "dir:od-102",
+     "name": "Open directory od-102 (198.51.100.23:8000, 2026-12-08)",
+     "report_url": "",
+     "jaccard": 0.067,
+     "weighted_jaccard": 0.021,
+     "containment": 0.143,
+     "shared": [
+      "nuclei"
+     ],
+     "shared_rare": [],
+     "confidence": ""
+    }
+   ],
+   "previous_matches": []
+  },
+  {
+   "dir_id": "od-105",
+   "host": "198.51.100.90",
+   "port": "80",
+   "snapshots": 2,
+   "latest": "2026-12-08T12:00:00Z",
+   "file_count": 4,
+   "verdict": "REBASELINE",
+   "drift": [
+    {
+     "from": "2026-11-24T12:00:00Z",
+     "to": "2026-12-08T12:00:00Z",
+     "count_from": 6,
+     "count_to": 4,
+     "intersection": 0,
+     "union": 10,
+     "jaccard": 0.0,
+     "weighted_jaccard": 0.0,
+     "level": "rebuilt",
+     "verdict": "REBASELINE",
+     "new": [
+      {
+       "file": "backup.sql",
+       "interest": "medium",
+       "tag": "collected-data",
+       "techniques": [
+        "T1005",
+        "T1560"
+       ],
+       "why": "Possible stolen data staged for exfiltration"
+      },
+      {
+       "file": "index.html",
+       "interest": "low",
+       "tag": "other",
+       "techniques": [],
+       "why": "No rule matched"
+      },
+      {
+       "file": "readme.txt",
+       "interest": "low",
+       "tag": "other",
+       "techniques": [],
+       "why": "No rule matched"
+      },
+      {
+       "file": "wp-content.zip",
+       "interest": "low",
+       "tag": "other",
+       "techniques": [],
+       "why": "No rule matched"
+      }
+     ],
+     "removed": [
+      "mass_upload.py",
+      "php2shell.py",
+      "results.txt",
+      "shells/alfa.php",
+      "shells/wso.php",
+      "urls.txt"
+     ],
+     "note": "No files in common: the server was wiped, re-let or handed to a new tenant. Start a new baseline and check whether the old kit moved elsewhere."
+    }
+   ],
+   "first_seen": [],
+   "matches": [],
+   "previous_matches": [
+    {
+     "match": "toolkit:php2shell",
+     "name": "PHP2Shell arsenal (synthetic profile)",
+     "report_url": "https://hunt.io/blog/inside-the-php2shell-arsenal",
+     "jaccard": 0.75,
+     "weighted_jaccard": 0.75,
+     "containment": 1.0,
+     "shared": [
+      "mass_upload.py",
+      "php2shell.py",
+      "results.txt",
+      "shells/alfa.php",
+      "shells/wso.php",
+      "urls.txt"
+     ],
+     "shared_rare": [
+      "mass_upload.py",
+      "php2shell.py",
+      "results.txt",
+      "shells/alfa.php",
+      "shells/wso.php",
+      "urls.txt"
+     ],
+     "confidence": "Medium"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "od-common-tools-v1",
+  "note": "Public tools that many unrelated operators stage. Shared hits on these are weak evidence, so weighted Jaccard gives them a low weight. Edit for your own hunt data.",
+  "weight": 0.2,
+  "patterns": [
+    "^nmap", "^masscan", "^naabu", "^nuclei$", "^nuclei_templates", "^subfinder", "^httpx", "^ffuf", "^gobuster",
+    "^chisel", "^frpc?(\\.|_|$)", "^frpc?\\.(toml|ini)$", "^ligolo", "^socat", "^ngrok",
+    "^linpeas", "^winpeas", "^pspy", "^mimikatz", "^rubeus", "^sharphound", "^impacket",
+    "^fscan", "^xray", "^afrog", "^sqlmap", "^hydra", "^proxychains"
+  ]
+}

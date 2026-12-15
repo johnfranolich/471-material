@@ -1,0 +1,41 @@
+{
+  "schema": "od-reference-toolkits-v1",
+  "note": "SYNTHETIC teaching profiles. Each is modelled on the kinds of files a public report describes (tooling, model clients, target lists), not copied from the real listing. Replace them with real listings from your own captures (for example Hunt.io AttackCapture) before using this for a hunt.",
+  "toolkits": [
+    {
+      "key": "artex-jump",
+      "name": "ARTEX jump server (synthetic profile)",
+      "report_url": "https://hunt.io/malware-families/artex",
+      "context_urls": ["https://jark.me/blog/artex-already-jumped-from-ecrime-to-espionage/"],
+      "files": ["artex_linux_amd64", "artex.yaml", "agents.yaml", "prompts/recon.md", "prompts/exploit.md", "reports/summary.md", "targets.txt", "chisel_linux_amd64", "frpc.toml", "nuclei", "subfinder"]
+    },
+    {
+      "key": "claude-deepseek",
+      "name": "Claude Code plus DeepSeek operator (synthetic profile)",
+      "report_url": "https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion",
+      "context_urls": [],
+      "files": [".claude/settings.json", "CLAUDE.md", "deepseek_proxy.py", "litellm_config.yaml", "exploit_notes.md", "gov_targets.txt", "fscan", "gogo", "webshell_list.txt"]
+    },
+    {
+      "key": "secflow",
+      "name": "SecFlow operator (synthetic profile)",
+      "report_url": "https://hunt.io/blog/chinese-operator-secflow-claude-qwen-deepseek-asia",
+      "context_urls": [],
+      "files": ["secflow", "secflow_config.yaml", "qwen_api.py", "deepseek_api.py", "claude_runner.sh", "nuclei_templates.zip", "xray", "afrog", "asia_targets.txt"]
+    },
+    {
+      "key": "php2shell",
+      "name": "PHP2Shell arsenal (synthetic profile)",
+      "report_url": "https://hunt.io/blog/inside-the-php2shell-arsenal",
+      "context_urls": [],
+      "files": ["php2shell.py", "mass_upload.py", "shells/b374k.php", "shells/wso.php", "shells/alfa.php", "urls.txt", "cpanel_checker.py", "results.txt"]
+    },
+    {
+      "key": "ai-key-theft",
+      "name": "AI credential theft operator (synthetic profile)",
+      "report_url": "https://hunt.io/blog/us-bank-irs-ssa-logins-stolen-russian-speaking-operator",
+      "context_urls": ["https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models"],
+      "files": ["ai_keys_checker.py", "openai_validator.py", "anthropic_check.py", "combo.txt", "keys_valid.txt", "proxies.txt", "oneapi_config.json"]
+    }
+  ]
+}

@@ -128,7 +128,7 @@ host.services.labels.value = "OPEN_DIRECTORY" and (host.services.endpoints.http.
 host.services.labels.value = "OPEN_DIRECTORY" and host.services.endpoints.http.body: "artex.yaml"
 ```
 
-The last query is the pivot this lab is built around. Take a rare file name from one listing and look for it on other servers. Researchers tracked the LapDogs relay network to new servers in exactly this way, using a single file name from a burned server ([Help Net Security](https://www.helpnetsecurity.com/2026/12/03/chinese-orb-proxy-network-rebuilt/)). For more query ideas, see Embee Research's [guide to hunting open directories](https://censys.com/blog/a-beginners-guide-to-hunting-open-directories) on the Censys blog.
+The last query is the pivot this lab is built around. Take a rare file name from one listing and look for it on other servers. Researchers tracked the LapDogs relay network to new servers in a similar way. A new server reused the file naming conventions of servers that had already been burned, and IP addresses in its scripts led to more servers ([Confetti Magic, arXiv preprint, not peer reviewed](https://arxiv.org/html/2611.39226v1)). For more query ideas, see Embee Research's [guide to hunting open directories](https://censys.com/blog/a-beginners-guide-to-hunting-open-directories) on the Censys blog.
 
 ### Workflow
 
@@ -183,7 +183,7 @@ These queries follow Censys's documented syntax. Check the current tier limits b
 ## Credits
 
 - **Open-directory research:** Hunt.io reporting used for the synthetic profiles: [ARTEX](https://hunt.io/malware-families/artex), [Claude Code plus DeepSeek](https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion), [SecFlow](https://hunt.io/blog/chinese-operator-secflow-claude-qwen-deepseek-asia), [PHP2Shell](https://hunt.io/blog/inside-the-php2shell-arsenal), [AI credential theft](https://hunt.io/blog/us-bank-irs-ssa-logins-stolen-russian-speaking-operator)
-- **Kit reuse (LapDogs):** Adam Dorian Wong and Cody Welu, Dakota State University, via [Help Net Security](https://www.helpnetsecurity.com/2026/12/03/chinese-orb-proxy-network-rebuilt/)
+- **Kit reuse (LapDogs):** Adam Dorian Wong and Cody Welu, Dakota State University, [Confetti Magic: A Case Study of a China-Nexus Operational Relay Box (ORB) Network](https://arxiv.org/html/2611.39226v1) (arXiv preprint, 29 November 2026)
 - **Open-directory search:** [Censys](https://censys.com) and [Embee Research](https://censys.com/blog/a-beginners-guide-to-hunting-open-directories)
 - **ARTEX analysis:** [jark.me](https://jark.me/blog/artex-already-jumped-from-ecrime-to-espionage/)
 - **LLMjacking:** [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models)

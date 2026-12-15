@@ -1,6 +1,6 @@
 {
   "schema": "od-reference-toolkits-v1",
-  "note": "SYNTHETIC teaching profiles. Each is modelled on the kinds of files a public report describes (tooling, model clients, target lists), not copied from the real listing. Replace them with real listings from your own captures (for example Hunt.io AttackCapture) before using this for a hunt.",
+  "note": "SYNTHETIC teaching profiles. Each is modelled on the kinds of files a public report describes (tooling, model clients, target lists), not copied from the real listing. Replace them with real listings from your own captures (for example listings found with a free Censys account) before using this for a hunt.",
   "toolkits": [
     {
       "key": "artex-jump",

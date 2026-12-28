@@ -18,7 +18,72 @@ You need:
 
 On a Mac with Apple silicon, turn on Rosetta in Docker Desktop under Settings > General. The lab container is built for Intel, so it runs through emulation.
 
-Run every command below from the lab folder. The commands are the same in PowerShell, Terminal and Linux shells.
+On Windows, do the [Windows Docker check](#windows-docker-check) first. On Mac or Linux, skip to Part 1.
+
+From Part 1, step 2 onward, run every command from the lab folder. Unless a step says otherwise, commands are the same in PowerShell, Terminal and Linux shells.
+
+## Windows Docker check
+
+Open **PowerShell** from the Start menu. You do not need to run it as administrator unless a fix says so. Do these checks in order, and fix any that fail before moving on.
+
+**A. Windows version**
+
+```
+[Environment]::OSVersion.Version.Build
+```
+
+You need `19045` or higher on Windows 10, or `22631` or higher on Windows 11. If yours is lower, run Windows Update.
+
+**B. Virtualization**
+
+Press Ctrl+Shift+Esc to open Task Manager, then choose **Performance > CPU**. Look for **Virtualization: Enabled**.
+
+If it says Disabled, turn it on in your computer's BIOS/UEFI settings with [Microsoft's steps](https://support.microsoft.com/en-us/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1). On a school or work computer, ask IT.
+
+**C. WSL 2**, which Docker uses to run Linux containers
+
+```
+wsl --version
+```
+
+You need WSL version `2.1.5` or higher.
+
+- If it is older, run `wsl --update`.
+- If WSL is missing, open PowerShell **as administrator**, run `wsl --install --no-distribution`, then restart Windows.
+- If the command is not recognized as an option, run `wsl --update`, then check again.
+
+**D. Docker Desktop**
+
+If you do not have it, install it from [Docker's Windows page](https://docs.docker.com/desktop/setup/install/windows-install/) and choose **WSL 2** if asked. Start Docker Desktop from the Start menu, wait until it says the engine is running, then open a **new** PowerShell window and run:
+
+```
+docker info --format "{{.OSType}}"
+```
+
+You should see `linux`.
+
+- If you see `windows`, right-click the Docker icon near the clock and choose **Switch to Linux containers**.
+- If `docker` is not recognized, close PowerShell and open it again. If that fails, restart Windows.
+- If you see a connection error, Docker Desktop is not running yet.
+
+**E. Docker Compose and Git**
+
+```
+docker compose version
+git --version
+```
+
+Both should print a version. If Git is missing, install it from [git-scm.com](https://git-scm.com/downloads/win) and open a new PowerShell window.
+
+**F. Run a test container**
+
+```
+docker run --rm hello-world
+```
+
+You should see `Hello from Docker!`. Your computer is ready, so go to Part 1.
+
+If a check still fails, send your instructor the letter of the check and the full error message.
 
 ## Part 1: Set up
 
@@ -32,10 +97,11 @@ cd 471-material/471-powershell-deobfuscation
 **2. Check that Docker is running.**
 
 ```
+docker info --format "{{.OSType}}"
 docker compose version
 ```
 
-You should see a version number. If you see an error, start Docker Desktop and try again.
+You should see `linux`, then a version number. If you see an error, start Docker and try again.
 
 **3. Linux only: let the container write reports as you.**
 
@@ -184,11 +250,12 @@ docker compose --profile run down --volumes --rmi all
 
 | Problem | Fix |
 | --- | --- |
-| `Cannot connect to the Docker daemon` | Start Docker Desktop, wait until it says it is running, then retry |
+| `Cannot connect to the Docker daemon`, or an error that mentions `dockerDesktopLinuxEngine` | Start Docker Desktop, wait until it says it is running, then retry |
+| Any Docker problem on Windows | Repeat the [Windows Docker check](#windows-docker-check) from check A |
 | `exec format error` on a Mac | Turn on Rosetta in Docker Desktop settings, then rebuild |
 | `Permission denied` writing to `reports` on Linux | Run step 3 again in the same terminal |
 | `model ... not found` | Run step 9, and use the same model name in step 10 |
 | Model runs show `error` with `timed out` | Close other programs and use `qwen3:1.7b` |
-| The model container stops or is killed | Give Docker more memory: Docker Desktop > Settings > Resources |
+| The model container stops or is killed | Give Docker more memory. Mac: Docker Desktop > Settings > Resources. Windows with WSL 2: put `[wsl2]` and `memory=6GB` on separate lines in `%UserProfile%\.wslconfig`, run `wsl --shutdown`, then restart Docker Desktop |
 | Antivirus removes a sample | Tell your instructor. Do not turn off your antivirus |
 | A code change has no effect | Run `docker compose build lab` |

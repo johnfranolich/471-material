@@ -1,7 +1,7 @@
 rule agent_runtime_artifacts {
   meta:
     description = "Detects AI coding agent runtime strings, MCP JSON-RPC traffic, and credential markers in process memory"
-    scope = "471-ai-agent-memory-forensics-exercise"
+    scope = "471-ai-agent-security"
 
   strings:
     $c1 = ".claude/file-history/" ascii wide

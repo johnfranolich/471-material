@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!package.json
+!package-lock.json
+!*.py
+!samples
+!tests
+**/__pycache__

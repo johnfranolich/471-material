@@ -1,4 +1,4 @@
-# AI Agent Memory Forensics Exercise
+# AI Agent Security
 
 Classroom lab exercise for correlating on-disk AI agent transcripts with volatile memory artifacts to investigate an unauthorized outbound connection.
 

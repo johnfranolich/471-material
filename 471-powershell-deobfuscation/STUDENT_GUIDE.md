@@ -16,9 +16,11 @@ You need:
 - **Git**
 - About 10 GB of free disk space and 8 GB of memory
 
-On a Mac with Apple silicon, turn on Rosetta in Docker Desktop under Settings > General. The lab container is built for Intel, so it runs through emulation.
+Check your computer first:
 
-On Windows, do the [Windows Docker check](#windows-docker-check) first. On Mac or Linux, skip to Part 1.
+- **Windows:** do the [Windows Docker check](#windows-docker-check).
+- **Mac:** do the [Mac Docker check](#mac-docker-check).
+- **Linux:** go to [Part 1](#part-1-set-up).
 
 From Part 1, step 2 onward, run every command from the lab folder. Unless a step says otherwise, commands are the same in PowerShell, Terminal and Linux shells.
 
@@ -94,6 +96,70 @@ docker run --rm hello-world
 You should see `Hello from Docker!`. Your computer is ready, so go to Part 1.
 
 If a check still fails, send your instructor the letter of the check and the full error message.
+
+## Mac Docker check
+
+Do these checks in order, and fix any that fail before moving on. If you restart your Mac, repeat the check you were on.
+
+**A. macOS version and chip**
+
+Choose **Apple menu > About This Mac**. Write down two things:
+
+- **macOS version:** Docker supports the current major version and the two before it. As of December 2026, those are macOS 27, 26 and 15. If yours is older, update it in **System Settings > General > Software Update**.
+- **Chip or processor:** if it says Apple M1, M2 or another Apple chip, you have **Apple silicon**. If it says Intel, you have an **Intel** Mac.
+
+**B. Docker Desktop**
+
+1. If you do not have Docker Desktop, download it from [Docker's Mac page](https://docs.docker.com/desktop/setup/install/mac-install/). Choose the version that matches your chip.
+2. Open the downloaded file and drag Docker to **Applications**.
+3. Open Docker from **Applications**. The first time, you need to accept Docker's terms.
+4. Wait until it says the engine is running.
+
+**C. Rosetta (Apple silicon only)**
+
+The lab container is built for Intel processors. Rosetta helps your Mac run it faster. On an Intel Mac, skip to check D.
+
+1. Open **Terminal** from Applications > Utilities and run this command. Follow any prompts.
+
+   ```
+   softwareupdate --install-rosetta
+   ```
+
+2. In Docker Desktop, open **Settings > General**.
+3. Turn on **Use Rosetta for x86_64/amd64 emulation on Apple Silicon**, then apply the change.
+4. Wait until Docker says the engine is running again.
+
+If you do not see the Rosetta setting, find **Virtual Machine Manager** on the same page and choose **Apple Virtualization framework**. The setting is not available with Docker VMM.
+
+**D. Docker, Compose and Git**
+
+Open a **new** Terminal window and run these one at a time:
+
+```
+docker info --format "{{.OSType}}"
+docker compose version
+git --version
+```
+
+You should see `linux`, then two version numbers.
+
+- If you see `command not found: docker`, make sure Docker Desktop is open, then open another new Terminal window.
+- If you see a connection error, Docker Desktop is not running yet.
+- If Compose fails, update Docker Desktop.
+- If your Mac asks to install command line developer tools, choose **Install**. This adds Git. When it finishes, run `git --version` again.
+
+**E. Run an Intel test container**
+
+```
+docker run --rm --platform linux/amd64 alpine uname -m
+```
+
+The last line should be `x86_64`. Your Mac is ready, so go to Part 1.
+
+- If you see `exec format error`, repeat check C.
+- If the download fails, check your internet connection, VPN or school network.
+
+If a check still fails, send your instructor "Mac check" with its letter, your chip type and the full error message.
 
 ## Part 1: Set up
 
@@ -262,7 +328,8 @@ docker compose --profile run down --volumes --rmi all
 | --- | --- |
 | `Cannot connect to the Docker daemon`, or an error that mentions `dockerDesktopLinuxEngine` | Start Docker Desktop, wait until it says it is running, then retry |
 | Any Docker problem on Windows | Repeat the [Windows Docker check](#windows-docker-check) from check A |
-| `exec format error` on a Mac | Turn on Rosetta in Docker Desktop settings, then rebuild |
+| Any Docker problem on a Mac | Repeat the [Mac Docker check](#mac-docker-check) from check A |
+| `exec format error` on a Mac | Repeat Mac check C, then run `docker compose build lab` |
 | `Permission denied` writing to `reports` on Linux | Run step 3 again in the same terminal |
 | `model ... not found` | Run step 9, and use the same model name in step 10 |
 | Model runs show `error` with `timed out` | Close other programs and use `qwen3:1.7b` |

@@ -1,0 +1,67 @@
+name: powershell-deobfuscation-lab
+
+x-lab: &lab
+  build: .
+  image: 471-powershell-deobfuscation
+  platform: linux/amd64
+  user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  volumes:
+    - ./reports:/lab/reports
+
+services:
+  # Everything that does not need a model. No network at all.
+  lab:
+    <<: *lab
+    profiles: [run]
+    network_mode: none
+
+  # The LLM methods. Can reach the model server and nothing else.
+  lab-llm:
+    <<: *lab
+    profiles: [run]
+    environment:
+      LAB_OLLAMA: http://ollama:11434
+    networks: [sealed]
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  ollama:
+    image: ollama/ollama:0.40.26
+    volumes:
+      - models:/root/.ollama
+    networks: [sealed]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  # Run once to download a model. The only service with internet access.
+  get-model:
+    image: ollama/ollama:0.40.26
+    profiles: [run]
+    volumes:
+      - models:/root/.ollama
+    networks: [internet]
+    environment:
+      MODEL: "${MODEL:-qwen3:1.7b}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        ollama serve >/dev/null 2>&1 &
+        until ollama list >/dev/null 2>&1; do sleep 1; done
+        ollama pull "$$MODEL"
+
+networks:
+  sealed:
+    internal: true
+  internet: {}
+
+volumes:
+  models:

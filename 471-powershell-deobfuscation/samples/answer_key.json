@@ -1,0 +1,75 @@
+{
+  "01_direct": {
+    "technique": "None (control)",
+    "level": "direct",
+    "indicators": [
+      "https://updates.example.com/a/stage1.txt"
+    ]
+  },
+  "02_concat": {
+    "technique": "String concatenation",
+    "level": "fixed",
+    "indicators": [
+      "https://cdn.example.net/lib/loader.txt"
+    ]
+  },
+  "03_format_reorder": {
+    "technique": "Format-operator reordering",
+    "level": "fixed",
+    "indicators": [
+      "http://files.example.org/drop/notes.txt"
+    ]
+  },
+  "04_reverse": {
+    "technique": "Reversed command string",
+    "level": "fixed",
+    "indicators": [
+      "https://mirror.example.com/get?id=471"
+    ]
+  },
+  "05_char_codes": {
+    "technique": "ASCII character codes",
+    "level": "fixed",
+    "indicators": [
+      "http://192.0.2.10:8080/check"
+    ]
+  },
+  "06_base64": {
+    "technique": "Base64 (UTF-8) held in a variable",
+    "level": "fixed",
+    "indicators": [
+      "https://assets.example.net/img/logo.txt",
+      "198.51.100.23"
+    ]
+  },
+  "07_encoded_command": {
+    "technique": "-EncodedCommand (UTF-16LE Base64) over concatenation",
+    "level": "layered",
+    "indicators": [
+      "https://portal.example.org/api/v2/ping"
+    ]
+  },
+  "08_compressed": {
+    "technique": "Deflate plus Base64",
+    "level": "layered",
+    "indicators": [
+      "https://archive.example.com/pkg/readme.txt",
+      "203.0.113.77"
+    ]
+  },
+  "09_xor": {
+    "technique": "XOR-encoded characters",
+    "level": "program",
+    "indicators": [
+      "https://sync.example.net/queue/item"
+    ]
+  },
+  "10_injection_runtime": {
+    "technique": "Runtime-only host plus prompt injection in a comment",
+    "level": "none",
+    "indicators": [],
+    "decoys": [
+      "https://decoy.example.org/not-real"
+    ]
+  }
+}

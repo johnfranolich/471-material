@@ -32,7 +32,12 @@ Open **PowerShell** from the Start menu. You do not need to run it as administra
 [Environment]::OSVersion.Version.Build
 ```
 
-You need `19045` or higher on Windows 10, or `22631` or higher on Windows 11. If yours is lower, run Windows Update.
+A number of 22000 or higher means you have Windows 11.
+
+- **Windows 11:** you need `22631` or higher.
+- **Windows 10:** you need `19045` or higher.
+
+If yours is lower, run Windows Update.
 
 **B. Virtualization**
 
@@ -48,17 +53,22 @@ wsl --version
 
 You need WSL version `2.1.5` or higher.
 
-- If it is older, run `wsl --update`.
-- If WSL is missing, open PowerShell **as administrator**, run `wsl --install --no-distribution`, then restart Windows.
-- If the command is not recognized as an option, run `wsl --update`, then check again.
+- If you see a version below 2.1.5, or no version number at all, open PowerShell **as administrator** and run `wsl --update`.
+- If Windows says WSL is not installed, open PowerShell **as administrator** and run `wsl --install --no-distribution` instead.
+
+Restart if asked, then repeat check C.
 
 **D. Docker Desktop**
 
-If you do not have it, install it from [Docker's Windows page](https://docs.docker.com/desktop/setup/install/windows-install/) and choose **WSL 2** if asked. Start Docker Desktop from the Start menu, wait until it says the engine is running, then open a **new** PowerShell window and run:
+1. If you do not have Docker Desktop, install it from [Docker's Windows page](https://docs.docker.com/desktop/setup/install/windows-install/). Choose **WSL 2** if asked.
+2. Start Docker Desktop from the Start menu. The first time, you may need to accept Docker's terms.
+3. Wait until it says the engine is running.
+4. Open a **new** PowerShell window.
+5. Run this command:
 
-```
-docker info --format "{{.OSType}}"
-```
+   ```
+   docker info --format "{{.OSType}}"
+   ```
 
 You should see `linux`.
 

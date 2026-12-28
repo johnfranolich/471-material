@@ -1,6 +1,6 @@
 # 471-Jaccard Open Directory Drift Detection
 
-This lab applies Jaccard similarity to attacker open directories. An open directory is a web server that lists its own files, and operators often leave one exposed with their toolkit, target lists and notes. Hunt.io's reporting shows how much these listings reveal, for example the [US hospital, manufacturer and law firm crew](https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms) and the [Claude Code plus DeepSeek operator](https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion).
+This lab applies Jaccard similarity to attacker open directories. An open directory is a web server that lists its own files, and operators often leave one exposed with their toolkit, target lists and notes. Public reporting shows how much these listings reveal, for example the [US hospital, manufacturer and law firm crew](https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms) and the [Claude Code plus DeepSeek operator](https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion).
 
 A listing is a set of file names. This lab asks two questions of that set:
 
@@ -110,10 +110,46 @@ The samples are synthetic and regenerated with `python3 tools/make_samples.py`. 
 
 ## Building a Real Hunt List
 
-1. Collect listings from a capture service such as Hunt.io [AttackCapture](https://hunt.io/changelog), or from search-engine queries for open directory titles on Shodan, Censys or FOFA. Record the listing, not the files.
-2. Defang hosts in anything you share, and treat target lists as possible victim data to be handled and notified responsibly.
-3. Re-capture each directory on a schedule (weekly works well) and append the rows to one CSV.
-4. Replace the synthetic profiles in `data/reference_toolkits.json` with real listings you have captured, and keep the report URL with each one.
+You can build a hunt list with a free [Censys Platform](https://platform.censys.io) account. Free accounts can search the `OPEN_DIRECTORY` label and the HTML of a server's root page, which is where the listing appears ([Censys data tiers](https://docs.censys.com/docs/data-access-tiers-entitlements)).
+
+### Starter Queries (Censys Query Language)
+
+```text
+# All hosts Censys has labelled as open directories
+host.services.labels.value = "OPEN_DIRECTORY"
+
+# Open directories with an LLM proxy config in the listing
+host.services.labels.value = "OPEN_DIRECTORY" and host.services.endpoints.http.body: "litellm_config"
+
+# Stolen-key lists or offensive MCP configs
+host.services.labels.value = "OPEN_DIRECTORY" and (host.services.endpoints.http.body: "keys_valid" or host.services.endpoints.http.body: "mcp_servers")
+
+# Pivot: a rare file name from a listing you already have
+host.services.labels.value = "OPEN_DIRECTORY" and host.services.endpoints.http.body: "artex.yaml"
+```
+
+The last query is the pivot this lab is built around. Take a rare file name from one listing and look for it on other servers. Researchers tracked the LapDogs relay network to new servers in a similar way. A new server reused the file naming conventions of servers that had already been burned, and IP addresses in its scripts led to more servers ([Confetti Magic, arXiv preprint, not peer reviewed](https://arxiv.org/html/2611.39226v1)). For more query ideas, see Embee Research's [guide to hunting open directories](https://censys.com/blog/a-beginners-guide-to-hunting-open-directories) on the Censys blog.
+
+### Workflow
+
+1. Run the queries and open each matching host record.
+2. Copy the file names from the listing in the record's HTTP body into `samples/listings.csv` format: `dir_id, host, port, captured_at, path`, plus `size` and `sha256` if the listing shows them. Record the listing, not the files.
+3. Save the hosts you are tracking in a Censys Collection.
+4. Re-run the queries and re-capture each directory on a schedule (weekly works well), then append the rows to the same CSV.
+5. Replace the synthetic profiles in `data/reference_toolkits.json` with real listings you have captured, and keep the source URL with each one.
+6. Defang hosts in anything you share, and treat target lists as possible victim data to be handled and notified responsibly.
+
+### Free-Tier Limits
+
+| Limit | Effect on this lab |
+| --- | --- |
+| Searches and lookups spend credits. Results stop at one page of 100. | Keep queries narrow, for example by pairing the label with a rare file name. |
+| No regex search and no CSV export | Copy file names from the record by hand or with your own parser. |
+| Structured file fields (`open_directory.files.name`, `size`, `last_modified`) and the Suspicious Directory threat label need the paid Adversary Investigation module ([Censys docs](https://docs.censys.com/docs/platform-open-directory-data-threats)) | Search the root page HTML instead of the file fields. |
+| Only the root listing is indexed, not every subfolder ([Censys report](https://go.censys.com/rs/120-HWT-117/images/ODIRreport.pdf)) | Subfolder files such as `shells/wso.php` may be missing, which lowers J. Compare like with like. |
+| One Collection of up to 100 assets | Enough for a small hunt list. |
+
+These queries follow Censys's documented syntax. Check the current tier limits before you plan a weekly job, because Censys can change them.
 
 ## Exercises
 
@@ -146,7 +182,9 @@ The samples are synthetic and regenerated with `python3 tools/make_samples.py`. 
 
 ## Credits
 
-- **Open-directory research:** Hunt.io: [ARTEX](https://hunt.io/malware-families/artex), [Claude Code plus DeepSeek](https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion), [SecFlow](https://hunt.io/blog/chinese-operator-secflow-claude-qwen-deepseek-asia), [PHP2Shell](https://hunt.io/blog/inside-the-php2shell-arsenal), [AI credential theft](https://hunt.io/blog/us-bank-irs-ssa-logins-stolen-russian-speaking-operator)
+- **Open-directory research:** Hunt.io reporting used for the synthetic profiles: [ARTEX](https://hunt.io/malware-families/artex), [Claude Code plus DeepSeek](https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion), [SecFlow](https://hunt.io/blog/chinese-operator-secflow-claude-qwen-deepseek-asia), [PHP2Shell](https://hunt.io/blog/inside-the-php2shell-arsenal), [AI credential theft](https://hunt.io/blog/us-bank-irs-ssa-logins-stolen-russian-speaking-operator)
+- **Kit reuse (LapDogs):** Adam Dorian Wong and Cody Welu, Dakota State University, [Confetti Magic: A Case Study of a China-Nexus Operational Relay Box (ORB) Network](https://arxiv.org/html/2611.39226v1) (arXiv preprint, 29 November 2026)
+- **Open-directory search:** [Censys](https://censys.com) and [Embee Research](https://censys.com/blog/a-beginners-guide-to-hunting-open-directories)
 - **ARTEX analysis:** [jark.me](https://jark.me/blog/artex-already-jumped-from-ecrime-to-espionage/)
 - **LLMjacking:** [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models)
 - **Jaccard drift approach:** Thomas Prigg, [Agent UEBA: Applying Data Science to AI Security](https://www.antisyphontraining.com/wp-content/uploads/2026/07/Antisyponn-Thomas-Prigg-7-29-26.pdf) (Antisyphon Training)

@@ -4,7 +4,7 @@ Course labs and forensic exercises.
 
 ## Exercises
 
-- [471-ai-agent-memory-forensics-exercise](./471-ai-agent-memory-forensics-exercise/) — Correlating on-disk AI agent transcripts (Numbat) with volatile memory artifacts (MCPRecon, YARA, and filtered process strings), mapping TTPs against [AI Offensive Tool Sightings](https://intel.aidefenseindepth.com/#/), and generating HTML reports. Includes both the standalone Python collector and a zero-dependency Rust port in [`ported-to-rust/`](./471-ai-agent-memory-forensics-exercise/ported-to-rust/).
+- [471-ai-agent-security](./471-ai-agent-security/) — Correlating on-disk AI agent transcripts (Numbat) with volatile memory artifacts (MCPRecon, YARA, and filtered process strings), mapping TTPs against [AI Offensive Tool Sightings](https://intel.aidefenseindepth.com/#/), and generating HTML reports. Includes both the standalone Python collector and a zero-dependency Rust port in [`ported-to-rust/`](./471-ai-agent-security/ported-to-rust/).
 - [471-trendwatch](./471-trendwatch/) — Daily security watch over [Trendshift](https://trendshift.io) trending GitHub repos, in Python and PowerShell. Tags security-relevant repos and runs static warning-sign checks (obfuscated build configs, VS Code folder-open tasks, install hooks, star bursts, new owner accounts) through the GitHub API without cloning or running anything.
 - [471-AI Agent Drift Detection](<./471-AI Agent Drift Detection/>) — Behavioral drift detection for AI agents, based on Thomas Prigg's Agent UEBA deck (Antisyphon Training). Four labs in Python and Go, collecting from Numbat and MCPRecon and tying findings to possible threat actors from AI Offensive Tool Sightings:
   - [471-Population Stability Index (PSI) Drift Detection](<./471-AI Agent Drift Detection/471-Population Stability Index (PSI) Drift Detection/>): tool-usage drift (slides 25–26).
@@ -14,7 +14,7 @@ Course labs and forensic exercises.
 
 ## Running Tests
 
-From `471-ai-agent-memory-forensics-exercise/`:
+From `471-ai-agent-security/`:
 
 - **Python (standalone):** `python3 -m unittest discover -s tests -v`
 - **Rust port:** `cd ported-to-rust && cargo test`

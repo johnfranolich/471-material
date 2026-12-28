@@ -26,7 +26,7 @@ From Part 1, step 2 onward, run every command from the lab folder. Unless a step
 
 ## Windows Docker check
 
-Open **PowerShell** from the Start menu. You do not need to run it as administrator unless a fix says so. Do these checks in order, and fix any that fail before moving on.
+Open **PowerShell** from the Start menu. You do not need to run it as administrator unless a fix says so. Do these checks in order, and fix any that fail before moving on. If you restart, open PowerShell again and repeat the check you were on.
 
 **A. Windows version**
 
@@ -45,7 +45,7 @@ If yours is lower, run Windows Update.
 
 Press Ctrl+Shift+Esc to open Task Manager, then choose **Performance > CPU**. Look for **Virtualization: Enabled**.
 
-If it says Disabled, turn it on in your computer's BIOS/UEFI settings with [Microsoft's steps](https://support.microsoft.com/en-us/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1). On a school or work computer, ask IT.
+If it says Disabled, save your work first, because this fix restarts your computer. Then turn it on in your computer's BIOS/UEFI settings with [Microsoft's steps](https://support.microsoft.com/en-us/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1). When Windows is back, repeat check B. On a school or work computer, ask IT.
 
 **C. WSL 2**, which Docker uses to run Linux containers
 
@@ -76,7 +76,7 @@ You should see `linux`.
 
 - If you see `windows`, right-click the Docker icon near the clock and choose **Switch to Linux containers**.
 - If `docker` is not recognized, close PowerShell and open it again. If that fails, restart Windows.
-- If you see a connection error, Docker Desktop is not running yet.
+- If you see a connection error, Docker Desktop is not running yet. Wait until it says the engine is running, then try again.
 
 **E. Docker Compose and Git**
 
@@ -85,7 +85,10 @@ docker compose version
 git --version
 ```
 
-Both should print a version. If Git is missing, install it from [git-scm.com](https://git-scm.com/downloads/win) and open a new PowerShell window.
+Both should print a version.
+
+- If Compose fails, update Docker Desktop.
+- If Git is missing, install it from [git-scm.com](https://git-scm.com/downloads/win) and open a new PowerShell window.
 
 **F. Run a test container**
 
@@ -93,9 +96,11 @@ Both should print a version. If Git is missing, install it from [git-scm.com](ht
 docker run --rm hello-world
 ```
 
-You should see `Hello from Docker!`. Your computer is ready, so go to Part 1.
+The message is several lines long. Look for the line that starts with `Hello from Docker!`. If you see it, your computer is ready, so go to [Part 1](#part-1-set-up).
 
-If a check still fails, send your instructor the letter of the check and the full error message.
+If the download fails, check your internet connection, VPN or school network.
+
+If a check still fails, send your instructor "Windows check" with its letter and the full error message.
 
 ## Mac Docker check
 
@@ -110,7 +115,7 @@ Choose **Apple menu > About This Mac**. Write down two things:
 
 **B. Docker Desktop**
 
-1. If you do not have Docker Desktop, download it from [Docker's Mac page](https://docs.docker.com/desktop/setup/install/mac-install/). Choose the version that matches your chip.
+1. If you already have Docker Desktop, skip to step 3. If not, download it from [Docker's Mac page](https://docs.docker.com/desktop/setup/install/mac-install/). Choose the version that matches your chip.
 2. Open the downloaded file and drag Docker to **Applications**.
 3. Open Docker from **Applications**. The first time, you need to accept Docker's terms.
 4. Wait until it says the engine is running.
@@ -144,7 +149,7 @@ git --version
 You should see `linux`, then two version numbers.
 
 - If you see `command not found: docker`, make sure Docker Desktop is open, then open another new Terminal window.
-- If you see a connection error, Docker Desktop is not running yet.
+- If you see a connection error, Docker Desktop is not running yet. Wait until it says the engine is running, then try again.
 - If Compose fails, update Docker Desktop.
 - If your Mac asks to install command line developer tools, choose **Install**. This adds Git. When it finishes, run `git --version` again.
 
@@ -154,7 +159,7 @@ You should see `linux`, then two version numbers.
 docker run --rm --platform linux/amd64 alpine uname -m
 ```
 
-The last line should be `x86_64`. Your Mac is ready, so go to Part 1.
+Docker may print download messages first. The last line should be `x86_64`. If you see it, your Mac is ready, so go to [Part 1](#part-1-set-up).
 
 - If you see `exec format error`, repeat check C.
 - If the download fails, check your internet connection, VPN or school network.

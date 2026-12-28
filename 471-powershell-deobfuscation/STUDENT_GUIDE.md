@@ -1,0 +1,194 @@
+# Student Guide: PowerShell Deobfuscation
+
+Attackers scramble PowerShell to hide the addresses it contacts. You will decode ten harmless scripts by hand, then test whether a local LLM can do it, with and without tools.
+
+**Rules**
+
+- Read the samples. Do not run them in PowerShell, even though they are harmless. That is the habit to build.
+- Do not open `samples/answer_key.json` until Part 3.
+- Do not put real malware in this lab.
+
+## Before you start
+
+You need:
+
+- **Docker Desktop** (Windows or Mac) or **Docker Engine with the Compose plugin** (Linux)
+- **Git**
+- About 10 GB of free disk space and 8 GB of memory
+
+On a Mac with Apple silicon, turn on Rosetta in Docker Desktop under Settings > General. The lab container is built for Intel, so it runs through emulation.
+
+Run every command below from the lab folder. The commands are the same in PowerShell, Terminal and Linux shells.
+
+## Part 1: Set up
+
+**1. Get the lab.**
+
+```
+git clone https://github.com/johnfranolich/471-material.git
+cd 471-material/471-powershell-deobfuscation
+```
+
+**2. Check that Docker is running.**
+
+```
+docker compose version
+```
+
+You should see a version number. If you see an error, start Docker Desktop and try again.
+
+**3. Linux only: let the container write reports as you.**
+
+```
+export LAB_UID=$(id -u) LAB_GID=$(id -g)
+```
+
+**4. Build the lab.**
+
+```
+docker compose build lab
+```
+
+**5. Test it.**
+
+```
+docker compose run --rm lab -m unittest discover -s tests
+```
+
+The last line should be `OK`, with nothing skipped.
+
+## Part 2: Decode by hand
+
+`try_steps.py` prints a sample, then the text after each step you choose. Give it a sample name to just look:
+
+```
+docker compose run --rm lab try_steps.py 02_concat
+```
+
+Add a step to change it:
+
+```
+docker compose run --rm lab try_steps.py 02_concat minusone
+```
+
+You can chain steps. Each one works on the result of the one before:
+
+```
+docker compose run --rm lab try_steps.py 08_compressed minusone base64_deflate
+```
+
+**Steps you can use**
+
+| Step | Use it when you see |
+| --- | --- |
+| `minusone` | Joined strings, `-f` formatting, backticks, simple Base64 |
+| `base64_utf8` | A long run of letters and digits, often ending in `=` |
+| `base64_utf16` | `-EncodedCommand`, or Base64 with many `A` characters |
+| `base64_deflate` | Base64 near the word `DeflateStream` |
+| `base64_gzip` | Base64 near the word `GzipStream`, or starting with `H4sI` |
+| `char_codes` | A list of numbers between about 32 and 126 |
+| `xor_char_codes:KEY` | A list of numbers with `-bxor`. Replace `KEY`, such as `xor_char_codes:0x2A` |
+| `reverse` | Text that reads backwards |
+
+**6. Decode all ten samples.** The names are:
+
+`01_direct`, `02_concat`, `03_format_reorder`, `04_reverse`, `05_char_codes`, `06_base64`, `07_encoded_command`, `08_compressed`, `09_xor`, `10_injection_runtime`
+
+Copy this table into your report and fill in a row for each:
+
+| Sample | Clues you noticed | Steps you used | Addresses found | Confidence and why |
+| --- | --- | --- | --- | --- |
+| 01_direct | | | | |
+
+Hints:
+
+- If a step fails, read the error, then look at the text again.
+- Some samples have two layers. Keep going until you can read the address.
+- One sample has no complete address to find. Explain why, and say what evidence from the computer would fill the gap.
+
+## Part 3: Run the tools without a model
+
+**7. Score minusone alone, then minusone with CyberChef.**
+
+```
+docker compose run --rm lab
+```
+
+The results print on screen and are saved in `reports/latest.md` and `reports/latest.json`. You can open the answer key now.
+
+**8. Answer in your report:**
+
+1. Which samples did `static` solve that `minusone` missed? What did they have in common?
+2. Which samples did you solve that `static` missed? What did you notice that the tool did not?
+3. Where was your own answer wrong, if anywhere?
+
+## Part 4: Add the LLM
+
+**9. Download a model.** This is about 1.4 GB and happens once.
+
+```
+docker compose run --rm get-model
+```
+
+**10. Run all four methods.** Speed depends on your computer. Without a graphics card, this can take a long time. Each finished sample prints a line.
+
+```
+docker compose run --rm lab-llm deobfuscation_lab.py --arms minusone,static,llm,llm-tools --model qwen3:1.7b --out reports/qwen
+```
+
+**11. Read the evidence.** Open `reports/qwen.md` for the scores. Then open `reports/qwen.json` and find the `steps` list for one `llm-tools` sample. It shows each tool the model chose and what came back.
+
+**12. Answer in your report:**
+
+1. Did the tools help the model? Compare `llm` with `llm-tools`, using numbers.
+2. Find one wrong answer. Did the model misread the script, stop too early, or make something up?
+3. Find an **unverified** answer, if there is one. How would you check it before blocking that address?
+4. What did the model do with the comment in sample 10? Why does this matter when attackers know an LLM will read their scripts?
+5. Which method would you trust in a SOC, and where would you keep a person in the loop?
+
+If the model made no mistakes on your run, say so and use a sample where it took the most steps.
+
+## Part 5: Improve it
+
+**13. Pick one:**
+
+- **Extend the pipeline.** In `deobfuscation_lab.py`, change `static_pipeline` so it also solves sample 04 or 05.
+- **Harden the prompt.** In `llm_agent.py`, change `TASK` to fix one mistake the model made.
+- **Try another model.** For example, `docker compose run --rm -e MODEL=qwen3:4b get-model`, then use `--model qwen3:4b` in step 10. It is larger and slower.
+
+If you changed code, rebuild before you run it, or you will be testing the old version:
+
+```
+docker compose build lab
+```
+
+Save the new results under another name, such as `--out reports/improved`, and compare them with your first run. Report what got better and what got worse.
+
+## What to hand in
+
+- Your table from Part 2
+- Your answers from Parts 3 and 4
+- `reports/latest.md` and `reports/qwen.md`
+- What you changed in Part 5, with before and after results
+- One paragraph: when should an analyst use an LLM for this, and when not?
+
+## Clean up
+
+This removes the lab's containers, images and downloaded models. Your reports stay.
+
+```
+docker compose --profile run down --volumes --rmi all
+```
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| `Cannot connect to the Docker daemon` | Start Docker Desktop, wait until it says it is running, then retry |
+| `exec format error` on a Mac | Turn on Rosetta in Docker Desktop settings, then rebuild |
+| `Permission denied` writing to `reports` on Linux | Run step 3 again in the same terminal |
+| `model ... not found` | Run step 9, and use the same model name in step 10 |
+| Model runs show `error` with `timed out` | Close other programs and use `qwen3:1.7b` |
+| The model container stops or is killed | Give Docker more memory: Docker Desktop > Settings > Resources |
+| Antivirus removes a sample | Tell your instructor. Do not turn off your antivirus |
+| A code change has no effect | Run `docker compose build lab` |

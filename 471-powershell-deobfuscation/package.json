@@ -1,0 +1,6 @@
+{
+  "name": "471-powershell-deobfuscation",
+  "private": true,
+  "engines": { "node": ">=26 <27" },
+  "dependencies": { "cyberchef-mcp": "4.2.1" }
+}
